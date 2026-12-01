@@ -425,6 +425,7 @@
             <button class="showcase-tab active" id="mediaTab0" onclick="switchMediaShowcase(0)">Your day</button>
             <button class="showcase-tab" id="mediaTab1" onclick="switchMediaShowcase(1)">After the call</button>
             <button class="showcase-tab" id="mediaTab2" onclick="switchMediaShowcase(2)">Transcript</button>
+            <button class="showcase-tab" id="mediaTab3" onclick="switchMediaShowcase(3)">Screenshots</button>
           </div>
         </div>
         <div class="media-stage" id="mediaStage">
@@ -440,6 +441,20 @@
         <div><strong>No follow-up email archaeology.</strong> Ask what was agreed instead of digging for it.</div>
         <div><strong>Your agent already knows what was decided.</strong> Claude and Cursor read the call as it happens.</div>
       </div>
+      <section id="meeting-screenshots" aria-labelledby="shotsTitle" style="max-width: 980px; margin: 0 auto 30px; text-align: left;">
+        <div class="section-eyebrow" style="text-align:center;">Screenshots in your meetings</div>
+        <h2 id="shotsTitle" style="font-size: clamp(24px, 3vw, 32px); text-align: center; margin: 6px 0 10px; letter-spacing: -0.01em;">Every screen from the call, next to what was said</h2>
+        <p style="color: var(--muted); text-align: center; max-width: 680px; margin: 0 auto 18px; font-size: 16px;">While you&rsquo;re on a call, Dayglass takes a picture of your screen every few seconds. In the transcript, each line shows the screen from that moment, so shared slides, dashboards and tickets stay next to what was said. Saved on your Mac.</p>
+        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;">
+          <video autoplay muted loop playsinline preload="none" poster="/media/meeting-shots-poster.jpg" width="1280" height="798" style="width:100%;height:auto;display:block;"><source src="/media/meeting-shots.mp4" type="video/mp4" /></video>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; font-size: 14px; color: var(--muted);">
+          <div><strong style="color: var(--text);">Beside each line.</strong> Slides, dashboards and tickets shared on the call sit next to what was said. Hover to see one big.</div>
+          <div><strong style="color: var(--text);">One switch.</strong> Hide screenshots when you want just the words. Dayglass keeps saving them either way.</div>
+          <div><strong style="color: var(--text);">After the call.</strong> Open the meeting to see every screen from it, each with its time.</div>
+        </div>
+        <p style="font-size: 12.5px; color: var(--muted); margin-top: 8px; text-align:center;">The real app during a sample call. Names and screens are fictional.</p>
+      </section>
       <p style="margin: -8px 0 22px; font-size: 14px;"><a href="#pricing">Free for 10 meetings, then Pro is $149 a year or $19 a month.</a></p>
       <div class="install-box">
         <div class="install-box-title">
@@ -970,7 +985,8 @@
     const _MEDIA_ITEMS = [
       { type: "video", caption: "The real Dayglass app, filled with a sample workday. Names are fictional." },
       { type: "image", src: "/media/real-hud.jpg", caption: "Press \u2318\\ for the panel beside your work. The summary and action items are ready seconds after the call." },
-      { type: "image", src: "/media/real-transcript-zoom.jpg", caption: "Every call gets a timestamped, speaker-by-speaker transcript, written on your Mac." }
+      { type: "image", src: "/media/real-transcript-zoom.jpg", caption: "Every call gets a timestamped, speaker-by-speaker transcript, written on your Mac." },
+      { type: "image", src: "/media/meeting-shots-live.jpg", caption: "During a call, each transcript line shows what was on screen. One switch hides the screenshots." }
     ];
 
     function switchMediaShowcase(idx) {
