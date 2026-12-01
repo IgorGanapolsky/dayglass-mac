@@ -30,18 +30,23 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vert
 .wrap{overflow-x:auto}ul{padding-left:20px}footer{margin-top:56px;color:var(--muted);font-size:14px}footer a{color:var(--muted)}
 code{overflow-wrap:anywhere}
 </style>
+<link rel="stylesheet" href="/article.css" />
+<script src="/article.js" defer></script>
 <script src="/clarity.js" defer></script>
 <script src="/orion.js" defer></script>
 </head>
 <body>
-<main>
+<main class="article">
 <nav><a href="/">Dayglass</a><span class="links"><a href="/pricing">Pricing</a><a href="/faq">FAQ</a><a href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg?utm_source=seo&utm_content=rewind-alternative">Download</a></span></nav>
+<aside class="toc" aria-label="Contents"><details><summary>Contents</summary><ol><li><a href="#what-dayglass-does">What Dayglass does</a></li><li><a href="#dayglass-compared-with-rewind-and-limitless">Dayglass compared with Rewind and Limitless</a></li><li><a href="#is-dayglass-a-replacement-for-rewind-ai">Is Dayglass a replacement for Rewind AI?</a></li><li><a href="#who-should-switch-from-rewind-and-who-should-not">Who should switch from Rewind, and who should not</a></li><li><a href="#moving-over-in-three-steps">Moving over in three steps</a></li><li><a href="#what-dayglass-does-not-do">What Dayglass does not do</a></li><li><a href="#how-much-does-it-cost">How much does it cost?</a></li></ol></details></aside>
+<aside class="facts" aria-label="About this page"><dl><dt>Updated</dt><dd>December 1, 2026</dd><dt>Author</dt><dd>Igor Ganapolsky, maker of Dayglass</dd><dt>Topics</dt><dd>Rewind, screen memory</dd><dt>Sources</dt><dd>Vendor pricing and docs pages linked in the text</dd></dl></aside>
+<article>
 <h1>A Rewind alternative for your Mac</h1>
 <p class="updated" style="font-size:14px;color:#8a8a92;margin:-4px 0 20px">Updated December 1, 2026 · Written by Igor Ganapolsky, maker of Dayglass</p>
 <p class="lead">Rewind gave you a searchable memory of everything you saw and heard. In December 2025 Meta acquired Limitless, the company behind Rewind, and the Mac app was wound down. Dayglass is built for the same job, and it keeps your memory on your Mac.</p>
 <div class="cta"><a class="btn primary" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg?utm_source=seo&utm_content=rewind-alternative">Download Dayglass free</a><a class="btn ghost" href="/pricing">See pricing</a></div>
 
-<h2>What Dayglass does</h2>
+<h2 id="what-dayglass-does">What Dayglass does</h2>
 <ul>
 <li>Records Zoom, Google Meet and Microsoft Teams calls without a bot joining.</li>
 <li>Transcribes on your Mac. Transcripts, screen text and notes stay on your Mac; audio is not kept by default.</li>
@@ -50,7 +55,7 @@ code{overflow-wrap:anywhere}
 <li>Works on macOS 14 or later on Apple silicon. Install from the DMG or with <code>brew install --cask igorganapolsky/dayglass/dayglass</code>.</li>
 </ul>
 
-<h2>Dayglass compared with Rewind and Limitless</h2>
+<h2 id="dayglass-compared-with-rewind-and-limitless">Dayglass compared with Rewind and Limitless</h2>
 <div class="wrap"><table>
 <tr><th></th><th>Dayglass</th><th>Rewind / Limitless</th></tr>
 <tr><td>Where your data lives</td><td>On your Mac</td><td>Limitless cloud</td></tr>
@@ -61,19 +66,19 @@ code{overflow-wrap:anywhere}
 </table></div>
 <p style="font-size:14px;color:var(--muted)">Source for the acquisition: <a href="https://techinformed.com/meta-acquires-limitless-pendant-users-moved-to-free-unlimited-plan/">TechInformed, Meta acquires Limitless</a>.</p>
 
-<h2>Is Dayglass a replacement for Rewind AI?</h2>
+<h2 id="is-dayglass-a-replacement-for-rewind-ai">Is Dayglass a replacement for Rewind AI?</h2>
 <p>Yes for meetings and screen text. Dayglass records Zoom, Meet and Teams calls without a bot, transcribes them on your Mac, reads the text on your screen with Apple Vision, and lets you search all of it. Claude and Cursor can ask it questions over MCP.</p>
 
-<h2>Who should switch from Rewind, and who should not</h2>
+<h2 id="who-should-switch-from-rewind-and-who-should-not">Who should switch from Rewind, and who should not</h2>
 <p>Switch if what you used Rewind for most was finding what was said in a call or what was on your screen, and you want that memory to stay on your own Mac. Dayglass keeps transcripts, screen text and notes in one file on your Mac (<code>~/.dayglass/dayglass.sqlite</code>) that you can open yourself.</p>
 <p>Do not switch if you need your memory on an iPhone or across several computers. Dayglass has no sync and no phone app.</p>
-<h2>Moving over in three steps</h2>
+<h2 id="moving-over-in-three-steps">Moving over in three steps</h2>
 <ol>
 <li>Install Dayglass from the DMG or with <code>brew install --cask igorganapolsky/dayglass/dayglass</code>. It is signed and notarized by Apple.</li>
 <li>Give it microphone and screen recording permission when macOS asks. It records calls through Apple's ScreenCaptureKit, so AirPods and other headphones work and you do not need a virtual audio driver such as BlackHole.</li>
 <li>Join your next Zoom, Meet or Teams call as usual. Afterwards, ask "What did we decide?" in Dayglass, or connect Claude Code or Cursor to its local MCP server and ask there.</li>
 </ol>
-<h2>What Dayglass does not do</h2>
+<h2 id="what-dayglass-does-not-do">What Dayglass does not do</h2>
 <p>It is better to know this before you install than after:</p>
 <ul>
 <li>It is a Mac app only, for Apple silicon Macs on macOS 14 or later. There is no Windows, Linux, iPhone, Android or web app.</li>
@@ -81,11 +86,12 @@ code{overflow-wrap:anywhere}
 <li>It never joins a call as a bot, so tell people you are taking notes. Dayglass has a one-click consent snippet you can paste into the Zoom, Meet or Teams chat.</li>
 <li>It does not send email or file tickets on its own. It writes the follow-up draft and action items, and you decide what goes out.</li>
 </ul>
-<h2>How much does it cost?</h2>
+<h2 id="how-much-does-it-cost">How much does it cost?</h2>
 <p>Capture, transcripts, search and export are free forever, and your first 10 meetings include every Pro feature. Pro is $19 a month or $149 a year and adds Ask AI across all past meetings, AI meeting briefs, and the MCP tools for your agents. A founding lifetime license is $199 for the first 100 buyers, then $249. Every plan has a 14-day money-back guarantee: email <a href="mailto:igor@dayglass.io?subject=Dayglass%20refund">igor@dayglass.io</a>.</p>
 <div class="cta"><a class="btn primary" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg?utm_source=seo&utm_content=rewind-alternative">Download Dayglass free</a><a class="btn ghost" href="/pricing">Compare plans</a></div>
 
 <footer><a href="/">Dayglass</a> · <a href="/pricing">Pricing</a> · <a href="/faq">FAQ</a> · <a href="/best-bot-free-meeting-notes-mac">Best bot-free note takers for Mac</a> · <a href="/claude-code-meeting-notes">Meeting notes for Claude Code</a> · <a href="/cluely-alternative">Cluely alternative</a> · <a href="/otter-alternative">Otter alternative</a> · <a href="/granola-alternative">Granola alternative</a> · <a href="/fathom-alternative">Fathom alternative</a> · <a href="/screenpipe-alternative">screenpipe alternative</a> · <a href="/rewind-alternative">Rewind alternative</a> · <a href="/limitless-alternative">Limitless alternative</a></footer>
+</article>
 </main>
 </body>
 </html>

@@ -30,18 +30,23 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vert
 .wrap{overflow-x:auto}ul{padding-left:20px}footer{margin-top:56px;color:var(--muted);font-size:14px}footer a{color:var(--muted)}
 code{overflow-wrap:anywhere}
 </style>
+<link rel="stylesheet" href="/article.css" />
+<script src="/article.js" defer></script>
 <script src="/clarity.js" defer></script>
 <script src="/orion.js" defer></script>
 </head>
 <body>
-<main>
+<main class="article">
 <nav><a href="/">Dayglass</a><span class="links"><a href="/pricing">Pricing</a><a href="/faq">FAQ</a><a href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg?utm_source=seo&utm_content=screenpipe-alternative">Download</a></span></nav>
+<aside class="toc" aria-label="Contents"><details><summary>Contents</summary><ol><li><a href="#dayglass-compared-with-screenpipe">Dayglass compared with screenpipe</a></li><li><a href="#when-to-pick-which">When to pick which</a></li><li><a href="#what-dayglass-does">What Dayglass does</a></li><li><a href="#how-much-does-it-cost">How much does it cost?</a></li><li><a href="#questions">Questions</a></li></ol></details></aside>
+<aside class="facts" aria-label="About this page"><dl><dt>Updated</dt><dd>November 25, 2026</dd><dt>Author</dt><dd>Igor Ganapolsky, maker of Dayglass</dd><dt>Topics</dt><dd>screenpipe, MCP</dd><dt>Sources</dt><dd>Vendor pricing and docs pages linked in the text</dd></dl></aside>
+<article>
 <h1>A meeting-first screenpipe alternative for Mac</h1>
 <p class="updated" style="font-size:14px;color:#8a8a92;margin:-4px 0 20px">Updated November 25, 2026 · Written by Igor Ganapolsky, maker of Dayglass</p>
 <p class="lead">screenpipe records your screen and audio all day so any AI can use that history, and it runs on Mac, Windows and Linux. If what you mostly need is your calls, with notes that Claude Code and Cursor can read while the meeting is still going, Dayglass does that with less running in the background.</p>
 <div class="cta"><a class="btn primary" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg?utm_source=seo&utm_content=screenpipe-alternative">Download Dayglass free</a><a class="btn ghost" href="/pricing">See pricing</a></div>
 
-<h2>Dayglass compared with screenpipe</h2>
+<h2 id="dayglass-compared-with-screenpipe">Dayglass compared with screenpipe</h2>
 <div class="wrap"><table>
 <tr><th></th><th>Dayglass</th><th>screenpipe</th></tr>
 <tr><td>What it records</td><td>Your meetings. Screen capture runs only during meetings unless you turn on all-day capture</td><td>Screen, audio and app history across your whole day</td></tr>
@@ -54,13 +59,13 @@ code{overflow-wrap:anywhere}
 </table></div>
 <p style="font-size:14px;color:var(--muted)">screenpipe column taken from the vendor's own public pages, checked November 25, 2026: <a href="https://screenpi.pe">screenpipe home</a> · <a href="https://screenpi.pe/pricing">screenpipe pricing</a>. Plans and features change, so check the vendor's page for today's details.</p>
 
-<h2>When to pick which</h2>
+<h2 id="when-to-pick-which">When to pick which</h2>
 <ul>
 <li><strong>Pick screenpipe</strong> if you want everything you do all day recorded, you work on Windows or Linux, or you want it to find workflows to automate across your apps.</li>
 <li><strong>Pick Dayglass</strong> if your calls are where the decisions happen, you are on a Mac, and you want Claude Code or Cursor to pick up the decisions from a call and turn them into a plan, without re-explaining the meeting.</li>
 </ul>
 
-<h2>What Dayglass does</h2>
+<h2 id="what-dayglass-does">What Dayglass does</h2>
 <ul>
 <li>Records Zoom, Google Meet and Microsoft Teams calls without a bot joining.</li>
 <li>Transcribes on your Mac. Transcripts, screen text and notes stay on your Mac; audio is not kept by default.</li>
@@ -69,11 +74,11 @@ code{overflow-wrap:anywhere}
 <li>Works on macOS 14 or later on Apple silicon. Install from the DMG or with <code>brew install --cask igorganapolsky/dayglass/dayglass</code>.</li>
 </ul>
 
-<h2>How much does it cost?</h2>
+<h2 id="how-much-does-it-cost">How much does it cost?</h2>
 <p>Capture, transcripts, search and export are free after your first 10 meetings, and those first 10 include every Pro feature, no card. Pro is $19 a month or $149 a year and adds Ask AI across all past meetings, AI meeting briefs, and the Claude and Cursor live link. A founding lifetime license is $199 for the first 100 buyers, then $249. There is a 14-day money-back guarantee.</p>
 <div class="cta"><a class="btn primary" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg?utm_source=seo&utm_content=screenpipe-alternative">Download Dayglass free</a><a class="btn ghost" href="/pricing">See pricing</a></div>
 
-<h2>Questions</h2>
+<h2 id="questions">Questions</h2>
 <h3>Is Dayglass a screenpipe clone?</h3>
 <p>No. screenpipe is built to record your whole computer day. Dayglass is built around meetings: it records calls without a bot, writes notes, and gives Claude Code and Cursor the live call over MCP. Screen capture runs only during meetings unless you turn on all-day capture.</p>
 <h3>Can I use Dayglass and screenpipe together?</h3>
@@ -84,6 +89,7 @@ code{overflow-wrap:anywhere}
 <p>Transcripts, screen text and notes stay on your Mac in ~/.dayglass. Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. With a local model nothing leaves your Mac.</p>
 
 <footer><a href="/">Dayglass</a> · <a href="/pricing">Pricing</a> · <a href="/faq">FAQ</a> · <a href="/best-bot-free-meeting-notes-mac">Best bot-free note takers for Mac</a> · <a href="/claude-code-meeting-notes">Meeting notes for Claude Code</a> · <a href="/cluely-alternative">Cluely alternative</a> · <a href="/otter-alternative">Otter alternative</a> · <a href="/granola-alternative">Granola alternative</a> · <a href="/fathom-alternative">Fathom alternative</a> · <a href="/screenpipe-alternative">screenpipe alternative</a> · <a href="/rewind-alternative">Rewind alternative</a> · <a href="/limitless-alternative">Limitless alternative</a></footer>
+</article>
 </main>
 </body>
 </html>
