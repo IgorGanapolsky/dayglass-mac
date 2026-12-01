@@ -5,16 +5,16 @@
 <link rel="icon" type="image/png" href="/icon-256.png" />
 <link rel="apple-touch-icon" href="/icon-256.png" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Cluely alternative for Mac: live call help that stays on your Mac | Dayglass</title>
-<meta name="description" content="Looking for a Cluely alternative on Mac? Dayglass records Zoom, Meet and Teams calls without a bot, keeps transcripts and screen text on your Mac, and lets Claude and Cursor read the call while it is live." />
+<title>Cluely alternative for Mac: live answers on your calls, kept on your Mac | Dayglass</title>
+<meta name="description" content="Looking for a Cluely alternative on Mac? Dayglass shows a suggested answer on its own when someone asks you a question on Zoom, Meet or Teams. No key to press, no bot, and your calls stay on your Mac." />
 <link rel="canonical" href="https://dayglass.io/cluely-alternative" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://dayglass.io/cluely-alternative" />
-<meta property="og:title" content="The Cluely alternative that keeps your calls on your Mac" />
-<meta property="og:description" content="Dayglass records Zoom, Meet and Teams calls without a bot, keeps transcripts and screen text on your Mac, and lets Claude and Cursor read the call while it is live." />
-<meta property="og:image" content="https://dayglass.io/media/real-transcript.jpg" />
+<meta property="og:title" content="Live answers on your calls. Your calls stay on your Mac." />
+<meta property="og:description" content="Looking for a Cluely alternative on Mac? Dayglass shows a suggested answer on its own when someone asks you a question on Zoom, Meet or Teams. No key to press, no bot, and your calls stay on your Mac." />
+<meta property="og:image" content="https://dayglass.io/media/live-answer-poster.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can Dayglass help me during the call, like Cluely?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Press Command-Backslash for a Dayglass panel beside your work and ask about the call you are on. Claude Code, Claude Desktop and Cursor can also read the live transcript, who is on the call and the shared screen text over a local MCP server. Answers come from the AI model you choose."}}, {"@type": "Question", "name": "Where is my data stored?", "acceptedAnswer": {"@type": "Answer", "text": "Transcripts, screen text and notes stay on your Mac in ~/.dayglass. Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. With a local model nothing leaves your Mac."}}, {"@type": "Question", "name": "How do the prices compare?", "acceptedAnswer": {"@type": "Answer", "text": "Dayglass Pro is $19 a month or $149 a year, and capture, transcripts, search and export stay free after your first 10 meetings. Cluely lists Pro at $19.99 a month (from $11.99 a month billed yearly) and Pro + Undetectability at $149.99 a month on its pricing page, checked December 1, 2026."}}, {"@type": "Question", "name": "When is Cluely the better pick?", "acceptedAnswer": {"@type": "Answer", "text": "If you need a phone app or Windows, Cluely fits better. Dayglass is Mac only, on Apple silicon with macOS 14 or later."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Dayglass answer questions during the call, like Cluely?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. When someone on the call asks you a question, Dayglass waits for them to finish and shows a short suggested answer in its panel, with no key to press. You can also press Command-Backslash any time for an answer, follow-up questions or a recap. Live answers need macOS 26 with Apple Intelligence and use Apple's on-device model by default."}}, {"@type": "Question", "name": "What do I need for live answers?", "acceptedAnswer": {"@type": "Answer", "text": "A Mac with Apple silicon on macOS 26 with Apple Intelligence turned on. On macOS 14 and 15, Dayglass still records your calls without a bot and gives you transcripts, summaries and search after the call."}}, {"@type": "Question", "name": "Where is my data stored?", "acceptedAnswer": {"@type": "Answer", "text": "Transcripts, screen text and notes stay on your Mac in ~/.dayglass. Audio is transcribed on the Mac and not kept by default. Live answers use Apple's on-device model. If you add your own key for a cloud model such as Claude, ChatGPT or Gemini, the question and the relevant call text go to that model, minus anything on your Never-share list."}}, {"@type": "Question", "name": "Can I keep the panel off a screen share?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in every plan. One click keeps the Dayglass panel out of screen shares and screenshots. It is off until you turn it on. Cluely sells this as Pro + Undetectability at $149.99 a month. Either way, the people on the call should know you are recording; Dayglass gives you a 1-click consent note for the meeting chat."}}, {"@type": "Question", "name": "How do the prices compare?", "acceptedAnswer": {"@type": "Answer", "text": "Dayglass Pro is $19 a month or $149 a year, and your first 10 meetings are free with everything. Capture, transcripts, search and export stay free after that. Cluely lists Pro at $19.99 a month (from $11.99 a month billed yearly) and Pro + Undetectability at $149.99 a month, checked December 1, 2026."}}, {"@type": "Question", "name": "When is Cluely the better pick?", "acceptedAnswer": {"@type": "Answer", "text": "If you need Windows or an iPhone app, or you are on a Mac older than macOS 26 and want live answers today. Dayglass is Mac only, on Apple silicon."}}]}</script>
 <style>
 :root{--bg:#090a0f;--surface:#12141d;--surface2:#191c28;--border:#262a3b;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--green:#34d399;--amber:#fbbf24;--purple:#a78bfa;--red:#fb7185;
 --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;--mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
@@ -61,13 +61,18 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0
 .cap{opacity:0;transform:translateY(6px);transition:all .35s;background:rgba(255,255,255,.04);border-radius:8px;padding:6px 9px}
 .cap.on{opacity:1;transform:none}
 .cap b{color:var(--accent);font-weight:700}
-.term{padding:14px;font-family:var(--mono);font-size:12.5px;background:#07080c;display:flex;flex-direction:column;gap:8px}
-.term .ln{opacity:0;transition:opacity .3s;white-space:pre-wrap}
-.term .ln.on{opacity:1}
-.prompt{color:var(--text)}.prompt::before{content:"> ";color:var(--green)}
-.tool{color:var(--purple)}
-.ans{color:#e2e8f0;border-left:2px solid var(--green);padding-left:9px}
-.caret{display:inline-block;width:7px;height:14px;background:var(--text);vertical-align:-2px;animation:pulse 1s infinite}
+.pnl{padding:14px;background:#0c0e14;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.p-head{display:flex;align-items:center;gap:8px;font-weight:800}.p-head i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.p-badge{margin-left:auto;font-size:11px;font-weight:700;color:var(--green);border:1px solid rgba(52,211,153,.4);border-radius:999px;padding:2px 8px}
+.p-lbl{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.02em}
+.p-heard{color:#e2e8f0;min-height:36px}
+.p-wait{font-size:12px;color:var(--muted);opacity:0;transition:opacity .3s}.p-wait.on{opacity:1}
+.p-sug{border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.07);border-radius:12px;padding:10px 12px;opacity:0;transform:translateY(8px) scale(.98);transition:all .4s}
+.p-sug.on{opacity:1;transform:none;box-shadow:0 0 0 4px rgba(56,189,248,.08)}
+.p-sug h4{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.p-sug p{color:#f1f5f9;line-height:1.45}
+.p-in{margin-top:auto;border:1px solid var(--border);border-radius:10px;padding:8px 10px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between}
+.p-in kbd{font-family:var(--mono);border:1px solid var(--border);border-radius:6px;padding:0 6px;color:var(--text)}
 .demo-note{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
 /* sections */
 section.block{padding:64px 0;border-top:1px solid rgba(255,255,255,.05)}
@@ -88,6 +93,16 @@ section.block{padding:64px 0;border-top:1px solid rgba(255,255,255,.05)}
 .shot .cap2 b{display:block;font-size:16px;margin-bottom:2px}
 .shot .cap2 span{color:var(--muted);font-size:14px}
 .shot.wide{grid-column:1/-1}
+.howto{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center;margin-top:28px}
+.howto .shot video{max-width:460px;margin:0 auto}
+.steps{list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:16px}
+.steps li{counter-increment:st;display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}
+.steps li::before{content:counter(st);width:32px;height:32px;border-radius:50%;background:rgba(56,189,248,.14);color:var(--accent);font-weight:800;display:flex;align-items:center;justify-content:center}
+.steps b{display:block;font-size:17px}.steps span{color:var(--muted)}
+.share{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:24px}
+.share img{width:100%;height:auto;border-radius:14px;border:1px solid var(--border);display:block}
+.share .pair{display:flex;flex-direction:column;gap:10px}
+.share .lbl{font-size:12px;color:var(--muted);font-weight:600}
 /* table */
 .cmp{width:100%;border-collapse:separate;border-spacing:0;margin-top:24px;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;font-size:15px}
 .cmp th,.cmp td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
@@ -112,7 +127,7 @@ details p{color:var(--muted);margin-top:10px}
 .band h2{margin-top:0}
 footer{padding:48px 0 56px;color:var(--muted);font-size:14px}footer a{color:var(--muted)}
 code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
-@media (max-width:900px){.hero{grid-template-columns:1fr;gap:28px;padding-top:16px}.flow,.shots,.pick{grid-template-columns:1fr}.shot.wide{grid-column:auto}}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:28px;padding-top:16px}.flow,.shots,.pick,.howto,.share{grid-template-columns:1fr}.shot.wide{grid-column:auto}}
 @media (max-width:560px){.demo-grid{grid-template-columns:1fr}.call{border-right:0;border-bottom:1px solid var(--border)}.caps{min-height:120px}.nav-links a.hide-sm{display:none}.cmp{font-size:13.5px}.cmp th,.cmp td{padding:10px}.band{padding:26px 18px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -126,46 +141,47 @@ code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
 <header class="hero">
   <div>
     <div class="eyebrow">Cluely alternative for Mac</div>
-    <h1>Live help on your calls. <span>Kept on your Mac.</span></h1>
-    <p class="lead">Dayglass records Zoom, Meet and Teams with no bot, remembers what was on your screen, and lets Claude or Cursor read the call while it&rsquo;s still going.</p>
-    <div class="cta"><a class="btn btn-primary" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg?utm_source=seo&amp;utm_content=cluely-alternative">Download free for Mac</a><a class="btn btn-ghost" href="#see-it">See the real app</a></div>
-    <p class="fine">First 10 meetings free with everything, no card. macOS 14+, Apple silicon.</p>
+    <h1>Live answers on your calls. <span>Your calls stay on your Mac.</span></h1>
+    <p class="lead">When someone asks you a question on Zoom, Meet or Teams, Dayglass shows a suggested answer on its own, seconds later. No key to press, no bot in the call, and the AI runs on your Mac.</p>
+    <div class="cta"><a class="btn btn-primary" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg?utm_source=seo&amp;utm_content=cluely-alternative">Download free for Mac</a><a class="btn btn-ghost" href="#see-it">Watch the real panel</a></div>
+    <p class="fine">Live answers need macOS 26 with Apple Intelligence. Recording, transcripts and search work on macOS 14+. Apple silicon. First 10 meetings free, no card.</p>
     <div class="chips">
+      <span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="#34d399" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Answers pop up on their own</span>
       <span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="#34d399" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>No bot in the call</span>
-      <span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="#34d399" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Transcripts stay on your Mac</span>
-      <span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="#34d399" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Works with Claude Code and Cursor</span>
+      <span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="#34d399" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Calls stay on your Mac</span>
     </div>
   </div>
   <div>
-    <div class="demo" id="liveDemo" aria-label="Animated illustration: a Zoom call on the left with live captions, and Claude Code on the right reading the call through Dayglass and answering">
-      <div class="demo-bar"><span class="dot" style="background:#ef4444"></span><span class="dot" style="background:#f59e0b"></span><span class="dot" style="background:#10b981"></span>&nbsp;Zoom &middot; Q4 rollout sync<span class="live"><i></i>Dayglass listening</span></div>
+    <div class="demo" id="liveDemo" aria-label="Animated illustration: a Zoom call on the left; when Mina asks you a question, the Dayglass panel on the right shows a suggested answer without any key press">
+      <div class="demo-bar"><span class="dot" style="background:#ef4444"></span><span class="dot" style="background:#f59e0b"></span><span class="dot" style="background:#10b981"></span>&nbsp;Zoom &middot; Q4 rollout sync<span class="live"><i></i>Recording, no bot</span></div>
       <div class="demo-grid">
         <div class="call">
           <div class="tiles">
             <div class="tile" data-who="Mina"><div class="av" style="background:#38bdf8">M</div><small>Mina</small></div>
             <div class="tile" data-who="Alex"><div class="av" style="background:#a78bfa">A</div><small>Alex</small></div>
-            <div class="tile" data-who="Sam"><div class="av" style="background:#fbbf24">S</div><small>Sam</small></div>
+            <div class="tile" data-who="You"><div class="av" style="background:#34d399">Y</div><small>You</small></div>
           </div>
           <div class="caps" id="caps"></div>
         </div>
-        <div class="term" id="term">
-          <div class="ln" style="color:#94a3b8">Claude Code</div>
-          <div class="ln prompt" id="q"></div>
-          <div class="ln tool">&#9679; dayglass_get_live_meeting</div>
-          <div class="ln" style="color:#94a3b8">  &#8627; 3 people &middot; 6 turns &middot; screen: rollout dashboard</div>
-          <div class="ln ans">Alex will ship the retry change by Thursday 4 PM. You go to 50% on Friday if errors stay under 2%. Want me to draft the ticket?</div>
+        <div class="pnl" id="pnl">
+          <div class="p-head"><i></i>Dayglass<span class="p-badge">Live call</span></div>
+          <div class="p-lbl">From this call</div>
+          <div class="p-heard" id="heard">Listening&hellip;</div>
+          <div class="p-wait" id="pwait">Question heard. Writing a suggestion&hellip;</div>
+          <div class="p-sug" id="psug"><h4>Suggested answer</h4><p>Two things: errors under 2% through Thursday, and the retry change shipped first. Alex has it due Thursday at 4 PM.</p></div>
+          <div class="p-in"><span>Ask about this call&hellip;</span><kbd>&#8984;\</kbd></div>
         </div>
       </div>
     </div>
-    <p class="demo-note">Illustration of a live call. Names are fictional.</p>
+    <p class="demo-note">Illustration of a live call. Names are fictional. <a href="#see-it">See the real panel</a>.</p>
   </div>
 </header>
 </div>
 
 <section class="block"><div class="wrap">
   <div class="eyebrow">Where your call goes</div>
-  <h2>Same live help. Different home for your conversations.</h2>
-  <p class="sub">Cluely&rsquo;s privacy policy says it collects audio recordings, transcriptions and screenshots, and shares audio with transcription providers. Dayglass transcribes on your Mac and keeps the notes there.</p>
+  <h2>Same kind of help. Your call stays home.</h2>
+  <p class="sub">Cluely&rsquo;s privacy policy says it collects audio recordings, transcriptions and screenshots, and shares audio with transcription providers. Dayglass transcribes on your Mac, writes live answers with Apple&rsquo;s on-device model, and keeps everything in a folder on your Mac.</p>
   <div class="flow">
     <figure>
       <figcaption>Cloud meeting assistant <span class="tag meh">Leaves your Mac</span></figcaption>
@@ -188,7 +204,7 @@ code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
     </figure>
     <figure>
       <figcaption>Dayglass <span class="tag good">Stays on your Mac</span></figcaption>
-      <svg viewBox="0 0 480 260" role="img" aria-label="Diagram: inside your Mac, call audio and screen text go to Dayglass, which stores them in a local folder; Claude Code and Cursor on the same Mac read them over a local MCP server; a cloud model is optional">
+      <svg viewBox="0 0 480 260" role="img" aria-label="Diagram: inside your Mac, call audio and screen text go to Dayglass, which stores them in a local folder and shows live answers in its panel using Apple's on-device AI; a cloud model is used only if you add your own key">
         <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker></defs>
         <rect x="10" y="30" width="460" height="196" rx="18" fill="#0b1310" stroke="#34d399" stroke-opacity=".55" stroke-width="2"/>
         <text x="30" y="22" fill="#34d399" font-size="13" font-weight="700" font-family="system-ui">Your Mac</text>
@@ -203,24 +219,47 @@ code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
         <rect x="178" y="170" width="130" height="38" rx="10" fill="#191c28"/><text x="243" y="194" fill="#cbd5e1" font-size="12" text-anchor="middle" font-family="ui-monospace,Menlo,monospace">~/.dayglass</text>
         <path d="M300 106 L338 106" stroke="#34d399" stroke-width="2.5" marker-end="url(#ar2)"/>
         <rect x="342" y="66" width="114" height="80" rx="14" fill="#191c28"/>
-        <text x="399" y="92" fill="#f1f5f9" font-size="13" font-weight="700" text-anchor="middle" font-family="system-ui">Claude Code</text>
-        <text x="399" y="110" fill="#f1f5f9" font-size="13" font-weight="700" text-anchor="middle" font-family="system-ui">Cursor</text>
-        <text x="399" y="131" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="system-ui">local MCP</text>
-        <text x="399" y="190" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="system-ui">Cloud AI model:</text>
-        <text x="399" y="206" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="system-ui">only if you pick one</text>
+        <text x="399" y="92" fill="#f1f5f9" font-size="13" font-weight="700" text-anchor="middle" font-family="system-ui">&#8984;\ panel</text>
+        <text x="399" y="110" fill="#f1f5f9" font-size="13" font-weight="700" text-anchor="middle" font-family="system-ui">live answers</text>
+        <text x="399" y="131" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="system-ui">on-device AI</text>
+        <text x="399" y="190" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="system-ui">Cloud AI:</text>
+        <text x="399" y="206" fill="#94a3b8" font-size="11" text-anchor="middle" font-family="system-ui">only with your own key</text>
       </svg>
     </figure>
   </div>
 </div></section>
 
 <section class="block" id="see-it"><div class="wrap">
-  <div class="eyebrow">The real app</div>
-  <h2>Every call, summarized and searchable on your Mac.</h2>
-  <p class="sub">These are the actual Dayglass screens, filled with a sample workday.</p>
-  <div class="shots">
-    <div class="shot"><video autoplay muted loop playsinline preload="metadata" poster="/media/real-app-poster.jpg" width="1280" height="800"><source src="/media/real-app.webm" type="video/webm" /><source src="/media/real-app.mp4" type="video/mp4" /></video><div class="cap2"><b>Today, in one place</b><span>Each call with its summary, action items and full speaker-by-speaker transcript. Ask about your day on the right.</span></div></div>
-    <div class="shot"><picture><source srcset="/media/real-hud.webp" type="image/webp" /><img src="/media/real-hud.jpg" alt="Dayglass panel after a call: summary, action items, and a follow-up ready to copy" width="920" height="940" loading="lazy" /></picture><div class="cap2"><b>A panel beside your work</b><span>Press <code>&#8984;\</code>. The call summary and action items are ready seconds after you hang up.</span></div></div>
-    <div class="shot wide"><picture><source srcset="/media/real-transcript-zoom.webp" type="image/webp" /><img src="/media/real-transcript-zoom.jpg" alt="Close-up of a Dayglass meeting: summary, action items and a timestamped speaker-by-speaker transcript" width="1360" height="960" loading="lazy" /></picture><div class="cap2"><b>Who said what, and when</b><span>Timestamped transcripts, written on your Mac. Copy them, search them, or hand them to Claude.</span></div></div>
+  <div class="eyebrow">The real panel</div>
+  <h2>Someone asks. The answer is already there.</h2>
+  <p class="sub">The real Dayglass panel, filled with a sample call and answer. Names and words are fictional.</p>
+  <div class="howto">
+    <div class="shot"><video autoplay muted loop playsinline preload="metadata" poster="/media/live-answer-poster.jpg" width="690" height="916"><source src="/media/live-answer.mp4" type="video/mp4" /></video><div class="cap2"><b>A suggested answer, no key pressed</b><span>The question shows in the panel, and the answer appears under it.</span></div></div>
+    <ol class="steps">
+      <li><div><b>Someone asks you a question</b><span>Dayglass hears the call through your Mac, with no bot joining.</span></div></li>
+      <li><div><b>It waits for them to finish</b><span>As soon as the other side stops talking, it writes a 1 to 3 sentence answer from the call and your screen.</span></div></li>
+      <li><div><b>You glance and answer</b><span>The suggestion sits in the panel beside your work. If anyone keeps talking, it steps aside.</span></div></li>
+      <li><div><b>Want more? Press &#8984;\</b><span>Ask anything about the call, or tap Follow-up questions or Recap.</span></div></li>
+    </ol>
+  </div>
+  <div class="shots" style="margin-top:36px">
+    <div class="shot"><video autoplay muted loop playsinline preload="none" poster="/media/real-app-poster.jpg" width="1280" height="800"><source src="/media/real-app.webm" type="video/webm" /><source src="/media/real-app.mp4" type="video/mp4" /></video><div class="cap2"><b>After the call, it&rsquo;s all there</b><span>Each call with its summary, action items and full speaker-by-speaker transcript, on your Mac.</span></div></div>
+    <div class="shot"><picture><source srcset="/media/real-hud.webp" type="image/webp" /><img src="/media/real-hud.jpg" alt="Dayglass panel after a call: summary, action items, and a follow-up ready to copy" width="920" height="940" loading="lazy" /></picture><div class="cap2"><b>A follow-up, ready to send</b><span>Summary, action items and a follow-up email draft. Dayglass never sends it for you.</span></div></div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="eyebrow">Sharing your screen</div>
+  <h2>Keep the panel off your shared screen.</h2>
+  <div class="share">
+    <div>
+      <p class="sub">One click keeps the Dayglass panel out of screen shares and screenshots, so your notes stay yours while you present. It&rsquo;s in every plan and off until you turn it on. Cluely charges $149.99 a month for this.</p>
+      <p class="sub" style="margin-top:12px">Recording rules still apply. Dayglass gives you a 1-click consent note to paste in the Zoom, Meet or Teams chat, so everyone knows the call is being transcribed.</p>
+    </div>
+    <div class="pair">
+      <div class="lbl">The real switch, at the top of the panel</div>
+      <img src="/media/hidden-on-share.png" alt="Top of the Dayglass panel during a call, with the switch set to Hidden on share" width="920" height="140" loading="lazy" />
+    </div>
   </div>
 </div></section>
 
@@ -229,28 +268,29 @@ code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
   <h2>Dayglass vs Cluely</h2>
   <div style="overflow-x:auto"><table class="cmp">
     <tr><th></th><th class="us">Dayglass</th><th>Cluely</th></tr>
-    <tr><td>Help during the call</td><td><span class="ok">&#10003;</span>On-screen panel (<code>&#8984;\</code>), plus Claude Code and Cursor read the live call</td><td><span class="ok">&#10003;</span>On-screen panel with suggested answers</td></tr>
-    <tr><td>Where calls are stored</td><td><span class="ok">&#10003;</span>On your Mac. Audio not kept by default</td><td><span class="no">&#10005;</span>Collected by Cluely, per its privacy policy</td></tr>
-    <tr><td>Bot joins the call</td><td><span class="ok">&#10003;</span>No</td><td><span class="ok">&#10003;</span>No</td></tr>
-    <tr><td>Claude Code and Cursor (MCP)</td><td><span class="ok">&#10003;</span>Local MCP server, including the live call</td><td><span class="mid">&ndash;</span>Not listed on its pricing page</td></tr>
-    <tr><td>Free after the trial</td><td><span class="ok">&#10003;</span>Capture, transcripts, search and export</td><td><span class="mid">&ndash;</span>Starter with limited responses and notes</td></tr>
-    <tr><td>Price</td><td>Pro $19/mo or $149/yr. Lifetime $199 (first 100)</td><td>Pro $19.99/mo, from $11.99/mo yearly. Pro + Undetectability $149.99/mo</td></tr>
-    <tr><td>Platforms</td><td><span class="mid">&ndash;</span>Mac only (Apple silicon, macOS 14+)</td><td><span class="ok">&#10003;</span>Mac and a mobile app</td></tr>
+    <tr><td>Answers during the call</td><td><span class="ok">&#10003;</span>Pop up on their own when someone asks you a question, or press <code>&#8984;\</code>. On-device AI (macOS 26)</td><td><span class="ok">&#10003;</span>Press <code>&#8984;Enter</code> for an answer. Cloud AI, model not named</td></tr>
+    <tr><td>Where your call goes</td><td><span class="ok">&#10003;</span>Stays on your Mac. Audio not kept by default. Cloud AI only with your own key</td><td><span class="no">&#10005;</span>Audio, transcripts and screenshots collected by Cluely, per its privacy policy</td></tr>
+    <tr><td>Keep the panel off a screen share</td><td><span class="ok">&#10003;</span>Every plan, off until you turn it on</td><td><span class="mid">&ndash;</span>Only in Pro + Undetectability, $149.99/mo</td></tr>
+    <tr><td>Remember past calls</td><td><span class="ok">&#10003;</span>Search every past call and screen, free after the trial</td><td><span class="mid">&ndash;</span>Ask about past meetings. Starter has limited notes</td></tr>
+    <tr><td>Price</td><td>Pro $19/mo or $149/yr. Lifetime $199 (first 100). First 10 meetings free</td><td>Pro $19.99/mo, from $11.99/mo yearly. $149.99/mo with screen-share hiding</td></tr>
+    <tr><td>Devices</td><td><span class="mid">&ndash;</span>Mac only, Apple silicon. Live answers need macOS 26</td><td><span class="ok">&#10003;</span>Mac, Windows 11 and iPhone</td></tr>
   </table></div>
   <p class="src">Cluely column from its own <a href="https://cluely.com/pricing">pricing</a> and <a href="https://cluely.com/privacy-policy">privacy policy</a>, checked December 1, 2026. Plans change, so check the vendor&rsquo;s page for today&rsquo;s details.</p>
   <div class="pick">
-    <div class="card"><h3>Pick Cluely if</h3><ul><li>You need a phone app or Windows</li><li>You&rsquo;re fine with your calls stored in a vendor cloud</li></ul></div>
-    <div class="card us"><h3>Pick Dayglass if</h3><ul><li>Your calls should stay on your Mac</li><li>You already work in Claude Code, Claude or Cursor</li><li>You want capture and search free after the trial</li></ul></div>
+    <div class="card"><h3>Pick Cluely if</h3><ul><li>You need Windows or an iPhone app</li><li>Your Mac can&rsquo;t run macOS 26 and you want live answers today</li><li>You&rsquo;re fine with your calls stored in a vendor cloud</li></ul></div>
+    <div class="card us"><h3>Pick Dayglass if</h3><ul><li>You want answers without pressing a key</li><li>Your calls should stay on your Mac</li><li>You want every past call searchable, free after the trial</li><li>You work in Claude Code or Cursor: they can read the live call over a local MCP server</li></ul></div>
   </div>
 </div></section>
 
 <section class="block"><div class="wrap" style="max-width:820px">
   <div class="eyebrow">Questions</div>
   <h2>Before you switch</h2>
-  <details><summary>Can Dayglass help me during the call, like Cluely?</summary><p>Yes. Press <code>&#8984;\</code> for a Dayglass panel beside your work and ask about the call you&rsquo;re on. Claude Code, Claude Desktop and Cursor can also read the live transcript, who is on the call and the shared screen text over a local MCP server. Answers come from the AI model you choose.</p></details>
-  <details><summary>Where is my data stored?</summary><p>Transcripts, screen text and notes stay on your Mac in <code>~/.dayglass</code>. Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. With a local model nothing leaves your Mac.</p></details>
-  <details><summary>Do the other people on the call know?</summary><p>No bot joins, so Dayglass gives you a 1-click consent note to paste in the Zoom, Meet or Teams chat at the start of the call.</p></details>
-  <details><summary>How do the prices compare?</summary><p>Dayglass Pro is $19 a month or $149 a year, and capture, transcripts, search and export stay free after your first 10 meetings. Cluely lists Pro at $19.99 a month (from $11.99 a month billed yearly) and Pro + Undetectability at $149.99 a month.</p></details>
+  <details><summary>Does Dayglass answer questions during the call, like Cluely?</summary><p>Yes. When someone on the call asks you a question, Dayglass waits for them to finish and shows a short suggested answer in its panel, with no key to press. You can also press <code>&#8984;\</code> any time for an answer, follow-up questions or a recap. Live answers need macOS 26 with Apple Intelligence and use Apple&rsquo;s on-device model by default.</p></details>
+  <details><summary>What do I need for live answers?</summary><p>A Mac with Apple silicon on macOS 26 with Apple Intelligence turned on. On macOS 14 and 15, Dayglass still records your calls without a bot and gives you transcripts, summaries and search after the call.</p></details>
+  <details><summary>Where is my data stored?</summary><p>Transcripts, screen text and notes stay on your Mac in <code>~/.dayglass</code>. Audio is transcribed on the Mac and not kept by default. Live answers use Apple&rsquo;s on-device model. If you add your own key for a cloud model such as Claude, ChatGPT or Gemini, the question and the relevant call text go to that model, minus anything on your Never-share list.</p></details>
+  <details><summary>Can I keep the panel off a screen share?</summary><p>Yes, in every plan. One click keeps the Dayglass panel out of screen shares and screenshots. It is off until you turn it on. Cluely sells this as Pro + Undetectability at $149.99 a month. Either way, the people on the call should know you are recording; Dayglass gives you a 1-click consent note for the meeting chat.</p></details>
+  <details><summary>How do the prices compare?</summary><p>Dayglass Pro is $19 a month or $149 a year, and your first 10 meetings are free with everything. Capture, transcripts, search and export stay free after that. Cluely lists Pro at $19.99 a month (from $11.99 a month billed yearly) and Pro + Undetectability at $149.99 a month, checked December 1, 2026.</p></details>
+  <details><summary>When is Cluely the better pick?</summary><p>If you need Windows or an iPhone app, or you are on a Mac older than macOS 26 and want live answers today. Dayglass is Mac only, on Apple silicon.</p></details>
   <details><summary>Is Dayglass on the Mac App Store?</summary><p>Not yet. Download the notarized DMG or install with Homebrew: <code>brew install --cask igorganapolsky/dayglass/dayglass</code>.</p></details>
   <div class="band"><h2>Try it on your next call</h2><p class="sub" style="margin:0 auto 18px">First 10 meetings free with everything. No card, no bot, no account.</p><a class="btn btn-primary" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg?utm_source=seo&amp;utm_content=cluely-alternative">Download free for Mac</a></div>
 </div></section>
@@ -259,21 +299,22 @@ code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
 
 <script>
 (function(){
-  var lines=[["Mina","EU is at ten percent. Errors are at 0.4."],["Alex","I want the retry change in before fifty percent."],["Sam","Can you have it by Thursday?"],["Alex","Yes, Thursday 4 PM. I'll open a ticket."],["Mina","Then fifty percent Friday, if errors stay under two."]];
-  var Q="what did Alex commit to on this call?";
-  var caps=document.getElementById('caps'),term=document.getElementById('term');if(!caps||!term)return;
+  var lines=[["Alex","The retry change is on track for Thursday."],["Mina","EU is at ten percent, errors at 0.4."],["Mina","So what would make you comfortable going to fifty percent on Friday?"]];
+  var reply=["You","Errors under two percent through Thursday, and the retry change shipped first."];
+  var caps=document.getElementById('caps'),heard=document.getElementById('heard'),wait=document.getElementById('pwait'),sug=document.getElementById('psug');if(!caps||!sug)return;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var tiles=document.querySelectorAll('.tile'),tl=term.querySelectorAll('.ln'),q=document.getElementById('q');
+  var tiles=document.querySelectorAll('.tile');
   function speak(w){tiles.forEach(function(t){t.classList.toggle('speaking',t.getAttribute('data-who')===w)})}
-  function addCap(i){var d=document.createElement('div');d.className='cap';d.innerHTML='<b>'+lines[i][0]+'</b> '+lines[i][1];caps.appendChild(d);while(caps.children.length>4)caps.removeChild(caps.firstChild);requestAnimationFrame(function(){d.classList.add('on')});speak(lines[i][0])}
-  function showAll(){lines.slice(-4).forEach(function(l,i){addCap(lines.length-4+i)});q.textContent=Q;tl.forEach(function(l){l.classList.add('on')});speak('')}
-  if(reduce){showAll();return}
+  function addCap(l){var d=document.createElement('div');d.className='cap';d.innerHTML='<b>'+l[0]+'</b> '+l[1];caps.appendChild(d);while(caps.children.length>4)caps.removeChild(caps.firstChild);requestAnimationFrame(function(){d.classList.add('on')});speak(l[0]);heard.innerHTML='<b style="color:#34d399">'+l[0]+'</b> '+l[1]}
+  if(reduce){lines.forEach(addCap);speak('');sug.classList.add('on');return}
   var t=[];function at(ms,f){t.push(setTimeout(f,ms))}
-  function run(){t.forEach(clearTimeout);t=[];caps.innerHTML='';q.textContent='';tl.forEach(function(l,i){l.classList.toggle('on',i===0)});
-    lines.forEach(function(_,i){at(400+i*1400,function(){addCap(i)})});
-    var s=400+lines.length*1400;at(s,function(){speak('');q.classList.add('on');q.innerHTML='<span class="caret"></span>'});
-    for(var k=1;k<=Q.length;k++)(function(k){at(s+300+k*45,function(){q.innerHTML=Q.slice(0,k)+'<span class="caret"></span>'})})(k);
-    var e=s+300+Q.length*45+300;at(e,function(){q.textContent=Q;tl[2].classList.add('on')});at(e+700,function(){tl[3].classList.add('on')});at(e+1500,function(){tl[4].classList.add('on')});at(e+7000,run);}
+  function run(){t.forEach(clearTimeout);t=[];caps.innerHTML='';heard.innerHTML='Listening&hellip;';wait.classList.remove('on');sug.classList.remove('on');speak('');
+    lines.forEach(function(l,i){at(500+i*1700,function(){addCap(l)})});
+    var q=500+(lines.length-1)*1700;
+    at(q+2300,function(){speak('');wait.classList.add('on')});
+    at(q+3300,function(){wait.classList.remove('on');sug.classList.add('on')});
+    at(q+6300,function(){addCap(reply)});
+    at(q+11000,run);}
   run();
 })();
 </script>
