@@ -30,18 +30,23 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vert
 .wrap{overflow-x:auto}ul{padding-left:20px}footer{margin-top:56px;color:var(--muted);font-size:14px}footer a{color:var(--muted)}
 code{overflow-wrap:anywhere}
 </style>
+<link rel="stylesheet" href="/article.css" />
+<script src="/article.js" defer></script>
 <script src="/clarity.js" defer></script>
 <script src="/orion.js" defer></script>
 </head>
 <body>
-<main>
+<main class="article">
 <nav><a href="/">Dayglass</a><span class="links"><a href="/pricing">Pricing</a><a href="/faq">FAQ</a><a href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg?utm_source=seo&utm_content=claude-code-meeting-notes">Download</a></span></nav>
+<aside class="toc" aria-label="Contents"><details><summary>Contents</summary><ol><li><a href="#how-it-works">How it works</a></li><li><a href="#things-to-ask-claude-code">Things to ask Claude Code</a></li><li><a href="#why-local-matters-here">Why local matters here</a></li><li><a href="#compared-with-other-note-takers">Compared with other note takers</a></li><li><a href="#how-much-does-it-cost">How much does it cost?</a></li><li><a href="#questions">Questions</a></li></ol></details></aside>
+<aside class="facts" aria-label="About this page"><dl><dt>Updated</dt><dd>November 25, 2026</dd><dt>Author</dt><dd>Igor Ganapolsky, maker of Dayglass</dd><dt>Topics</dt><dd>Claude Code, Cursor, MCP</dd><dt>Sources</dt><dd>Vendor pricing and docs pages linked in the text</dd></dl></aside>
+<article>
 <h1>Your meetings, readable by Claude Code and Cursor</h1>
 <p class="updated" style="font-size:14px;color:#8a8a92;margin:-4px 0 20px">Updated November 25, 2026 · Written by Igor Ganapolsky, maker of Dayglass</p>
 <p class="lead">After a client or team call, you usually retype what was decided before Claude Code or Cursor can help. Dayglass records the call on your Mac without a bot and runs a local MCP server, so your agent reads the transcript itself, even while the meeting is still going.</p>
 <div class="cta"><a class="btn primary" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg?utm_source=seo&utm_content=claude-code-meeting-notes">Download Dayglass free</a><a class="btn ghost" href="/pricing">See pricing</a></div>
 
-<h2>How it works</h2>
+<h2 id="how-it-works">How it works</h2>
 <ol>
 <li>Install Dayglass: download the DMG, or run <code>brew install --cask igorganapolsky/dayglass/dayglass</code>.</li>
 <li>Connect your agents: run <code>dayglass doctor --install-mcp</code>. It adds the local Dayglass MCP server (<code>python3 -m dayglass mcp</code>) to Claude Code, Claude Desktop and Cursor.</li>
@@ -49,7 +54,7 @@ code{overflow-wrap:anywhere}
 <li>Ask your agent. During the call it can use <code>dayglass_get_live_meeting</code> to read the speaker-tagged transcript, who is on the call and the shared screen. After the call it can search past meetings.</li>
 </ol>
 
-<h2>Things to ask Claude Code</h2>
+<h2 id="things-to-ask-claude-code">Things to ask Claude Code</h2>
 <ul>
 <li>"Read the call I'm on and write the implementation plan for what we just agreed."</li>
 <li>"What did the client say about the deadline in today's meeting? Open a ticket for it."</li>
@@ -57,21 +62,21 @@ code{overflow-wrap:anywhere}
 <li>"Which meeting last week first mentioned the billing migration, and who raised it?"</li>
 </ul>
 
-<h2>Why local matters here</h2>
+<h2 id="why-local-matters-here">Why local matters here</h2>
 <ul>
 <li>The MCP server runs on your Mac. Transcripts, screen text and notes stay in <code>~/.dayglass</code>; audio is transcribed on the Mac and not kept by default.</li>
 <li>Your agent only sees meeting text when it calls a Dayglass tool. If you use a cloud model for Ask AI, the question and the relevant meeting text are sent to that model, and terms on your Never-share list are withheld.</li>
 <li>No meeting bot means no "Notetaker has joined" moment with clients.</li>
 </ul>
 
-<h2>Compared with other note takers</h2>
+<h2 id="compared-with-other-note-takers">Compared with other note takers</h2>
 <p>Several note takers now offer an MCP connection, often on a business plan, reading notes from their cloud after the call. Dayglass reads the call from your own Mac, including while it is happening. See the side-by-side pages for <a href="/granola-alternative">Granola</a>, <a href="/otter-alternative">Otter</a>, <a href="/fathom-alternative">Fathom</a> and <a href="/screenpipe-alternative">screenpipe</a>.</p>
 
-<h2>How much does it cost?</h2>
+<h2 id="how-much-does-it-cost">How much does it cost?</h2>
 <p>Capture, transcripts, search and export are free after your first 10 meetings, and those first 10 include every Pro feature, no card. Pro is $19 a month or $149 a year and adds Ask AI across all past meetings, AI meeting briefs, and the Claude and Cursor live link. A founding lifetime license is $199 for the first 100 buyers, then $249. There is a 14-day money-back guarantee.</p>
 <div class="cta"><a class="btn primary" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg?utm_source=seo&utm_content=claude-code-meeting-notes">Download Dayglass free</a><a class="btn ghost" href="/pricing">See pricing</a></div>
 
-<h2>Questions</h2>
+<h2 id="questions">Questions</h2>
 <h3>Which agents can read my meetings?</h3>
 <p>Claude Code, Claude Desktop and Cursor connect with dayglass doctor --install-mcp. Other tools that speak MCP can run the same local server with python3 -m dayglass mcp.</p>
 <h3>Can Claude Code read a call while it is still happening?</h3>
@@ -84,6 +89,7 @@ code{overflow-wrap:anywhere}
 <p>Transcripts, screen text and notes stay on your Mac in ~/.dayglass. Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. With a local model nothing leaves your Mac.</p>
 
 <footer><a href="/">Dayglass</a> · <a href="/pricing">Pricing</a> · <a href="/faq">FAQ</a> · <a href="/best-bot-free-meeting-notes-mac">Best bot-free note takers for Mac</a> · <a href="/claude-code-meeting-notes">Meeting notes for Claude Code</a> · <a href="/cluely-alternative">Cluely alternative</a> · <a href="/otter-alternative">Otter alternative</a> · <a href="/granola-alternative">Granola alternative</a> · <a href="/fathom-alternative">Fathom alternative</a> · <a href="/screenpipe-alternative">screenpipe alternative</a> · <a href="/rewind-alternative">Rewind alternative</a> · <a href="/limitless-alternative">Limitless alternative</a></footer>
+</article>
 </main>
 </body>
 </html>
