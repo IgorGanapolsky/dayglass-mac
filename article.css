@@ -1,0 +1,41 @@
+/* Long-read layout for guides and comparisons: numbered contents on the left,
+   page facts on the right, a serif reading column in the middle. */
+main.article{max-width:1240px;display:grid;grid-template-columns:minmax(0,1fr);gap:0 48px}
+main.article>nav{grid-column:1/-1}
+main.article>article{min-width:0;max-width:680px;width:100%;margin:0 auto}
+main.article>article p,main.article>article li{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:18px;line-height:1.65}
+main.article>article p.lead{font-size:20px}
+main.article>article h1{text-align:left}
+main.article>article h2{scroll-margin-top:72px}
+.toc,.facts{font-size:13px;color:var(--muted)}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:toc}
+.toc li{counter-increment:toc;border-top:1px solid var(--line);padding:8px 0}
+.toc li:last-child{border-bottom:1px solid var(--line)}
+.toc li::before{content:counter(toc,decimal-leading-zero);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-right:12px;color:var(--muted)}
+.toc a{color:var(--fg);text-decoration:none}.toc a:hover{text-decoration:underline}
+.toc details summary{cursor:pointer;font-weight:600;color:var(--fg);padding:10px 0;list-style:none}
+.toc details summary::-webkit-details-marker{display:none}
+.toc details summary::after{content:" ▾"}
+.facts dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}
+.facts dt{color:var(--fg);font-weight:500}.facts dd{margin:0}
+.facts a{color:var(--muted)}
+figure.fig{margin:32px 0}
+figure.fig figcaption{display:flex;gap:16px;font-size:13px;color:var(--muted);margin-top:10px;line-height:1.5}
+figure.fig figcaption b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;letter-spacing:.06em;white-space:nowrap}
+.keyfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:28px 0}
+.keyfacts div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.keyfacts strong{display:block;font-size:22px;line-height:1.2;color:var(--fg)}
+.keyfacts span{font-size:13px;color:var(--muted)}
+/* Phone and tablet: contents folds into a bar above the article; facts sit under the title. */
+main.article>.toc{max-width:680px;width:100%;margin:0 auto 16px;border-bottom:1px solid var(--line)}
+.toc details[open] summary{border-bottom:1px solid var(--line)}
+main.article>.facts{display:none}
+main.article>article{order:3}
+@media (min-width:1100px){
+  main.article{grid-template-columns:200px minmax(0,680px) 200px;justify-content:center}
+  main.article>.toc,main.article>.facts{display:block;order:0;margin:0;position:sticky;top:24px;align-self:start;max-width:none;grid-row:2}
+  main.article>.toc{grid-column:1}main.article>article{grid-column:2;grid-row:2;order:0}main.article>.facts{grid-column:3}
+  .toc details summary{display:none}
+  .toc details::details-content{content-visibility:visible;display:block}
+}
+main.article>article a:not(.btn){color:var(--accent)}
