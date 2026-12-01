@@ -470,6 +470,7 @@
             <button class="showcase-tab active" id="mediaTab0" onclick="switchMediaShowcase(0)">Your day</button>
             <button class="showcase-tab" id="mediaTab1" onclick="switchMediaShowcase(1)">After the call</button>
             <button class="showcase-tab" id="mediaTab2" onclick="switchMediaShowcase(2)">Transcript</button>
+            <button class="showcase-tab" id="mediaTab3" onclick="switchMediaShowcase(3)">Screenshots</button>
           </div>
         </div>
         <div class="media-stage" id="mediaStage">
@@ -912,7 +913,8 @@
     const _MEDIA_ITEMS = [
       { type: "video", caption: "The real Dayglass app, filled with a sample workday. Names are fictional." },
       { type: "image", src: "/media/real-hud.jpg", caption: "Press \u2318\\ for the panel beside your work. The summary and action items are ready seconds after the call." },
-      { type: "image", src: "/media/real-transcript-zoom.jpg", caption: "Every call gets a timestamped, speaker-by-speaker transcript, written on your Mac." }
+      { type: "image", src: "/media/real-transcript-zoom.jpg", caption: "Every call gets a timestamped, speaker-by-speaker transcript, written on your Mac." },
+      { type: "image", src: "/media/meeting-shots-live.jpg", caption: "During a call, each transcript line shows what was on screen. One switch hides the screenshots." }
     ];
 
     function switchMediaShowcase(idx) {
