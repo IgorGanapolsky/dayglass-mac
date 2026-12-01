@@ -5,8 +5,8 @@
   <link rel="icon" type="image/png" href="/icon-256.png" />
   <link rel="apple-touch-icon" href="/icon-256.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dayglass for Mac — Your private AI memory for work</title>
-  <meta name="description" content="Bot-free meeting notes for Mac. Claude Code and Cursor read your live call over MCP. Transcripts, screen text and notes stay on your Mac. Free for your first 10 meetings, no card." />
+  <title>Dayglass pricing: free for 10 meetings, then $19/month or $149/year</title>
+  <meta name="description" content="Dayglass prices: your first 10 meetings free with no card, Pro $19 a month or $149 a year, or a $199 founding Lifetime license. 14-day refund on every plan. No account needed." />
   <link rel="canonical" href="https://dayglass.io/pricing" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dayglass.io/pricing" />
@@ -1049,7 +1049,14 @@
             app: 'dayglass',
             lp_path,
             referrer,
-            surface: window.location.host
+            surface: window.location.host,
+            // Standard PostHog fields: without a user agent PostHog marks every visit as automation.
+            $raw_user_agent: navigator.userAgent,
+            $current_url: window.location.href,
+            $host: window.location.host,
+            $pathname: window.location.pathname,
+            $referrer: document.referrer || '$direct',
+            $referring_domain: (function(){try{return document.referrer ? new URL(document.referrer).hostname : '$direct';}catch(e){return '$direct';}})(),
           }
         }),
         keepalive: true

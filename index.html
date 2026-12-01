@@ -1128,7 +1128,14 @@
             app: 'dayglass',
             lp_path,
             referrer,
-            surface: window.location.host
+            surface: window.location.host,
+            // Standard PostHog fields: without a user agent PostHog marks every visit as automation.
+            $raw_user_agent: navigator.userAgent,
+            $current_url: window.location.href,
+            $host: window.location.host,
+            $pathname: window.location.pathname,
+            $referrer: document.referrer || '$direct',
+            $referring_domain: (function(){try{return document.referrer ? new URL(document.referrer).hostname : '$direct';}catch(e){return '$direct';}})(),
           }
         }),
         keepalive: true
