@@ -24,11 +24,18 @@ a{color:var(--accent)}code{font-size:15px}ul{padding-left:20px}footer{margin-top
 <main>
 <nav><a href="/">Dayglass</a><span class="links"><a href="/pricing">Pricing</a><a href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg?utm_source=site&utm_content=privacy">Download</a></span></nav>
 <h1>Privacy Policy</h1>
-<p class="lead">Last updated November 15, 2026. Dayglass is made by Igor Ganapolsky. This page covers the Dayglass app for Mac and this website.</p>
+<p class="lead">Last updated December 1, 2026. Dayglass is made by Igor Ganapolsky. This page covers the Dayglass app for Mac and this website.</p>
 
 <h2>What stays on your Mac</h2>
 <p>Dayglass records meeting audio, transcribes it, and reads the text on your screen with Apple Vision. All of that is processed on your Mac. Audio is deleted after transcription by default; transcripts and screen text are stored in a local SQLite database at <code>~/.dayglass/dayglass.sqlite</code>. We have no server that receives your recordings, transcripts, screen text or notes. Windows of password managers such as 1Password and Bitwarden are skipped during capture.</p>
 <p>The app listens only on your own Mac (127.0.0.1) for its window and for tools such as Claude or Cursor that you connect over MCP. It does not accept connections from other computers.</p>
+
+<h2>Screen recording data</h2>
+<p>With your permission, Dayglass uses macOS Screen Recording to take still screenshots of a window or your main display. It does this during meetings. It can also take one when you use its assistant, when you start a capture, or at other times if you turn on all-day capture. It reads the text in each screenshot on your Mac and may save the screenshot, its text, the app name, the window title and the time. The same permission lets Dayglass record meeting audio from your Mac. It does not save screen video.</p>
+<p>We use this data to build your searchable history, add context to your meeting notes and answer your questions. We do not use it for advertising or tracking, and we do not sell it.</p>
+<p>This data is stored on your Mac. We do not receive it. In the Mac App Store version, it is in the app's private container, at <span style="overflow-wrap:anywhere">~/Library/Containers/com.iganapolsky.dayglass/Data/.dayglass</span>. Other versions use ~/.dayglass.</p>
+<p>If you choose a cloud AI model and add your own key, text read from your screen can be sent to that provider to answer your question. AI apps you connect to Dayglass can also read text captured from your screen. Their own privacy policies apply.</p>
+<p>Dayglass keeps the image files for up to the newest 400 regular captures. By default, it deletes meeting snapshots after 30 days, or sooner if they use more than 2 GB. Text read from your screen stays until you delete it. To delete everything, quit Dayglass and delete the data folder above. You can turn off Screen Recording at any time in System Settings &gt; Privacy &amp; Security.</p>
 
 <h2>What can leave your Mac, and only if you turn it on</h2>
 <ul>
