@@ -464,18 +464,20 @@
               <span class="w-dot" style="background:#f59e0b;"></span>
               <span class="w-dot" style="background:#10b981;"></span>
             </div>
-            <span style="font-size: 12.5px; font-weight: 600; color: #e2e8f0;">Sample note — fictional</span>
+            <span style="font-size: 12.5px; font-weight: 600; color: #e2e8f0;">The real app</span>
           </div>
           <div class="showcase-tabs">
-            <button class="showcase-tab active" id="mediaTab0" onclick="switchMediaShowcase(0)">Sample note</button>
+            <button class="showcase-tab active" id="mediaTab0" onclick="switchMediaShowcase(0)">Your day</button>
+            <button class="showcase-tab" id="mediaTab1" onclick="switchMediaShowcase(1)">After the call</button>
+            <button class="showcase-tab" id="mediaTab2" onclick="switchMediaShowcase(2)">Transcript</button>
           </div>
         </div>
         <div class="media-stage" id="mediaStage">
-          <video id="heroExplainerVideo" poster="dayglass-notes-sample.png" muted playsinline style="display:none"></video>
-          <img id="heroScreenshotImg" src="dayglass-notes-sample.png" alt="Fictional Dayglass meeting note with decisions and action items, stored on the Mac" />
+          <video id="heroExplainerVideo" poster="/media/real-app-poster.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="800"><source src="/media/real-app.webm" type="video/webm" /><source src="/media/real-app.mp4" type="video/mp4" /></video>
+          <img id="heroScreenshotImg" src="/media/real-hud.jpg" alt="A real Dayglass screen with a fictional sample meeting" style="display:none" />
         </div>
         <div class="showcase-footer">
-          <span id="mediaCaption">Sample note, written on the Mac after the call. The names in this example are fictional.</span>
+          <span id="mediaCaption">The real Dayglass app, filled with a sample workday. Names are fictional.</span>
         </div>
       </div>
     </section>
@@ -908,11 +910,9 @@
 
   <script>
     const _MEDIA_ITEMS = [
-      {
-        type: "image",
-        src: "dayglass-notes-sample.png",
-        caption: "Sample note, written on the Mac after the call. The names in this example are fictional."
-      }
+      { type: "video", caption: "The real Dayglass app, filled with a sample workday. Names are fictional." },
+      { type: "image", src: "/media/real-hud.jpg", caption: "Press \u2318\\ for the panel beside your work. The summary and action items are ready seconds after the call." },
+      { type: "image", src: "/media/real-transcript-zoom.jpg", caption: "Every call gets a timestamped, speaker-by-speaker transcript, written on your Mac." }
     ];
 
     function switchMediaShowcase(idx) {
