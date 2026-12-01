@@ -245,7 +245,7 @@ footer a{color:var(--muted)}
       body: JSON.stringify({ api_key: POSTHOG_KEY, event: event, distinct_id: DISTINCT_ID, properties: Object.assign({}, props, {
         dg_owner: OWNER_BROWSER, utm_source: src, source: src, utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '',
         utm_content: q.get('utm_content') || '', lnd_product: 'dayglass', product: 'dayglass', app: 'dayglass',
-        lp_path: location.pathname, referrer: document.referrer || '', surface: location.host }) })
+        lp_path: location.pathname, referrer: document.referrer || '', surface: location.host, $raw_user_agent: navigator.userAgent, $current_url: window.location.href, $host: window.location.host, $pathname: window.location.pathname, $referrer: document.referrer || '$direct', $referring_domain: (function(){try{return document.referrer ? new URL(document.referrer).hostname : '$direct';}catch(e){return '$direct';}})() }) })
     }).catch(function () {});
   }
   window.__dgDemoTrack = track;
