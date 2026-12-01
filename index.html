@@ -17,14 +17,18 @@
   <meta name="twitter:title" content="Dayglass for Mac — Private meeting notes. No bot." />
   <meta name="twitter:description" content="Bot-free meeting notes that stay on your Mac. Install with Homebrew or the free DMG." />
   <meta name="twitter:image" content="https://dayglass.io/dayglass-notes-sample.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://dayglass.io/#org", "name": "Dayglass", "url": "https://dayglass.io/", "logo": "https://dayglass.io/icon-256.png", "email": "igor@dayglass.io", "founder": {"@id": "https://dayglass.io/#igor"}, "sameAs": ["https://github.com/IgorGanapolsky/dayglass-mac", "https://www.producthunt.com/products/dayglass", "https://gettried.com/products/dayglass"]}, {"@type": "Person", "@id": "https://dayglass.io/#igor", "name": "Igor Ganapolsky", "jobTitle": "Maker of Dayglass", "url": "https://dayglass.io/", "sameAs": ["https://github.com/IgorGanapolsky"]}, {"@type": "WebSite", "@id": "https://dayglass.io/#site", "name": "Dayglass", "url": "https://dayglass.io/", "publisher": {"@id": "https://dayglass.io/#org"}}]}</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": "https://dayglass.io/#app",
     "name": "Dayglass",
     "operatingSystem": "macOS 14.0+",
     "applicationCategory": "ProductivityApplication",
-        "screenshot": "https://www.dayglass.io/dayglass-notes-sample.png",
+        "url": "https://dayglass.io/",
+    "publisher": {"@id": "https://dayglass.io/#org"},
+    "screenshot": "https://dayglass.io/dayglass-notes-sample.png",
     "downloadUrl": "https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg",
     "offers": [
       { "@type": "Offer", "name": "Dayglass Free Trial (first 10 meetings, no card)", "price": "0", "priceCurrency": "USD" },
@@ -1125,7 +1129,14 @@
             app: 'dayglass',
             lp_path,
             referrer,
-            surface: window.location.host
+            surface: window.location.host,
+            // Standard PostHog fields: without a user agent PostHog marks every visit as automation.
+            $raw_user_agent: navigator.userAgent,
+            $current_url: window.location.href,
+            $host: window.location.host,
+            $pathname: window.location.pathname,
+            $referrer: document.referrer || '$direct',
+            $referring_domain: (function(){try{return document.referrer ? new URL(document.referrer).hostname : '$direct';}catch(e){return '$direct';}})(),
           }
         }),
         keepalive: true
