@@ -18,6 +18,7 @@ PAGES = (
     "pricing.html",
     "privacy.html",
     "granola-alternative.html",
+    "cluely-alternative.html",
     "otter-alternative.html",
     "fathom-alternative.html",
     "limitless-alternative.html",
