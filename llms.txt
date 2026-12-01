@@ -1,6 +1,6 @@
 # Dayglass for macOS
 
-Last updated: 2026-11-25
+Last updated: 2026-12-01
 
 > Your private AI memory for work: bot-free meeting notes for Mac, readable live by Claude Code and Cursor over MCP, with Apple Vision OCR of your screen and ScreenCaptureKit bot-free headphone and AirPods call recording.
 
@@ -43,6 +43,7 @@ Last updated: 2026-11-25
 ## Comparison Pages
 - FAQ (price, billing, requirements, privacy, limits): https://dayglass.io/faq
 - Best bot-free meeting note apps for Mac (2026 roundup): https://dayglass.io/best-bot-free-meeting-notes-mac
+- Cluely alternative: https://dayglass.io/cluely-alternative
 - Otter alternative: https://dayglass.io/otter-alternative
 - Granola alternative: https://dayglass.io/granola-alternative
 - Fathom alternative: https://dayglass.io/fathom-alternative

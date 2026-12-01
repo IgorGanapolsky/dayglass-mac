@@ -43,11 +43,11 @@ class Hero(unittest.TestCase):
     def test_hero_text(self):
         for path in ("/", "/pricing.html"):
             page = self._open(path, 1280)
-            self.assertEqual(page.inner_text("#heroHeadline"), "Stop re-explaining client calls to Claude Code.")
+            self.assertEqual(page.inner_text("#heroHeadline"), "Your workday, remembered. On your Mac.")
             self.assertEqual(
                 page.inner_text("#heroSubheadline").strip(),
-                "Dayglass gives Claude Code and Cursor context from your Mac meetings while the call is still happening, "
-                "so you can turn decisions into an implementation plan.",
+                "Dayglass records your Zoom, Meet and Teams calls without a bot, reads what was on your screen, and keeps it "
+                "on your Mac. Ask what happened today, or let Claude Code and Cursor read the call while it\u2019s still going.",
             )
             self.assertEqual(
                 page.inner_text("#heroLocal"),
