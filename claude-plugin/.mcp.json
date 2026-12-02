@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "dayglass": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/scripts/dayglass-mcp.sh",
+      "args": []
+    }
+  }
+}
