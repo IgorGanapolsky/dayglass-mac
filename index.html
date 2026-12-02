@@ -149,6 +149,13 @@
     .hero p { font-size: 18px; color: var(--muted); max-width: 680px; margin: 0 auto 28px; }
 
     .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 26px; }
+    .text-link { display: inline-flex; align-items: center; padding: 13px 6px; font-weight: 600; font-size: 15px; color: var(--accent); text-decoration: none; }
+    .text-link:hover { text-decoration: underline; }
+    .proof-strip { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; max-width: 920px; margin: 4px auto 30px; padding: 14px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); font-size: 13.5px; color: var(--muted); }
+    .proof-strip li { display: flex; flex-direction: column; align-items: center; line-height: 1.35; }
+    .proof-strip strong { color: var(--text); font-weight: 700; }
+    .proof-strip span { font-size: 12px; }
+    @media (max-width: 640px) { .proof-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } }
     .cta-note { margin: -14px auto 20px; font-size: 14px; color: var(--muted); }
     .hero-ask { max-width: 720px; margin: 0 auto 22px; text-align: left; background: var(--surface); border: 1px solid rgba(56,189,248,0.35); border-radius: 12px; padding: 14px 18px; font-size: 16px; line-height: 1.5; }
     .hero-ask .dim { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 2px; }
@@ -364,18 +371,10 @@
         <a href="/demo" onclick="trackPricingEvent('demo_link_clicked', {source: 'nav'})">Watch demo</a>
         <a href="#features">Features</a>
         <a href="/privacy">Privacy</a>
-        <a href="#pricing">Pricing</a>
         <a href="#compare">vs. Granola</a>
-        <a href="#pricing" style="color: var(--accent); font-weight: 600;">See plans</a>
+        <a href="#pricing">See plans</a>
       </div>
     </nav>
-
-    <div class="trust-strip">
-      <span class="trust-badge">🎧 No bot in your calls</span>
-      <span class="trust-badge">🔌 Claude Code and Cursor read your live call over MCP</span>
-      <span class="trust-badge">🔒 Transcripts and screen text stay on your Mac</span>
-      <span class="trust-badge">💬 1-click consent note for the other people on the call</span>
-    </div>
 
     <section class="hero" id="install">
       <h1 id="heroHeadline">Your workday, remembered. On your Mac.</h1>
@@ -386,14 +385,17 @@
 
       <div class="cta-row">
         <a class="btn btn-primary" id="heroPrimaryCta" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg" onclick="trackPricingEvent('dmg_download_clicked', {source: 'hero_primary'})">Download free for Mac</a>
-        <a class="btn btn-secondary" href="#pricing" onclick="trackPricingEvent('hero_pro_clicked', {source: 'hero_secondary'})">See plans</a>
+        <a class="text-link" href="#pricing" onclick="trackPricingEvent('hero_pro_clicked', {source: 'hero_secondary'})">See plans &rarr;</a>
       </div>
       <p class="cta-note">No card. macOS 14+, Apple Silicon. <a href="/demo" id="heroDemoLink" onclick="trackPricingEvent('demo_link_clicked', {source: 'hero'})">Watch the 2-minute demo &rarr;</a></p>
 
-      <div class="hero-ask" id="heroAsk">
-        <div class="hero-ask-q"><span class="dim">You ask Claude</span> &ldquo;What did Alex commit to on the call?&rdquo;</div>
-        <div class="hero-ask-a"><span class="dim">Dayglass answers from your Mac</span> Alex committed to having the retry change ready by Thursday 4 PM.</div>
-      </div>
+      <ul class="proof-strip" id="proofStrip" aria-label="Facts about Dayglass">
+        <li><strong>392</strong> Mac downloads <span>as of Dec 2, 2026</span></li>
+        <li><strong>Signed and notarized</strong> by Apple <span>Developer ID 9GMM26JC5X</span></li>
+        <li><strong>Version 2.4.1</strong> <span><a href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest">release notes</a></span></li>
+        <li><strong>Listed on GetTried</strong> <span><a href="https://gettried.com/products/dayglass" target="_blank" rel="noopener">see the listing</a></span></li>
+        <li><strong>Made by Igor Ganapolsky</strong> <span><a href="https://github.com/IgorGanapolsky" target="_blank" rel="noopener">on GitHub</a></span></li>
+      </ul>
 
       <div class="split-hero" id="splitHero" aria-label="Illustration: a Zoom call with live captions on the left, Claude Code answering a question from the call on the right">
         <div class="split-grid">
@@ -414,7 +416,7 @@
         </div>
         <div class="illus-tag">Illustration</div>
       </div>
-      <!-- Real Explainer Video Player + Real High-DPI Product Screenshots Gallery -->
+
       <div class="showcase-wrap" id="demo">
         <div class="showcase-topbar">
           <div style="display: flex; align-items: center; gap: 12px;">
@@ -442,27 +444,20 @@
       </div>
       <div class="outcomes" id="outcomes">
         <div><strong>Decisions that don't get lost.</strong> Every call ends with who decided what.</div>
-        <div><strong>No follow-up email archaeology.</strong> Ask what was agreed instead of digging for it.</div>
-        <div><strong>Your agent already knows what was decided.</strong> Claude and Cursor read the call as it happens.</div>
+        <div><strong>No digging through email.</strong> Ask what was agreed instead.</div>
+        <div><strong>Your agent already knows.</strong> Claude and Cursor read the call as it happens.</div>
       </div>
       <section id="meeting-screenshots" aria-labelledby="shotsTitle" style="max-width: 980px; margin: 0 auto 30px; text-align: left;">
-        <div class="section-eyebrow" style="text-align:center;">Screenshots in your meetings</div>
         <h2 id="shotsTitle" style="font-size: clamp(24px, 3vw, 32px); text-align: center; margin: 6px 0 10px; letter-spacing: -0.01em;">Every screen from the call, next to what was said</h2>
-        <p style="color: var(--muted); text-align: center; max-width: 680px; margin: 0 auto 18px; font-size: 16px;">While you&rsquo;re on a call, Dayglass takes a picture of your screen every few seconds. In the transcript, each line shows the screen from that moment, so shared slides, dashboards and tickets stay next to what was said. Saved on your Mac.</p>
+        <p style="color: var(--muted); text-align: center; max-width: 680px; margin: 0 auto 18px; font-size: 16px;">During a call, Dayglass saves a picture of your screen every few seconds and shows it beside each transcript line. One switch hides them.</p>
         <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;">
           <video autoplay muted loop playsinline preload="none" poster="/media/meeting-shots-poster.jpg" width="1280" height="798" style="width:100%;height:auto;display:block;"><source src="/media/meeting-shots.mp4" type="video/mp4" /></video>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; font-size: 14px; color: var(--muted);">
-          <div><strong style="color: var(--text);">Beside each line.</strong> Slides, dashboards and tickets shared on the call sit next to what was said. Hover to see one big.</div>
-          <div><strong style="color: var(--text);">One switch.</strong> Hide screenshots when you want just the words. Dayglass keeps saving them either way.</div>
-          <div><strong style="color: var(--text);">After the call.</strong> Open the meeting to see every screen from it, each with its time.</div>
-        </div>
         <p style="font-size: 12.5px; color: var(--muted); margin-top: 8px; text-align:center;">The real app during a sample call. Names and screens are fictional.</p>
       </section>
-      <p style="margin: -8px 0 22px; font-size: 14px;"><a href="#pricing">Free for 10 meetings, then Pro is $149 a year or $19 a month.</a></p>
       <div class="install-box">
         <div class="install-box-title">
-          <span>🍺 Prefer Homebrew? Install the Apple-Notarized Cask</span>
+          <span>🍺 Prefer Homebrew?</span>
           <span style="color: var(--green);">macOS 14+ (Apple Silicon)</span>
         </div>
         <div class="cmd-row" style="margin-bottom: 0;">
@@ -471,7 +466,7 @@
           <button class="copy-btn" onclick="copyInstallCmd('cmdBrew', 'brew_install_copied')">Copy</button>
         </div>
       </div>
-      <div class="boundary" id="privacyBoundary" aria-labelledby="boundaryTitle">
+      <div class="boundary" id="privacyBoundary" aria-labelledby="boundaryTitle"><span id="privacy"></span><span id="trust"></span>
         <h2 id="boundaryTitle">Where your meeting data goes</h2>
         <dl>
           <div><dt>Recording and storage</dt><dd>On your Mac. Transcripts, screen text and notes stay in <code>~/.dayglass</code>, and audio is transcribed on the Mac and not kept by default. No bot joins the call.</dd></div>
@@ -479,285 +474,33 @@
           <div><dt>Claude and Cursor</dt><dd>Receive the context they ask for, and process it under their own policies.</dd></div>
         </dl>
       </div>
-      <section class="where" id="where" aria-labelledby="whereTitle">
-        <h2 id="whereTitle">Where your meetings go</h2>
-        <div class="where-grid">
-          <div class="where-col where-us">
-            <h3>Dayglass</h3>
-            <ul>
-              <li>Audio is transcribed on your Mac and not kept by default. Transcripts, screen text and notes stay there.</li>
-              <li>No bot joins your call.</li>
-              <li>You choose what, if anything, leaves the machine.</li>
-            </ul>
-          </div>
-          <div class="where-col">
-            <h3>Cloud notetakers</h3>
-            <ul>
-              <li>Recordings and notes are processed and stored on the vendor's servers. Otter, for one, <a href="https://otter.ai/privacy-security" rel="noopener" target="_blank">says it stores data on AWS S3</a>.</li>
-              <li>Many join the call as a bot by default; Fathom and Otter also offer bot-free modes now.</li>
-              <li>Your notes live in their account system.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-      <!-- Clean Human-Readable Output Preview ("The After State") -->
-      <div id="notes-preview" style="max-width: 920px; margin: 0 auto 24px; text-align: left; background: var(--surface); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 16px; padding: 20px 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.45);">
-        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px;">
-          <div>
-            <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green);">✓ Generated Locally 2 Seconds After Hanging Up</span>
-            <h3 style="font-size: 17px; font-weight: 800; color: var(--text); margin-top: 2px;">Q4 Architecture &amp; Customer Rollout Sync (Zoom • AirPods • No Bot Joined)</h3>
-          </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button class="copy-btn" id="consentCopyBtn" onclick="copyConsentSnippet()" style="border-color: rgba(52, 211, 153, 0.45); color: var(--green);">📋 Copy 1-Click Call Consent Chat Note</button>
-            <span style="font-size: 11.5px; color: var(--muted); font-family: var(--mono); padding: 5px 10px; background: #090a0f; border-radius: 6px; border: 1px solid var(--border);">~/.dayglass/dayglass.sqlite</span>
-          </div>
-        </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
-          <div style="background: #0b0d14; border: 1px solid var(--border); border-radius: 10px; padding: 14px;">
-            <div style="font-size: 11.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; margin-bottom: 8px;">Decisions</div>
-            <ul style="list-style: none; font-size: 13px; color: var(--text); line-height: 1.65;">
-              <li>✓ Keep the notes database on the laptop.</li>
-              <li>✓ Skip a cloud vector database.</li>
-              <li>✓ Send the follow-up the same day.</li>
-            </ul>
-          </div>
-          <div style="background: #0b0d14; border: 1px solid var(--border); border-radius: 10px; padding: 14px;">
-            <div style="font-size: 11.5px; font-weight: 700; color: var(--purple); text-transform: uppercase; margin-bottom: 8px;">Action items</div>
-            <ul style="list-style: none; font-size: 13px; color: var(--text); line-height: 1.65;">
-              <li>☐ <strong>Alex:</strong> Ship the retry change before Thursday 4 PM.</li>
-              <li>☐ <strong>Mina:</strong> Send the updated diagram to the design partner.</li>
-              <li>☐ <strong>Sam:</strong> Confirm the Thursday review.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-
-
-
-      <!-- Testimonials: none verified yet. Add real, named quotes here when we have them.
-      <div class="testimonials" hidden></div>
-      -->
-
-
-
     </section>
 
-    <!-- Core Capabilities with Custom Vector Illustrations -->
     <section class="story-section" id="features">
-      <div class="section-eyebrow">Core Capabilities</div>
       <h2>Meeting notes your coding agent can read while the call is live</h2>
-      <div class="sub">No bots in your calendar invites, transcripts and screen text stay on your Mac, and no manual note-taking.</div>
       <div class="story-grid">
-        <!-- Card 5 -->
         <div class="story-card">
-          <div>
-            <div class="card-illustration">
-              <svg viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="16" y="26" width="88" height="44" rx="8" fill="#111827" stroke="#38bdf8" stroke-opacity="0.5"/>
-                <text x="26" y="52" fill="#38bdf8" font-size="10.5" font-family="monospace" font-weight="700">Dayglass DB</text>
-                <path d="M110 48 H196 M190 43 L196 48 L190 53" stroke="#34d399" stroke-width="1.8" stroke-dasharray="4 3"/>
-                <text x="126" y="40" fill="#34d399" font-size="9" font-family="monospace">JSON-RPC MCP</text>
-                <rect x="204" y="20" width="100" height="25" rx="6" fill="#111827" stroke="#a78bfa" stroke-opacity="0.5"/>
-                <text x="216" y="36" fill="#e2e8f0" font-size="9.5" font-family="sans-serif" font-weight="600">Claude Code</text>
-                <rect x="204" y="51" width="100" height="25" rx="6" fill="#111827" stroke="#38bdf8" stroke-opacity="0.5"/>
-                <text x="216" y="67" fill="#e2e8f0" font-size="9.5" font-family="sans-serif" font-weight="600">Cursor IDE</text>
-              </svg>
-            </div>
-            <h3>🔌 Live meeting for Claude and your other agents</h3>
-            <p>When a meeting is in progress, Claude Desktop, Claude Code, Cursor, and the other agents on your Mac read who is talking and what was just said. They call the local MCP tool <code>dayglass_get_live_meeting</code>. The MCP server runs on your Mac.</p>
-          </div>
-          <span class="card-meta-tag">dayglass doctor --install-mcp</span>
+          <h3>🔌 Live meeting for Claude and Cursor</h3>
+          <p>During a call, Claude Code, Cursor and other agents on your Mac call the local MCP tool <code>dayglass_get_live_meeting</code> to read who is talking and what was just said.</p>
         </div>
-
-        <!-- Card 1 -->
         <div class="story-card">
-          <div>
-            <div class="card-illustration">
-              <svg viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="14" y="18" width="94" height="60" rx="10" fill="#111827" stroke="#38bdf8" stroke-opacity="0.45"/>
-                <circle cx="36" cy="48" r="10" fill="#ef4444" fill-opacity="0.25"/>
-                <circle cx="36" cy="48" r="5" fill="#ef4444"/>
-                <text x="54" y="44" fill="#f8fafc" font-size="10" font-family="sans-serif" font-weight="700">AirPods</text>
-                <text x="54" y="58" fill="#34d399" font-size="9" font-family="monospace">0 Bots</text>
-                <path d="M122 48 H142 M136 43 L142 48 L136 53" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
-                <!-- Audio Waveform Bars -->
-                <rect x="156" y="34" width="4" height="28" rx="2" fill="#38bdf8"/>
-                <rect x="166" y="22" width="4" height="52" rx="2" fill="#34d399"/>
-                <rect x="176" y="30" width="4" height="36" rx="2" fill="#38bdf8"/>
-                <rect x="186" y="18" width="4" height="60" rx="2" fill="#34d399"/>
-                <rect x="196" y="28" width="4" height="40" rx="2" fill="#38bdf8"/>
-                <rect x="206" y="36" width="4" height="24" rx="2" fill="#38bdf8"/>
-                <rect x="224" y="24" width="82" height="48" rx="8" fill="#111827" stroke="#34d399" stroke-opacity="0.45"/>
-                <text x="234" y="45" fill="#34d399" font-size="10" font-family="monospace" font-weight="700">LOCAL WAV</text>
-                <text x="234" y="60" fill="#94a3b8" font-size="9" font-family="monospace">16kHz PCM</text>
-              </svg>
-            </div>
-            <h3>🎧 Bot-free headphone &amp; mic recording</h3>
-            <p>Captures both sides of Zoom, Google Meet, and Teams calls directly from macOS system audio (including AirPods) and your microphone, with no recording bot joining the call.</p>
-          </div>
-          <span class="card-meta-tag">macOS ScreenCaptureKit + Local Whisper</span>
+          <h3>🎧 No bot, AirPods included</h3>
+          <p>Records both sides of Zoom, Meet and Teams calls from macOS system audio and your microphone. Nobody new joins the call.</p>
         </div>
-
-        <!-- Card 2 -->
         <div class="story-card">
-          <div>
-            <div class="card-illustration">
-              <svg viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="18" y="14" width="284" height="68" rx="10" fill="#111827" stroke="#262a3b"/>
-                <rect x="30" y="24" width="76" height="14" rx="4" fill="#34d399" fill-opacity="0.18"/>
-                <text x="36" y="34" fill="#34d399" font-size="9" font-family="monospace" font-weight="700">✓ DECISIONS</text>
-                <rect x="30" y="45" width="16" height="16" rx="4" stroke="#38bdf8" stroke-width="1.6"/>
-                <path d="M34 53 L37 56 L43 49" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
-                <text x="54" y="56" fill="#e2e8f0" font-size="10.5" font-family="sans-serif">Ship staging rollout by Thursday 4 PM</text>
-                <rect x="234" y="22" width="56" height="20" rx="5" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-opacity="0.4"/>
-                <text x="242" y="35" fill="#38bdf8" font-size="9" font-family="monospace">Export</text>
-              </svg>
-            </div>
-            <h3>📋 Automatic meeting notes &amp; follow-ups</h3>
-            <p>As soon as a call ends, Dayglass extracts key decisions, action items by owner, and a ready-to-send follow-up email draft.</p>
-          </div>
-          <span class="card-meta-tag">1-Click Markdown Export &amp; Follow-Up</span>
+          <h3>📋 Notes ready when you hang up</h3>
+          <p>Decisions, action items by owner, and a follow-up email draft, written on your Mac.</p>
         </div>
-
-        <!-- Card 3 -->
         <div class="story-card">
-          <div>
-            <div class="card-illustration">
-              <svg viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <line x1="65" y1="48" x2="155" y2="26" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.5"/>
-                <line x1="65" y1="48" x2="155" y2="70" stroke="#a78bfa" stroke-opacity="0.5" stroke-width="1.5"/>
-                <line x1="155" y1="26" x2="250" y2="48" stroke="#34d399" stroke-opacity="0.5" stroke-width="1.5"/>
-                <line x1="155" y1="70" x2="250" y2="48" stroke="#34d399" stroke-opacity="0.5" stroke-width="1.5"/>
-                <circle cx="65" cy="48" r="20" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
-                <text x="49" y="51" fill="#38bdf8" font-size="9.5" font-family="monospace" font-weight="700">OCR</text>
-                <circle cx="155" cy="26" r="16" fill="#111827" stroke="#a78bfa" stroke-width="1.8"/>
-                <text x="142" y="29" fill="#c4b5fd" font-size="8.5" font-family="monospace">Audio</text>
-                <circle cx="155" cy="70" r="16" fill="#111827" stroke="#a78bfa" stroke-width="1.8"/>
-                <text x="140" y="73" fill="#c4b5fd" font-size="8.5" font-family="monospace">Notes</text>
-                <rect x="220" y="30" width="84" height="36" rx="8" fill="#111827" stroke="#34d399" stroke-width="1.8"/>
-                <text x="230" y="51" fill="#34d399" font-size="10" font-family="monospace" font-weight="700">SQLite FTS5</text>
-              </svg>
-            </div>
-            <h3>🔍 Search every call and everything shared in it</h3>
-            <p>Find any shared slide, terminal stack trace, doc, or spoken quote across your calls. Dayglass captures the meeting screen and slides during a call, so what was shared is searchable afterward.</p>
-          </div>
-          <span class="card-meta-tag">Meeting screen and slide capture + local search</span>
-        </div>
-
-        <!-- Card 4 -->
-        <div class="story-card">
-          <div>
-            <div class="card-illustration">
-              <svg viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="22" y="16" width="276" height="64" rx="12" fill="#111827" stroke="#a78bfa" stroke-opacity="0.55"/>
-                <circle cx="48" cy="48" r="14" fill="#a78bfa" fill-opacity="0.2" stroke="#a78bfa"/>
-                <text x="42" y="52" fill="#e2e8f0" font-size="12">✨</text>
-                <text x="72" y="41" fill="#f8fafc" font-size="10.5" font-family="sans-serif" font-weight="700">Live Call Catch-Me-Up (⌘⇧Space)</text>
-                <text x="72" y="58" fill="#94a3b8" font-size="9.5" font-family="monospace">"Ask about the Q4 latency target"</text>
-              </svg>
-            </div>
-            <h3>✨ Live call assistant &amp; catch-me-up</h3>
-            <p>Joined late or zoned out? Click "Catch Me Up" to see what was just proposed, how it connects to prior meetings, and the sharpest questions to ask next.</p>
-          </div>
-          <span class="card-meta-tag">Shortcut: ⌘⇧Space • Optional Private HUD</span>
-        </div>
-
-        <!-- Card 6 -->
-        <div class="story-card">
-          <div>
-            <div class="card-illustration">
-              <svg viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="20" y="24" width="110" height="48" rx="8" fill="#111827" stroke="#fbbf24" stroke-opacity="0.55"/>
-                <text x="32" y="45" fill="#fbbf24" font-size="10.5" font-family="monospace" font-weight="700">★ 15:00 Focus</text>
-                <text x="32" y="60" fill="#94a3b8" font-size="9" font-family="monospace">⌘⌃B Recording</text>
-                <path d="M140 48 H178 M172 43 L178 48 L172 53" stroke="#fbbf24" stroke-width="1.8"/>
-                <rect x="188" y="20" width="112" height="56" rx="8" fill="#111827" stroke="#34d399" stroke-opacity="0.55"/>
-                <text x="202" y="42" fill="#34d399" font-size="10.5" font-family="monospace" font-weight="700">SKILL.md</text>
-                <text x="202" y="58" fill="#cbd5e1" font-size="9" font-family="monospace">Reusable SOP</text>
-              </svg>
-            </div>
-            <h3>⭐ Turn 15-minute focus into reusable playbooks</h3>
-            <p>Press ⌘⌃B while debugging or shipping a workflow. Dayglass summarizes the exact steps you took into a clean checklist or reusable agent skill.</p>
-          </div>
-          <span class="card-meta-tag">Shortcut: ⌘⌃B • Starred Work Sessions</span>
+          <h3>🔍 Search what was said and shown</h3>
+          <p>Find a shared slide, a stack trace or a quote across every call. Turn on screen memory to search what you saw outside meetings too.</p>
         </div>
       </div>
     </section>
 
-    <!-- On-Device Architecture Diagram Section -->
-    <section class="arch-card" id="architecture">
-      <div class="section-eyebrow">How it works on your Mac</div>
-      <h2 style="font-size: 26px; font-weight: 800; margin-bottom: 8px;">Capture, store and search on Apple Silicon</h2>
-      <p style="color: var(--muted); font-size: 14.5px; max-width: 720px; margin: 0 auto 22px;">
-        Meeting transcripts, screen text and summaries are stored in <code>~/.dayglass/dayglass.sqlite</code> on your Mac. Optional setting: continuous screen memory, which captures your screen outside meetings too, so you can search what you saw last week. Turn it on or off in settings.
-      </p>
-      <svg viewBox="0 0 960 150" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-width: 100%; height: auto;">
-        <rect x="12" y="24" width="205" height="102" rx="14" fill="#0b0e17" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5"/>
-        <text x="30" y="54" fill="#38bdf8" font-size="12" font-family="monospace" font-weight="700">1. MACOS CAPTURE</text>
-        <text x="30" y="76" fill="#e2e8f0" font-size="12" font-family="sans-serif">ScreenCaptureKit Audio</text>
-        <text x="30" y="96" fill="#94a3b8" font-size="11" font-family="sans-serif">+ Apple Vision Neural OCR</text>
-
-        <path d="M225 75 H255 M249 69 L255 75 L249 81" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
-
-        <rect x="264" y="24" width="215" height="102" rx="14" fill="#0b0e17" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1.5"/>
-        <text x="282" y="54" fill="#c4b5fd" font-size="12" font-family="monospace" font-weight="700">2. LOCAL SQLITE MEMORY</text>
-        <text x="282" y="76" fill="#e2e8f0" font-size="12" font-family="sans-serif">SQLite FTS5 + Hybrid Search</text>
-        <text x="282" y="96" fill="#94a3b8" font-size="11" font-family="sans-serif">Stored in `~/.dayglass`</text>
-
-        <path d="M487 75 H517 M511 69 L517 75 L511 81" stroke="#a78bfa" stroke-width="2" stroke-linecap="round"/>
-
-        <rect x="526" y="24" width="195" height="102" rx="14" fill="#0b0e17" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="1.5"/>
-        <text x="544" y="54" fill="#fbbf24" font-size="12" font-family="monospace" font-weight="700">3. PRIVACY GUARD</text>
-        <text x="544" y="76" fill="#e2e8f0" font-size="12" font-family="sans-serif">Skips Password Managers</text>
-        <text x="544" y="96" fill="#94a3b8" font-size="11" font-family="sans-serif">&amp; Withholds Never-share terms</text>
-
-        <path d="M729 75 H759 M753 69 L759 75 L753 81" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
-
-        <rect x="768" y="24" width="180" height="102" rx="14" fill="#0b0e17" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.5"/>
-        <text x="786" y="54" fill="#34d399" font-size="12" font-family="monospace" font-weight="700">4. YOUR WORKFLOW</text>
-        <text x="786" y="76" fill="#e2e8f0" font-size="12" font-family="sans-serif">Clean Markdown Notes</text>
-        <text x="786" y="96" fill="#94a3b8" font-size="11" font-family="sans-serif">+ Claude / Cursor MCP</text>
-      </svg>
-    </section>
-
-    <!-- Trust, Founder & Verifiable Privacy Section (Addressing Claude #1 & Gemini #2) -->
-    <section class="story-section" id="trust"><span id="privacy"></span>
-      <div class="section-eyebrow">Why Engineers &amp; Founders Trust Dayglass</div>
-      <h2>What stays on your Mac, and what can leave</h2>
-      <div class="sub">Transcripts, screen text and notes stay on your Mac. The one thing that can leave is text sent to a cloud model, and only if you turn one on for Ask AI.</div>
-      <div class="story-grid">
-        <div class="story-card">
-          <div>
-            <h3>👤 Built by Igor Ganapolsky &bull; Inspectable Local SQLite</h3>
-            <p>Built by AI systems engineer <a href="https://github.com/IgorGanapolsky" target="_blank" rel="noopener" style="color: var(--accent);">Igor Ganapolsky</a> after getting tired of cloud meeting bots joining sensitive engineering and customer calls. Every table lives in plain SQLite at <code>~/.dayglass/dayglass.sqlite</code>. Inspect it with <code>sqlite3</code>, and watch the network with Little Snitch or <code>lsof -i</code> if you want to check us.</p>
-          </div>
-          <span class="card-meta-tag">Apple Developer ID: 9GMM26JC5X</span>
-        </div>
-
-        <div class="story-card">
-          <div>
-            <h3>💬 Built-In 1-Click Call Consent Snippet</h3>
-            <p>Recording without a bot still requires etiquette and consent. Click <strong>Copy Call Consent Note</strong> inside Dayglass (or above) to drop a friendly one-liner into Zoom/Meet chat: <em>"I'm taking local notes on my Mac with Dayglass (no cloud bot)—happy to share the summary after!"</em></p>
-          </div>
-          <span class="card-meta-tag">Turns Privacy Into a Selling Point</span>
-        </div>
-
-        <div class="story-card">
-          <div>
-            <h3>🛡️ Ask AI: cloud model or local model, your choice</h3>
-            <p>Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. Other text, such as company names and project names, goes as written. With a local model nothing leaves the Mac. Windows of password managers such as 1Password and Bitwarden are skipped during capture.</p>
-          </div>
-          <span class="card-meta-tag">Cloud model is your choice</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Pricing Section -->
     <section id="compare" class="compare">
-      <div class="section-eyebrow">Honest Comparison</div>
       <h2>How Dayglass compares to Granola, MacWhisper, Fathom &amp; Screenpipe</h2>
-      <div class="sub">Side-by-side comparison of macOS meeting and screen memory tools (as of October 2026).</div>
+      <div class="sub">As of October 2026, from each tool's own site.</div>
       <table>
         <thead>
           <tr>
@@ -771,63 +514,42 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>Bot-Free Call Capture (AirPods + Mic)</strong></td>
-            <td><strong>Yes (native ScreenCaptureKit)</strong></td>
-            <td>Yes (bot-free)</td>
-            <td>Yes (manual/system audio)</td>
-            <td>Join as a bot by default. Fathom has bot-free capture on Mac (beta, every plan including Free); Otter's desktop app records without a bot</td>
-            <td>Yes (24/7 local capture)</td>
+            <td><strong>No bot in the call</strong></td>
+            <td><strong>Yes</strong></td>
+            <td>Yes</td>
+            <td>Yes (system audio)</td>
+            <td>Bot by default; bot-free desktop options</td>
+            <td>Yes</td>
           </tr>
           <tr>
-            <td><strong>Where Transcripts &amp; Notes Live</strong></td>
-            <td><strong>Transcripts, screen text and database stay on your Mac (`~/.dayglass`); audio is not kept by default</strong></td>
-            <td>Notes and transcripts stored on Granola's cloud (AWS, US) and cached on your Mac; audio deleted after transcription</td>
-            <td>Local on Mac</td>
-            <td>Vendor cloud servers</td>
+            <td><strong>Where notes live</strong></td>
+            <td><strong>On your Mac</strong></td>
+            <td>Granola's cloud, cached on your Mac</td>
+            <td>On your Mac</td>
+            <td>Vendor cloud</td>
             <td>Local disk</td>
           </tr>
           <tr>
-            <td><strong>Search Slides &amp; Shared Screens</strong></td>
-            <td><strong>Yes (Apple Vision OCR + SQLite FTS5)</strong></td>
-            <td>Snapshots of screens other people share, attached to the note (Mac, macOS 14+)</td>
-            <td>No (audio files only)</td>
-            <td>Otter captures shared slides and screenshots in meetings</td>
-            <td>Yes (OCR + audio search)</td>
+            <td><strong>Search shared screens</strong></td>
+            <td><strong>Yes (screen text search)</strong></td>
+            <td>Snapshots attached to notes</td>
+            <td>No</td>
+            <td>Otter captures shared slides</td>
+            <td>Yes</td>
           </tr>
           <tr>
-            <td><strong>Claude Code &amp; Cursor access (MCP)</strong></td>
-            <td><strong>Yes. Local MCP server. Claude and Cursor can read the live transcript while the call is in progress, plus screen text</strong></td>
-            <td>Yes. Hosted MCP server (launched Feb 2026); free plan covers 30 days of notes, no transcripts</td>
-            <td>No official MCP server. Official command-line tool and community wrappers</td>
-            <td>Yes. Hosted MCP servers (Fathom and Otter), connected with sign-in</td>
-            <td>Yes. Local MCP server (search and video export)</td>
+            <td><strong>Claude and Cursor (MCP)</strong></td>
+            <td><strong>Local, live during the call</strong></td>
+            <td>Hosted, after the call</td>
+            <td>No official server</td>
+            <td>Hosted, with sign-in</td>
+            <td>Local, search and video export</td>
           </tr>
-          <tr>
-            <td><strong>Free Tier Includes Bot-Free Recording</strong></td>
-            <td><strong>Yes (first 10 meetings, no card)</strong></td>
-            <td>Free plan with limits</td>
-            <td>Free basic Whisper model</td>
-            <td>Free plans available</td>
-            <td>Open-source CLI / paid desktop</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3 style="margin-top: 28px;">Other local, bot-free options</h3>
-      <table>
-        <thead>
-          <tr><th>Tool</th><th>Price (from each tool's own site)</th><th>MCP for Claude and Cursor</th><th>Where it runs</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>Dayglass</strong></td><td>Free for 10 meetings, then Pro $19/month or $149/year</td><td>Local MCP server, live transcript during the call</td><td>Recording and storage on your Mac</td></tr>
-          <tr><td>Anarlog (formerly Hyprnote)</td><td>Free; Pro $14/person/month or $140/person/year</td><td>MCP included on the Free plan</td><td>On-device by default; cloud transcription and cloud model are Pro features</td></tr>
-          <tr><td>Meetily</td><td>Community edition free and open source; Pro $10/user/month billed annually</td><td>MCP on Pro</td><td>Transcription on your device by default</td></tr>
         </tbody>
       </table>
     </section>
 
     <section id="pricing">
-      <div class="section-eyebrow">Simple, Transparent Pricing</div>
       <h2 style="text-align: center; font-size: 30px; font-weight: 800; margin-bottom: 8px;">Try it on your next 10 meetings. Pay when it earns its place.</h2>
       <div class="pricing-grid three">
         <div class="card">
@@ -836,12 +558,10 @@
           <div class="price">$0 <span>first 10 meetings</span></div>
           <div class="tagline">Everything included for your first 10 meetings.</div>
           <ul class="features">
-            <li><span><strong>Everything included</strong> for 10 meetings, including Ask AI, AI briefs and the Claude/Cursor live link</span></li>
             <li><span>After that, capture, transcripts, search and export stay free</span></li>
-            <li><span>After that, Ask AI on older history, AI briefs and the Claude/Cursor live link need Pro</span></li>
+            <li><span>Ask AI on older history, AI briefs and the Claude/Cursor live link need Pro</span></li>
           </ul>
-          <a class="btn btn-secondary" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg" onclick="trackPricingEvent('dmg_download_clicked', {plan: 'free', source: 'pricing_card'})">Download Free (.DMG)</a>
-          <p class="trial-note">macOS 14+. No credit card.</p>
+          <a class="text-link" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg" onclick="trackPricingEvent('dmg_download_clicked', {plan: 'free', source: 'pricing_card'})">Download the free .dmg &rarr;</a>
         </div>
 
         <div class="card featured">
@@ -852,17 +572,14 @@
             <button type="button" id="billAnnual" aria-pressed="true">Annual</button>
           </div>
           <div class="price"><span id="proPrice">$149</span> <span id="proPeriod">/ year</span> <span class="save-label" id="proSave">Save 35%</span></div>
-          <div class="tagline">Pro unlocks everything, on every meeting, with no cap.</div>
+          <div class="tagline">Everything, on every meeting, with no cap.</div>
           <ul class="features">
-            <li><span><strong>Claude Code and Cursor live link</strong> over MCP, during the call</span></li>
+            <li><span><strong>Claude Code and Cursor live link</strong> during the call</span></li>
             <li><span><strong>Ask AI on older history</strong> and AI briefs</span></li>
-            <li><span>Unlimited meetings, summaries, action items and follow-up drafts</span></li>
-            <li><span>Starred Focus Sessions (⌘⌃B)</span></li>
+            <li><span>Unlimited meetings, summaries and follow-up drafts</span></li>
           </ul>
-          <a class="btn btn-primary" id="proBuy" href="#pricing" data-buy="pro_annual">Get Pro &mdash; $149/year</a>
-          <p class="guarantee">14-day money-back guarantee. Just email <a href="mailto:igor@dayglass.io?subject=Dayglass%20refund">igor@dayglass.io</a>.</p>
-          <p class="trial-note">$19/month billed monthly, or $149/year. Cancel anytime.</p>
-          <p class="trial-note"><a href="#critique">What would stop you from paying?</a></p>
+          <a class="btn btn-secondary" id="proBuy" href="#pricing" data-buy="pro_annual">Get Pro &mdash; $149/year</a>
+          <p class="trial-note">$19/month or $149/year. Cancel anytime.</p>
         </div>
 
         <div class="card">
@@ -870,100 +587,60 @@
           <div class="plan-name">Lifetime</div>
           <div class="price">$199 <span class="price-note">once &middot; <s>$249</s> after the first 100</span></div>
           <div class="tagline">Pay once. Everything in Pro.</div>
-          <ul class="features">
-            <li><span><strong>Everything in Pro</strong>, with no subscription</span></li>
-            <li><span>Claude Code and Cursor live link, Ask AI, AI briefs</span></li>
-            <li><span>Unlimited meetings</span></li>
-          </ul>
           <a class="btn btn-secondary" href="#pricing" data-buy="lifetime">Get Lifetime &mdash; $199 once</a>
-          <p class="guarantee">14-day money-back guarantee. Just email <a href="mailto:igor@dayglass.io?subject=Dayglass%20refund">igor@dayglass.io</a>.</p>
           <p class="trial-note">One payment. No renewal.</p>
         </div>
       </div>
       <div class="buy-trust" id="buyTrust" aria-label="What happens when you buy">
-        <div><strong>Checkout on Stripe</strong>Secure checkout hosted by Stripe. Dayglass never sees your card number.</div>
-        <div><strong>Key on the next screen</strong>Your license key appears right after you pay. Paste it in Dayglass Settings. No account to create.</div>
-        <div><strong>14-day money back</strong>Email <a href="mailto:igor@dayglass.io?subject=Dayglass%20refund">igor@dayglass.io</a> within 14 days for a full refund. No form.</div>
-        <div><strong>Your notes stay yours</strong>Transcripts and screen text stay on your Mac whether you pay or not. Export works on the free plan too.</div>
+        <div><strong>Checkout on Stripe</strong>Dayglass never sees your card number.</div>
+        <div><strong>Key on the next screen</strong>Paste it in Dayglass Settings. No account.</div>
+        <div><strong>14-day money back</strong>Email <a href="mailto:igor@dayglass.io?subject=Dayglass%20refund">igor@dayglass.io</a>. No form.</div>
+        <div><strong>Your notes stay yours</strong>They stay on your Mac whether you pay or not.</div>
       </div>
-      <p class="team-note">Buying for a team? Email <a href="mailto:igor@dayglass.io?subject=Dayglass%20for%20my%20team">igor@dayglass.io</a> with your team size for per-seat pricing.</p>
-      <div class="after-call" id="afterCall">
-        <div class="section-eyebrow">What you stop doing after every call</div>
-        <h3 style="margin: 4px 0 10px;">The call ends. The busywork is already done.</h3>
-        <ol>
-          <li>Dayglass writes the decisions, the action items by owner, and a follow-up email draft on your Mac.</li>
-          <li>You ask Claude Code or Cursor to plan the change that was agreed. It reads the meeting from Dayglass, so you do not retype it.</li>
-          <li>If Claude already has your Linear or Gmail connector, ask it to file the action items or save the follow-up as a draft. You review before anything is sent.</li>
-        </ol>
-        <p style="font-size: 12px; color: var(--muted); margin: 0;">Step 3 uses connectors you set up in Claude yourself. Dayglass does not send anything on its own.</p>
-      </div>
+      <p class="team-note">Buying for a team? Email <a href="mailto:igor@dayglass.io?subject=Dayglass%20for%20my%20team">igor@dayglass.io</a> for per-seat pricing.</p>
       <div id="callToTask" style="margin-top: 22px; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 14px; padding: 22px;">
-        <div class="section-eyebrow">An example, not a customer story</div>
         <h3 style="margin: 4px 0 10px;">From a client call to a task</h3>
-        <ol style="color: var(--muted); line-height: 1.6; margin: 0 0 10px 18px;">
-          <li>On the call, the client changes a requirement: retry the payment webhook two times, not five.</li>
-          <li>While the call is still running, you ask Claude Code or Cursor to plan that change. It reads the live transcript from Dayglass over MCP.</li>
-          <li>It works from what was said, so you do not retype what the client asked for.</li>
-        </ol>
-        <p style="font-size: 12px; color: var(--muted); margin: 0;">An illustration with made-up details. Results depend on your call, your agent and your code.</p>
+        <p style="color: var(--muted); line-height: 1.6; margin: 0 0 10px;">On a call, the client says to retry the payment webhook two times, not five. Before the call ends, you ask Claude Code to plan the change. It reads the live transcript from Dayglass, so you don&rsquo;t retype what was asked.</p>
+        <p style="font-size: 12px; color: var(--muted); margin: 0;">An example with made-up details, not a customer story.</p>
       </div>
     </section>
 
     <section id="faq" class="story-section" style="margin-top: 44px;">
-      <div class="section-eyebrow">Frequently Asked Questions</div>
-      <h2>Everything you need to know before installing</h2>
+      <h2>Questions before you install</h2>
       <div class="story-grid" style="margin-top: 20px;">
         <div class="story-card">
-          <h3>What happens after I pay?</h3>
-          <p>Stripe takes the payment, then the next screen shows your license key. Open Dayglass, go to Settings, and paste the key with the email you paid with. There is no account to create, and the key is checked on your Mac.</p>
-        </div>
-        <div class="story-card">
-          <h3>Can I cancel or get a refund?</h3>
-          <p>Yes. Pro is billed monthly or yearly, and you can cancel any time by emailing <a href="mailto:igor@dayglass.io?subject=Cancel%20Dayglass">igor@dayglass.io</a>. Any plan gets a full refund within 14 days. If you stop paying, your meetings, transcripts, search and export stay on your Mac and keep working.</p>
-        </div>
-        <div class="story-card">
           <h3>How does Dayglass record AirPods calls without a bot?</h3>
-          <p>Dayglass uses native macOS <code>ScreenCaptureKit</code> to record both your microphone and headphone/system audio directly on Apple Silicon. No bot joins your Zoom, Teams, or Meet call.</p>
+          <p>It uses the Mac's own <code>ScreenCaptureKit</code> to record your microphone and system audio. No bot joins your Zoom, Teams or Meet call.</p>
         </div>
         <div class="story-card">
           <h3>Does any screen or audio data leave my Mac?</h3>
-          <p>Transcripts, screen text and notes stay on your Mac in <code>~/.dayglass/dayglass.sqlite</code>. Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. Other text goes as written. With a local model nothing leaves the Mac. Windows of password managers such as 1Password and Bitwarden are skipped during capture.</p>
+          <p>Transcripts, screen text and notes stay in <code>~/.dayglass/dayglass.sqlite</code>. Audio is not kept by default. Only if you pick a cloud model for Ask AI are your question and the relevant meeting text sent to it. Password manager windows are skipped.</p>
         </div>
         <div class="story-card">
           <h3>Can Claude and other agents see a meeting while it is still in progress?</h3>
-          <p>Yes. Dayglass keeps the call on your Mac. Claude, Cursor, and the other agents you run there call <code>dayglass_get_live_meeting</code> and get the speaker-tagged transcript, the people on the call, and the shared screen while the meeting continues.</p>
+          <p>Yes. They call <code>dayglass_get_live_meeting</code> on your Mac and get the speaker-tagged transcript, the people on the call and the shared screen.</p>
         </div>
         <div class="story-card">
           <h3>Why choose Dayglass over Granola or MacWhisper?</h3>
-          <p>Granola is great for bot-free meeting notes, and MacWhisper is great for transcribing audio files. Granola also has a hosted MCP server for your notes. Dayglass keeps <strong>meeting notes stored on your Mac</strong>, adds <strong>searchable meeting screen and slide capture</strong>, and runs a <strong>local MCP server</strong> so Claude, Cursor, and the other agents on your Mac can read the meeting while it is still in progress.</p>
+          <p>Granola is great for bot-free notes and MacWhisper for transcribing files. Dayglass keeps notes on your Mac, searches what was shown on screen, and lets agents read the meeting while it is live.</p>
+        </div>
+        <div class="story-card">
+          <h3>How do I tell people on the call?</h3>
+          <p>Dayglass has a one-click consent note to paste into the call chat. Always follow the recording laws where you and the other people are.</p>
+        </div>
+        <div class="story-card">
+          <h3>What happens after I pay, and can I get a refund?</h3>
+          <p>Stripe shows your license key on the next screen; paste it in Settings. Cancel any time, and any plan gets a full refund within 14 days by email.</p>
         </div>
       </div>
-    </section>
-
-    <div class="consent-box">
-      <strong>🔒 Privacy Policy &amp; Participant Consent:</strong> Dayglass keeps your transcripts, screen text and database on your Mac under <code>~/.dayglass</code>, and we run no server that receives them. Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. With a local model nothing leaves the Mac. Use the built-in <strong>1-Click Call Consent Snippet</strong> to notify call participants and always follow applicable call-recording consent laws in your jurisdiction. Questions or security audits? Contact founder Igor Ganapolsky via <a href="https://github.com/IgorGanapolsky/dayglass-mac/issues" style="color: var(--accent);">GitHub Issues</a>.
-    </div>
-
-    <section id="critique" class="story-section" style="margin-top: 44px;">
-      <div class="section-eyebrow">Tell us what is wrong</div>
-      <h2>What would stop you from paying?</h2>
-      <p style="color: var(--muted); max-width: 68ch;">Email us and nothing is posted publicly. Pro is $149 a year or $19 a month, and the founding Lifetime is $199 once for the first 100 buyers, then $249.</p>
-      <ul style="color: var(--muted); line-height: 1.6;">
-        <li>What broke on your Mac?</li>
-        <li>Why wouldn't you pay for Pro?</li>
-        <li>If another agent can read a meeting while it is happening, what should it not be able to see?</li>
-        <li>Who else gets recorded, and how should the app ask them?</li>
-        <li>What did you expect to stay on the Mac?</li>
-      </ul>
-      <p><a class="btn btn-secondary" id="feedbackMail" href="mailto:igor@dayglass.io?subject=What%20stopped%20me">Email us what stopped you</a></p>
     </section>
 
     <section class="story-section" id="download" style="text-align: center;">
       <h2>Download Dayglass</h2>
       <p>Free for your next 10 meetings. No card. macOS 14+, Apple Silicon.</p>
       <p><a class="btn btn-primary" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg" onclick="trackPricingEvent('dmg_download_clicked', {source: 'bottom_download'})">Download free for Mac</a></p>
+      <p id="critique" style="font-size: 14px; color: var(--muted);">Something stopping you? <a id="feedbackMail" href="mailto:igor@dayglass.io?subject=What%20stopped%20me">Email us what it is</a>. Nothing is posted publicly.</p>
     </section>
-
     <footer>
       Dayglass for macOS &bull; Signed &amp; Notarized by Apple (Developer ID 9GMM26JC5X) &bull;
       <a href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest" style="color: var(--accent);">Release Notes</a> &bull;
