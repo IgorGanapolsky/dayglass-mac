@@ -17,8 +17,5 @@
     "screen memory",
     "macos",
     "local"
-  ],
-  "network": {
-    "hosts": []
-  }
+  ]
 }
