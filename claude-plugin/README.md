@@ -47,7 +47,7 @@ The exact list depends on the Dayglass version you have installed.
 - **Runs:** `scripts/dayglass-mcp.sh`. It finds `Dayglass.app` in `/Applications`, `/Applications/Setapp` or `~/Applications`, then starts `python3 -m dayglass mcp` from inside the app, using the Python that Dayglass installed (or the system Python if that is missing). The script downloads nothing, installs nothing and changes no settings.
 - **Reads:** the Dayglass database on your Mac, `~/.dayglass/dayglass.sqlite` (or the Mac App Store app's container). If you use the Mac App Store version, macOS may ask once whether Claude may read another app's data.
 - **Sends:** nothing over the network. The server talks to Claude only over stdin and stdout on your Mac. What Claude then does with a tool's answer is covered by your Claude plan's terms.
-- **Writes:** only `dayglass_watch` writes, and it only adds a pending request that does nothing until you approve it in Dayglass.
+- **Writes:** `dayglass_meeting_prep` and `dayglass_meeting_followup` save the brief or draft they make under `~/.dayglass`, replacing an earlier one for the same meeting (the follow-up also updates its copy in `~/Documents/AI-Agent-Sync/Email-Drafts` if you have that folder). `dayglass_watch` adds a pending request that does nothing until you approve it in Dayglass. No tool deletes your recordings, transcripts or screen history.
 
 ## Privacy policy
 

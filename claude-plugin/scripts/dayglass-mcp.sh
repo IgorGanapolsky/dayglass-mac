@@ -22,8 +22,8 @@ if [ -z "$resources" ]; then
   exit 1
 fi
 
-# The Mac App Store version keeps its data inside its own container.
-if [ ! -d "$HOME/.dayglass" ] && [ -d "$HOME/Library/Containers/com.iganapolsky.dayglass/Data/.dayglass" ]; then
+# The Mac App Store version keeps its data inside its own container. A DAYGLASS_HOME you set yourself wins.
+if [ -z "${DAYGLASS_HOME:-}" ] && [ ! -d "$HOME/.dayglass" ] && [ -d "$HOME/Library/Containers/com.iganapolsky.dayglass/Data/.dayglass" ]; then
   DAYGLASS_HOME="$HOME/Library/Containers/com.iganapolsky.dayglass/Data/.dayglass"
   export DAYGLASS_HOME
 fi
