@@ -16,8 +16,9 @@ permissions:
   contents: read
 
 env:
-  EGM_GATE_COMMIT: e144376898699ac0dfdf9554a044abd0c82c46b1
-  EGM_GATE_SHA256: 2491cd86daac54d8bbe5739e6963b06a86b8129b901fbac6aca13b9756046103
+  EGM_GATE_COMMIT: 71e9e1c415d36839f16b38f548353716fce19145
+  EGM_GATE_SHA256: 5fd4cc0efa063fee5ed50df8630eb6e1b87bed964d26597bc12037f265f2e6a3
+  EGM_GATE_START: "2026-12-01T19:41:57Z"  # PR #43 merged; earlier merges are listed, not scored
 
 jobs:
   gate:
