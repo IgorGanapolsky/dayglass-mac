@@ -43,6 +43,7 @@ Last updated: 2026-12-01
 ## Comparison Pages
 - FAQ (price, billing, requirements, privacy, limits): https://dayglass.io/faq
 - Best bot-free meeting note apps for Mac (2026 roundup): https://dayglass.io/best-bot-free-meeting-notes-mac
+- What did I do today on my Mac (built-in tools vs a memory app): https://dayglass.io/what-did-i-do-today-mac
 - Cluely alternative: https://dayglass.io/cluely-alternative
 - Otter alternative: https://dayglass.io/otter-alternative
 - Granola alternative: https://dayglass.io/granola-alternative
