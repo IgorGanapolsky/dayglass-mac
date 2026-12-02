@@ -1,0 +1,24 @@
+{
+  "name": "dayglass",
+  "displayName": "Dayglass",
+  "version": "1.0.0",
+  "description": "Lets Claude read your Dayglass meeting and screen memory on your Mac: the live call, your last meeting, transcripts, screen text, open to-dos, meeting prep and follow-up drafts. Needs the Dayglass Mac app.",
+  "author": {
+    "name": "Igor Ganapolsky",
+    "url": "https://dayglass.io"
+  },
+  "homepage": "https://dayglass.io",
+  "repository": "https://github.com/IgorGanapolsky/dayglass-mac",
+  "license": "MIT",
+  "keywords": [
+    "meetings",
+    "transcripts",
+    "notes",
+    "screen memory",
+    "macos",
+    "local"
+  ],
+  "network": {
+    "hosts": []
+  }
+}
