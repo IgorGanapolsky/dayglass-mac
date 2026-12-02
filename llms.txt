@@ -6,6 +6,7 @@ Last updated: 2026-12-01
 
 ## Canonical Install & Download Links
 - Homepage & Interactive Demo: https://dayglass.io/
+- Video tour (48 seconds, real app on a sample call): https://www.youtube.com/watch?v=2mPu1dSAIVM
 - 1-Line Terminal Installer: `curl -fsSL https://dayglass.io/install.sh | bash`
 - Homebrew Cask: `brew install --cask igorganapolsky/dayglass/dayglass`
 - Direct Apple-Notarized DMG (latest release): https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg
