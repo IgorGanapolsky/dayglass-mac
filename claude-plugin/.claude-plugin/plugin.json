@@ -10,5 +10,15 @@
   "homepage": "https://dayglass.io",
   "repository": "https://github.com/IgorGanapolsky/dayglass-mac",
   "license": "MIT",
-  "keywords": ["meetings", "transcripts", "notes", "screen memory", "macos", "local"]
+  "keywords": [
+    "meetings",
+    "transcripts",
+    "notes",
+    "screen memory",
+    "macos",
+    "local"
+  ],
+  "network": {
+    "hosts": []
+  }
 }
