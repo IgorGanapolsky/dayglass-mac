@@ -79,7 +79,7 @@ code{overflow-wrap:anywhere}
 
 <h2 id="memory-app">When you need the whole day</h2>
 <p>If the built-in tools answer your question, stop there. A memory app is worth it when your day is mostly calls and you keep losing what was decided, or when you want to ask an AI "what did I do today" and get a real answer.</p>
-<p>Dayglass records Zoom, Meet and Teams calls without a bot, transcribes them on your Mac, and reads the text on your screen with Apple Vision. Everything stays in ~/.dayglass on your Mac. Windows of password managers such as 1Password and Bitwarden are skipped during screen capture.</p>
+<p>Dayglass records Zoom, Meet and Teams calls without a bot, transcribes them on your Mac, and reads the text on your screen with Apple Vision. Transcripts, screen text and notes are stored in ~/.dayglass on your Mac. If you turn on a cloud model for Ask AI, or connect Claude or Cursor, your question and the relevant meeting text go to that model; with a local model nothing leaves the Mac. Windows of password managers such as 1Password and Bitwarden are skipped during screen capture.</p>
 <p>Its local MCP server gives Claude Code, Claude Desktop and Cursor a <code>dayglass_today</code> tool. One call returns the day in groups: needs you now, happened today, and what you promised, built from your recorded meetings, to-dos and the window timeline. It also says what it does not cover, such as tickets it never saw on screen. See <a href="/claude-code-meeting-notes">how to connect Claude Code</a>.</p>
 <p>Dayglass needs an Apple silicon Mac on macOS 14 or later. If you also use Windows or Linux, look at <a href="/screenpipe-alternative">screenpipe</a>. If you used Rewind, see the <a href="/rewind-alternative">Rewind alternative</a> page.</p>
 
