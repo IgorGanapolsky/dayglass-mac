@@ -1,0 +1,69 @@
+# Publishes dayglass.io from Dayglass's private source.
+name: Publish site
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: publish-site
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 5
+      - name: Fetch the site source
+        env:
+          SITE_SOURCE_KEY: ${{ secrets.SITE_SOURCE_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SITE_SOURCE_KEY}" ]; then echo "::error::SITE_SOURCE_DEPLOY_KEY is not set"; exit 1; fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${SITE_SOURCE_KEY}" > ~/.ssh/site_source
+          chmod 600 ~/.ssh/site_source
+          echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" > ~/.ssh/known_hosts
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/site_source -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          git clone -q --depth 1 --filter=blob:none --sparse git@github.com:IgorGanapolsky/dayglass.git "${RUNNER_TEMP}/src"
+          git -C "${RUNNER_TEMP}/src" sparse-checkout set --no-cone /site/ /scripts/build_public_site.py
+          rm -f ~/.ssh/site_source
+      - name: Check the pages
+        working-directory: ${{ runner.temp }}/src/site
+        run: |
+          python3 scripts/check_site_claims.py
+          python3 scripts/check_public_release_links.py
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          src="${RUNNER_TEMP}/src"
+          sha="$(git -C "${src}" rev-parse HEAD)"
+          last="$(git log -1 --format='%(trailers:key=Site-Source,valueonly)' | tr -d '[:space:]')"
+          if [ -z "${last}" ]; then
+            echo "::error::main has a commit the publish job did not make. Port it to site/ in the private source, then reset main here to the last published commit."
+            git log --oneline -5
+            exit 1
+          fi
+          python3 "${src}/scripts/build_public_site.py" --site "${src}/site" --out "${RUNNER_TEMP}/public"
+          git ls-files -z | grep -zv '^\.github/' | xargs -0 -r git rm -q --cached --
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
+          cp -a "${RUNNER_TEMP}/public/." .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Already published: ${sha}"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Publish site" -m "Site-Source: ${sha}"
+          git push origin HEAD:main
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" > /dev/null || echo "::warning::Could not request a Pages build; the push may still trigger one."

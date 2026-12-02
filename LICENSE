@@ -1,0 +1,53 @@
+Copyright (c) 2026 Igor Ganapolsky. All rights reserved.
+
+DAYGLASS PROPRIETARY SOFTWARE AND DISTRIBUTION LICENSE
+
+1. Scope
+This repository ("dayglass-mac") holds the public website for dayglass.io,
+the installer script, the Homebrew cask, the Claude and MCP plugin manifests,
+the public security documents and links to the compiled Dayglass releases
+(together, the "Materials"). The compiled Dayglass application (.dmg / .app,
+the "Software") and its source code are proprietary and confidential. The
+source code of the Software is not published here or anywhere else.
+
+2. Grant of license
+Subject to these terms and any terms published at https://dayglass.io, you
+may:
+(a) download, install and run the Software on Macs you own or control; and
+(b) use install.sh, the Homebrew cask and the plugin manifests only to
+    install Dayglass and connect it to your own tools.
+
+3. Restrictions
+You may not, and may not let others:
+(a) copy, host, sublicense, sell or redistribute the Software outside the
+    official Dayglass channels (dayglass.io, the GitHub releases of this
+    repository, the Homebrew tap IgorGanapolsky/homebrew-dayglass and the
+    Mac App Store);
+(b) reverse engineer, decompile, disassemble or otherwise try to derive the
+    source code, algorithms, prompts or internal schemas of the Software,
+    except to the extent applicable law expressly permits it despite this
+    restriction;
+(c) remove or change any copyright notice, trademark or code signature on
+    the Software or the Materials; or
+(d) copy or republish the website text, images or video in this repository
+    except to quote, review or link to Dayglass.
+
+4. Exception: the Claude plugin
+The files under claude-plugin/ are licensed under the MIT License in
+claude-plugin/LICENSE. That license covers only those files. It does not
+cover the Software they connect to.
+
+5. Trademarks
+"Dayglass" and the Dayglass icon are trademarks of Igor Ganapolsky. This
+license grants no right to use them except to refer to Dayglass.
+
+6. Termination
+This license ends automatically if you break these terms. You must then stop
+using and delete the Software.
+
+7. No warranty and limitation of liability
+THE SOFTWARE AND THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. TO THE EXTENT THE LAW ALLOWS, IN
+NO EVENT SHALL THE AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES
+OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE OR THE MATERIALS.

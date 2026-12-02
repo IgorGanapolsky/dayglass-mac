@@ -70,3 +70,13 @@ Then ask your agent things like "read the call I'm on and write the implementati
 ## Privacy
 
 Transcripts, screen text and notes stay on your Mac. Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. With a local model nothing leaves the Mac.
+
+## About this repository
+
+This repository is published automatically from Dayglass's private source. It holds only the public website, the installer, the Homebrew cask, the plugin manifests and the release downloads. Pull requests here are not merged; to report a problem, open an issue or email the address on [dayglass.io](https://dayglass.io).
+
+## License
+
+Copyright © 2026 Igor Ganapolsky. All rights reserved.
+
+The Dayglass app (`.dmg` / `.app`) is proprietary software governed by the [LICENSE](./LICENSE) file in this repository. You may use `install.sh`, the Homebrew cask and the plugin manifests to install Dayglass and connect it to your tools on your own Mac. Redistributing, decompiling or reverse engineering the app is not allowed. The Claude plugin in [`claude-plugin/`](./claude-plugin/) is MIT licensed.
