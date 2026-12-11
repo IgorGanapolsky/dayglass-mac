@@ -3,7 +3,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "io.github.igorganapolsky/dayglass",
   "title": "Dayglass \u2014 macOS Screen & Meeting Memory + OpenUI MCP Server",
-  "version": "2.4.0",
+  "version": "2.4.2",
   "description": "Bot-free macOS call recorder with Apple Vision OCR of your screen, and a local MCP server that Claude Code, Claude Desktop and Cursor can read while a call is happening.",
   "homepage": "https://www.dayglass.io/",
   "repository": {
