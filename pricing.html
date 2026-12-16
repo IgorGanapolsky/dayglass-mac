@@ -116,6 +116,7 @@
     /* Links that set no colour of their own read on the dark background (default blue did not). */
     :where(a) { color: var(--accent); }
     .price .price-note { display: block; margin-top: 4px; }
+    .hero-qualifier { font-size: 14px; color: var(--muted); margin: -16px auto 22px; max-width: 640px; }
     .hero-local { font-size: 16px; font-weight: 600; color: var(--text); margin: -14px auto 22px; }
     .boundary { max-width: 920px; margin: 0 auto 24px; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; }
     .boundary h2 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
@@ -369,6 +370,7 @@
         Claude Code and Cursor read your call as it happens, so you don&rsquo;t retype what was asked. Dayglass records your Zoom, Meet and Teams calls without a bot, reads what was on your screen, and keeps it on your Mac.
       </p>
       <p class="hero-local" id="heroLocal">Local recording and storage. No meeting bot. Try your next 10 meetings free.</p>
+      <p class="hero-qualifier" id="heroQualifier">Meeting text leaves your Mac only if you pick a cloud AI model or connect Claude or Cursor. <a href="#privacyBoundary">Where your data goes</a></p>
 
       <div class="cta-row">
         <a class="btn btn-primary" id="heroPrimaryCta" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg" onclick="trackPricingEvent('dmg_download_clicked', {source: 'hero_primary'})">Download free for Mac</a>
@@ -705,9 +707,9 @@
       <div class="pricing-grid three">
         <div class="card">
           <span class="badge">No card</span>
-          <div class="plan-name">Free trial</div>
-          <div class="price">$0 <span>first 10 meetings</span></div>
-          <div class="tagline">Everything included for your first 10 meetings.</div>
+          <div class="plan-name">Free</div>
+          <div class="price">$0 <span>no meeting limit</span></div>
+          <div class="tagline">Recording, transcripts, search and export stay free on every meeting.</div>
           <ul class="features">
             <li><span><strong>Everything included</strong> for 10 meetings, including Ask AI, AI briefs and the Claude/Cursor live link</span></li>
             <li><span>After that, capture, transcripts, search and export stay free</span></li>
@@ -725,12 +727,11 @@
             <button type="button" id="billAnnual" aria-pressed="true">Annual</button>
           </div>
           <div class="price"><span id="proPrice">$149</span> <span id="proPeriod">/ year</span> <span class="save-label" id="proSave">Save 35%</span></div>
-          <div class="tagline">Pro unlocks everything, on every meeting, with no cap.</div>
+          <div class="tagline">Everything in Free, plus the AI features after your first 10 meetings.</div>
           <ul class="features">
             <li><span><strong>Claude Code and Cursor live link</strong> over MCP, during the call</span></li>
             <li><span><strong>Ask AI on older history</strong> and AI briefs</span></li>
-            <li><span>Unlimited meetings, summaries, action items and follow-up drafts</span></li>
-            <li><span>Starred Focus Sessions (⌘⌃B)</span></li>
+            <li><span>Capture, transcripts, search and export, same as Free</span></li>
           </ul>
           <a class="btn btn-primary" id="proBuy" href="#pricing" data-buy="pro_annual">Get Pro &mdash; $149/year</a>
           <p class="guarantee">14-day money-back guarantee. Just email <a href="mailto:igor@dayglass.io?subject=Dayglass%20refund">igor@dayglass.io</a>.</p>
@@ -741,12 +742,11 @@
         <div class="card">
           <div class="ribbon">Founding price $199 for the first 100 buyers, then $249</div>
           <div class="plan-name">Lifetime</div>
-          <div class="price">$199 <span class="price-note">once &middot; <s>$249</s> after the first 100</span></div>
+          <div class="price">$199 <span class="price-note">once, for the first 100 buyers, then $249</span></div>
           <div class="tagline">Pay once. Everything in Pro.</div>
           <ul class="features">
             <li><span><strong>Everything in Pro</strong>, with no subscription</span></li>
-            <li><span>Claude Code and Cursor live link, Ask AI, AI briefs</span></li>
-            <li><span>Unlimited meetings</span></li>
+            <li><span>Claude Code and Cursor live link, Ask AI on older history, AI briefs</span></li>
           </ul>
           <a class="btn btn-secondary" href="#pricing" data-buy="lifetime">Get Lifetime &mdash; $199 once</a>
           <p class="guarantee">14-day money-back guarantee. Just email <a href="mailto:igor@dayglass.io?subject=Dayglass%20refund">igor@dayglass.io</a>.</p>
@@ -909,6 +909,9 @@
       <a href="https://github.com/IgorGanapolsky/homebrew-dayglass" style="color: var(--accent);">Homebrew Tap</a> &bull;
       <a href="https://apps.apple.com/us/app/dayglass-screen-memory/id6824920186?mt=12" style="color: var(--accent);" target="_blank" rel="noopener">Mac App Store</a> &bull;
       <a href="/faq" style="color: var(--accent);">FAQ</a> &bull;
+      <a href="/support" style="color: var(--accent);">Support</a> &bull;
+      <a href="/privacy" style="color: var(--accent);">Privacy</a> &bull;
+      <a href="/terms" style="color: var(--accent);">Terms</a> &bull;
       <a href="/best-bot-free-meeting-notes-mac" style="color: var(--accent);">Best bot-free note takers for Mac</a> &bull;
       <a href="https://www.dayglass.io/llms.txt" style="color: var(--accent);">llms.txt</a> &bull;
       <a href="https://github.com/IgorGanapolsky/dayglass-mac/discussions/10" style="color: var(--accent); font-size: 0.85em;">Public feedback thread</a>

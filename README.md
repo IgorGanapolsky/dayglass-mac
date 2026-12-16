@@ -16,11 +16,11 @@
 
 | Plan | Price | What is included | Get it |
 | :--- | :--- | :--- | :--- |
-| **Free trial** | **$0, no card** | Your first 10 meetings with everything included. After that, capture, transcripts, search and export stay free. Ask AI on older history, AI briefs and the Claude/Cursor live link need Pro. | [Download Free `.DMG`](https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg) |
-| **Pro** | **$149/year** (save 35%) or **$19/month** | Everything, on every meeting: the Claude Code/Cursor live link over MCP, Ask AI on older history, AI briefs, unlimited meetings. | [Pricing page](https://dayglass.io/#pricing) |
+| **Free** | **$0, no card, no meeting limit** | Your first 10 meetings with everything included. After that, capture, transcripts, search and export stay free. Ask AI on older history, AI briefs and the Claude/Cursor live link need Pro. | [Download Free `.DMG`](https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg) |
+| **Pro** | **$149/year** (save 35%) or **$19/month** | Everything in Free, plus, after your first 10 meetings: the Claude Code/Cursor live link over MCP, Ask AI on older history and AI briefs. | [Pricing page](https://dayglass.io/#pricing) |
 | **Lifetime** | **$199 founding price for the first 100 buyers, then $249 once** | Everything in Pro, no subscription. | [Pricing page](https://dayglass.io/#pricing) |
 
-14-day money-back guarantee. Just email igor@dayglass.io.
+14-day money-back guarantee. Just email igor@dayglass.io. Help, refunds and requirements: [dayglass.io/support](https://dayglass.io/support).
 
 > This repository distributes the signed macOS `.dmg`, the Homebrew cask, and these docs. The app source stays private.
 
