@@ -361,6 +361,7 @@
     .price #proPrice { font-size: 38px; font-weight: 800; color: var(--text); }
     .pricing-grid.three { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
   </style>
+<script src="/first-touch.js"></script>
 <script src="/clarity.js" defer></script>
 <script src="/orion.js" defer></script>
 </head>
@@ -388,6 +389,7 @@
       <div class="cta-row">
         <a class="btn btn-primary" id="heroPrimaryCta" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg" onclick="trackPricingEvent('dmg_download_clicked', {source: 'hero_primary'})">Download free for Mac</a>
         <a class="text-link" href="#pricing" onclick="trackPricingEvent('hero_pro_clicked', {source: 'hero_secondary'})">See plans &rarr;</a>
+        <a class="text-link" id="heroMasLink" href="https://apps.apple.com/us/app/dayglass-screen-memory/id6824920186?mt=12" target="_blank" rel="noopener" onclick="trackPricingEvent('mas_link_clicked', {source: 'hero'})">Download on the Mac App Store &rarr;</a>
       </div>
       <p class="cta-note">No card. macOS 14+, Apple Silicon. <a href="/demo" id="heroDemoLink" onclick="trackPricingEvent('demo_link_clicked', {source: 'hero'})">Watch the 2-minute demo &rarr;</a></p>
 
@@ -641,12 +643,14 @@
       <h2>Download Dayglass</h2>
       <p>Free for your next 10 meetings. No card. macOS 14+, Apple Silicon.</p>
       <p><a class="btn btn-primary" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg" onclick="trackPricingEvent('dmg_download_clicked', {source: 'bottom_download'})">Download free for Mac</a></p>
+      <p><a class="text-link" href="https://apps.apple.com/us/app/dayglass-screen-memory/id6824920186?mt=12" target="_blank" rel="noopener" onclick="trackPricingEvent('mas_link_clicked', {source: 'bottom_download'})">Download on the Mac App Store &rarr;</a></p>
       <p id="critique" style="font-size: 14px; color: var(--muted);">Something stopping you? <a id="feedbackMail" href="mailto:igor@dayglass.io?subject=What%20stopped%20me">Email us what it is</a>. Nothing is posted publicly.</p>
     </section>
     <footer>
       Dayglass for macOS &bull; Signed &amp; Notarized by Apple (Developer ID 9GMM26JC5X) &bull;
       <a href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest" style="color: var(--accent);">Release Notes</a> &bull;
       <a href="https://github.com/IgorGanapolsky/homebrew-dayglass" style="color: var(--accent);">Homebrew Tap</a> &bull;
+      <a href="https://apps.apple.com/us/app/dayglass-screen-memory/id6824920186?mt=12" style="color: var(--accent);" target="_blank" rel="noopener">Mac App Store</a> &bull;
       <a href="/faq" style="color: var(--accent);">FAQ</a> &bull;
       <a href="/best-bot-free-meeting-notes-mac" style="color: var(--accent);">Best bot-free note takers for Mac</a> &bull;
       <a href="https://www.dayglass.io/llms.txt" style="color: var(--accent);">llms.txt</a> &bull;
@@ -856,10 +860,16 @@
       const base = checkoutUrls[plan];
       if (!base) return;
       const params = new URLSearchParams(window.location.search);
-      const utm = params.get('utm_source') || params.get('source') || 'pricing_page';
-      const med = params.get('utm_medium') || params.get('medium') || 'web';
-      const camp = params.get('utm_campaign') || params.get('campaign') || 'dayglass_v2_2_viral';
-      const clientRef = `${DISTINCT_ID}__${AB_VARIANT}__${utm}`.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 190);
+      // First touch wins: a visitor who arrived from a partner listing keeps that tag on later pages (first-touch.js).
+      const ft = window.DG_FIRST_TOUCH || {};
+      // A saved first touch is used whole, with its blank fields left blank, so a later visit's medium or campaign never joins it.
+      const own = ft.utm_source ? ft : { utm_source: params.get('utm_source') || params.get('source'), utm_medium: params.get('utm_medium') || params.get('medium'), utm_campaign: params.get('utm_campaign') || params.get('campaign') };
+      const utm = own.utm_source || 'pricing_page';
+      const med = own.utm_medium || 'web';
+      const camp = own.utm_campaign || 'dayglass_v2_2_viral';
+      // client_reference_id is the one field a Stripe Payment Link keeps on the Checkout Session, so the medium and
+      // campaign ride along only when a first-touch tag exists (plain visits keep the old "dg-web-<id>__<variant>__<source>").
+      const clientRef = (ft.utm_source ? `${DISTINCT_ID}__${AB_VARIANT}__${utm}__${med}__${camp}` : `${DISTINCT_ID}__${AB_VARIANT}__${utm}`).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 190);
       const sep = base.includes('?') ? '&' : '?';
       redirectingToStripe = true; // leaving for Stripe is a checkout click (checkout_initiated), not an abandon
       // If the redirect fails or the page comes back, a later real abandon must still count.
