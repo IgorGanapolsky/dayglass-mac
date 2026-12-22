@@ -411,10 +411,12 @@ footer a{color:var(--muted)}
     if (!seen.has(tag)) { seen.add(tag); track('demo_chapter_viewed', { chapter: idx + 1, chapter_key: c.key, role: role }); }
 
     const lines = [...$('stage').querySelectorAll('.line')];
-    if (REDUCED) { lines.forEach((l) => l.classList.add('on')); onChapterDone(); return; }
+    if (REDUCED || paused) { showAllLines(); onChapterDone(); return; }
     lines.forEach((l, i) => timers.push(setTimeout(() => l.classList.add('on'), 250 + i * LINE_MS)));
     timers.push(setTimeout(onChapterDone, 250 + lines.length * LINE_MS));
   }
+  // A paused chapter has no timers left to reveal its lines, so show them all.
+  function showAllLines() { $('stage').querySelectorAll('.line').forEach((l) => l.classList.add('on')); }
   function onChapterDone() {
     if (idx === CHAPTERS.length - 1) { track('demo_completed', { role: role }); return; }
     if (paused) return;
@@ -442,7 +444,7 @@ footer a{color:var(--muted)}
   $('pauseBtn').addEventListener('click', () => {
     paused = !paused;
     $('pauseBtn').textContent = paused ? 'Play' : 'Pause';
-    if (!paused) { if (idx === CHAPTERS.length - 1) idx = 0; play(); } else clear();
+    if (!paused) { if (idx === CHAPTERS.length - 1) idx = 0; play(); } else { clear(); showAllLines(); }
   });
   $('shareBtn').addEventListener('click', () => {
     const url = 'https://dayglass.io/demo?chapter=' + (idx + 1) + '&role=' + role;
