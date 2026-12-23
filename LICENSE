@@ -21,8 +21,8 @@ may:
 You may not, and may not let others:
 (a) copy, host, sublicense, sell or redistribute the Software outside the
     official Dayglass channels (dayglass.io, the GitHub releases of this
-    repository, the Homebrew tap IgorGanapolsky/homebrew-dayglass and the
-    Mac App Store);
+    repository, the Homebrew tap IgorGanapolsky/homebrew-dayglass, the
+    Mac App Store and Setapp);
 (b) reverse engineer, decompile, disassemble or otherwise try to derive the
     source code, algorithms, prompts or internal schemas of the Software,
     except to the extent applicable law expressly permits it despite this
@@ -31,6 +31,8 @@ You may not, and may not let others:
     the Software or the Materials; or
 (d) copy or republish the website text, images or video in this repository
     except to quote, review or link to Dayglass.
+Nothing in this section limits the rights granted to Setapp and its customers
+for copies distributed through Setapp.
 
 4. Exception: the Claude plugin
 The files under claude-plugin/ are licensed under the MIT License in
