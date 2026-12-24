@@ -1,6 +1,6 @@
 cask "dayglass" do
-  version "2.4.5"
-  sha256 "18ae0d1bcad2ff5640ff8ae79f2880a4222d1a2585d075788caa9561ac3593ae"
+  version "2.4.6"
+  sha256 "8ccd58f83ca184420b0611294e9586f599cbfb807a5f09170a78518acd60d133"
 
   url "https://github.com/IgorGanapolsky/dayglass-mac/releases/download/v#{version}/Dayglass.dmg"
   name "Dayglass"
