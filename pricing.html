@@ -733,7 +733,7 @@
             <li><span><strong>Ask AI on older history</strong> and AI briefs</span></li>
             <li><span>Capture, transcripts, search and export, same as Free</span></li>
           </ul>
-          <a class="btn btn-primary" id="proBuy" href="#pricing" data-buy="pro_annual">Get Pro &mdash; $149/year</a>
+          <a class="btn btn-primary" id="proBuy" href="https://buy.stripe.com/cNieVdbp64tq04y0g4eUU01" rel="nofollow" data-buy="pro_annual">Get Pro &mdash; $149/year</a>
           <p class="guarantee">14-day money-back guarantee. Just email <a href="mailto:igor@dayglass.io?subject=Dayglass%20refund">igor@dayglass.io</a>.</p>
           <p class="trial-note">$19/month billed monthly, or $149/year. Cancel anytime.</p>
           <p class="trial-note"><a href="#critique">What would stop you from paying?</a></p>
@@ -748,7 +748,7 @@
             <li><span><strong>Everything in Pro</strong>, with no subscription</span></li>
             <li><span>Claude Code and Cursor live link, Ask AI on older history, AI briefs</span></li>
           </ul>
-          <a class="btn btn-secondary" href="#pricing" data-buy="lifetime">Get Lifetime &mdash; $199 once</a>
+          <a class="btn btn-secondary" href="https://buy.stripe.com/7sY28r8cUcZWg3w0g4eUU02" rel="nofollow" data-buy="lifetime">Get Lifetime &mdash; $199 once</a>
           <p class="guarantee">14-day money-back guarantee. Just email <a href="mailto:igor@dayglass.io?subject=Dayglass%20refund">igor@dayglass.io</a>.</p>
           <p class="trial-note">One payment. No renewal.</p>
         </div>
@@ -965,7 +965,7 @@
     const MACHINE_VISIT = navigator.webdriver === true || !ANALYTICS_HOSTS.includes(window.location.hostname);
     let checkoutPlan = '';
     let licenseActivatedInModal = false;
-    // One place to change checkout targets. Swapping a link is a one-line edit here.
+    // One place to change checkout targets. When a link changes, change it on the button's own href too (a test compares them).
     // Dayglass's own Stripe account. Lifetime sells at the $199 founding price (first 100).
     const PLANS = {
       pro_monthly: { url: "https://buy.stripe.com/00w9AT0Ks0da18Ce6UeUU00", price_usd: 19 },
@@ -979,8 +979,14 @@
     };
 
     const POSTHOG_KEY = window.__DG_POSTHOG_KEY || "phc_ub5A4JPFsB2dm54Vaq2dWGeDh9zouzLL4Vb6TcicJxvf";
-    const DISTINCT_ID = localStorage.getItem("dg_distinct_id") || ("dg-web-" + Math.random().toString(36).slice(2, 12));
-    localStorage.setItem("dg_distinct_id", DISTINCT_ID);
+    // Blocked storage must not stop the rest of this script: the buy buttons are wired below.
+    let STORAGE_OK = false;
+    let DISTINCT_ID = "dg-web-" + Math.random().toString(36).slice(2, 12);
+    try {
+      DISTINCT_ID = localStorage.getItem("dg_distinct_id") || DISTINCT_ID;
+      localStorage.setItem("dg_distinct_id", DISTINCT_ID);
+      STORAGE_OK = true;
+    } catch (e) { /* private mode or blocked storage: a one-visit id */ }
     // The owner's own browsers: opening any page with ?dg_owner=1 (or signing in at /admin) marks this browser,
     // and its events carry dg_owner so the owner board drops them. ?dg_owner=0 clears the mark.
     const OWNER_BROWSER = (() => {
@@ -1023,9 +1029,13 @@
         setTimeout(() => { btn.innerText = orig; }, 2000);
       }
     }
+    // An error in tracking must never stop the click that caused it.
     function trackPricingEvent(eventName, properties = {}) {
+      try { sendPricingEvent(eventName, properties); } catch (e) { /* the sale matters more */ }
+    }
+    function sendPricingEvent(eventName, properties) {
       if (window.__DG_EVENT_SINK) window.__DG_EVENT_SINK(eventName, properties);
-      if (MACHINE_VISIT) return;
+      if (MACHINE_VISIT || !STORAGE_OK) return; // without storage the owner's own visits can't be told apart
       const params = new URLSearchParams(window.location.search);
       const utm_source = params.get('utm_source') || params.get('source') || 'direct';
       const utm_medium = params.get('utm_medium') || params.get('medium') || '';
@@ -1098,9 +1108,16 @@
       }
     }
 
-    function beginStripeCheckout(plan, priceUsd) {
-      checkoutStarted = true;
-      checkoutPlan = plan;
+    // Records the click and returns the plan's Stripe address with its tags. The browser does the navigating.
+    // staysOpen: Stripe opens in another tab or window, so leaving this page later is not an abandoned checkout.
+    function beginStripeCheckout(plan, priceUsd, staysOpen = false) {
+      if (!staysOpen) {
+        checkoutStarted = true;
+        checkoutPlan = plan;
+        redirectingToStripe = true; // leaving for Stripe is a checkout click (checkout_initiated), not an abandon
+        // If Stripe never opens or the page comes back, a later real abandon must still count.
+        setTimeout(() => { redirectingToStripe = false; }, 5000);
+      }
       if (PLANS[plan]) { checkoutUrls[plan] = PLANS[plan].url; priceUsd = priceUsd || PLANS[plan].price_usd; }
       trackPricingEvent('checkout_initiated', { plan, price_usd: priceUsd, ab_variant: AB_VARIANT });
       const base = checkoutUrls[plan];
@@ -1117,10 +1134,7 @@
       // campaign ride along only when a first-touch tag exists (plain visits keep the old "dg-web-<id>__<variant>__<source>").
       const clientRef = (ft.utm_source ? `${DISTINCT_ID}__${AB_VARIANT}__${utm}__${med}__${camp}` : `${DISTINCT_ID}__${AB_VARIANT}__${utm}`).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 190);
       const sep = base.includes('?') ? '&' : '?';
-      redirectingToStripe = true; // leaving for Stripe is a checkout click (checkout_initiated), not an abandon
-      // If the redirect fails or the page comes back, a later real abandon must still count.
-      setTimeout(() => { redirectingToStripe = false; }, 5000);
-      window.location.assign(`${base}${sep}client_reference_id=${encodeURIComponent(clientRef)}&utm_source=${encodeURIComponent(utm)}&utm_medium=${encodeURIComponent(med)}&utm_campaign=${encodeURIComponent(camp)}&utm_content=${encodeURIComponent(AB_VARIANT)}&ab_variant=${encodeURIComponent(AB_VARIANT)}`);
+      return `${base}${sep}client_reference_id=${encodeURIComponent(clientRef)}&utm_source=${encodeURIComponent(utm)}&utm_medium=${encodeURIComponent(med)}&utm_campaign=${encodeURIComponent(camp)}&utm_content=${encodeURIComponent(AB_VARIANT)}&ab_variant=${encodeURIComponent(AB_VARIANT)}`;
     }
 
     window.addEventListener('pageshow', (e) => { if (e.persisted) redirectingToStripe = false; });
@@ -1143,7 +1157,10 @@
       if (save) save.style.display = annual ? "inline-block" : "none";
       set("proBuy", annual ? "Get Pro — $149/year" : "Get Pro — $19/month");
       const buy = document.getElementById("proBuy");
-      if (buy) buy.setAttribute("data-buy", annual ? "pro_annual" : "pro_monthly");
+      if (buy) {
+        buy.setAttribute("data-buy", annual ? "pro_annual" : "pro_monthly");
+        buy.setAttribute("href", annual ? PLANS.pro_annual.url : PLANS.pro_monthly.url);
+      }
       const m = document.getElementById("billMonthly"), a = document.getElementById("billAnnual");
       if (m) m.setAttribute("aria-pressed", String(!annual));
       if (a) a.setAttribute("aria-pressed", String(annual));
@@ -1151,12 +1168,17 @@
     document.addEventListener("click", (e) => {
       const btn = e.target.closest && e.target.closest("[data-buy]");
       if (!btn) return;
-      e.preventDefault();
       let plan = btn.getAttribute("data-buy");
       if (btn.id !== "proBuy" && plan === "pro_annual" && btn.closest("nav, .cta-row")) {
         plan = "pro_" + selectedBilling;
       }
-      beginStripeCheckout(plan, PLANS[plan] && PLANS[plan].price_usd);
+      const staysOpen = e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
+      const url = beginStripeCheckout(plan, PLANS[plan] && PLANS[plan].price_usd, staysOpen);
+      if (!url) return;
+      // The browser reads the link after this handler and follows it, in this tab or a new one. If anything above
+      // fails, the button's own Stripe link still opens. The plain link goes back so a copied one carries no visitor id.
+      btn.href = url;
+      setTimeout(() => { btn.href = PLANS[btn.getAttribute("data-buy")].url; }, 0);
     });
     (function wireBilling() {
       const m = document.getElementById("billMonthly"), a = document.getElementById("billAnnual");
