@@ -6,7 +6,6 @@
 
 - **Website & Interactive Demo**: [https://dayglass.io/](https://dayglass.io/)
 - **Direct Download (`.dmg`)**: [Download Dayglass for macOS](https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg) (SHA-256 is in `SHA256SUMS` on the release page)
-- **Mac App Store**: [Dayglass: Screen Memory](https://apps.apple.com/us/app/dayglass-screen-memory/id6824920186?mt=12)
 - **AI Search / LLM Manifest (`llms.txt`)**: [https://dayglass.io/llms.txt](https://dayglass.io/llms.txt)
 - **MCP directories**: [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=dayglass) · [Glama](https://glama.ai/mcp/connectors/io.github.IgorGanapolsky/dayglass)
 

@@ -11,7 +11,6 @@ Last updated: 2026-12-01
 - Homebrew Cask: `brew install --cask igorganapolsky/dayglass/dayglass`
 - Direct Apple-Notarized DMG (latest release): https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg
 - SHA-256: listed in SHA256SUMS on the latest release page
-- Mac App Store listing: https://apps.apple.com/us/app/dayglass-screen-memory/id6824920186?mt=12
 
 ## Plans
 - Free ($0, no card, no meeting limit): first 10 meetings with everything included. After that capture, transcripts, search and export stay free; Ask AI on older history, AI briefs and the Claude/Cursor live link need Pro. Download: https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg
