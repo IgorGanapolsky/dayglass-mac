@@ -6,9 +6,10 @@
 <link rel="icon" type="image/png" href="/icon-256.png" />
 <link rel="apple-touch-icon" href="/icon-256.png" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Watch Dayglass work: one day in 5 short chapters | Dayglass</title>
-<meta name="description" content="A 2-minute walkthrough of one workday with Dayglass on a Mac: a call with no bot, catch-me-up, Claude Code reading the live call, notes that write themselves, and asking what happened today." />
+<title>Dayglass demo: the real Mac app in 48 seconds, plus a 2-minute walkthrough</title>
+<meta name="description" content="Watch the real Dayglass app in 48 seconds, then an illustrated 2-minute workday: a call with no bot, catch-me-up, Claude Code reading the live call, notes that write themselves, and asking what happened today." />
 <link rel="canonical" href="https://dayglass.io/demo" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Dayglass for Mac: live answers on your calls, no bot in the meeting (48-second tour)", "description": "The real Dayglass app during a sample call: a suggested answer appears under the question with no key pressed, screenshots sit beside each transcript line, and after the call there is a summary, action items and the full transcript. Names and screens are fictional.", "thumbnailUrl": "https://dayglass.io/media/dayglass-tour-poster.jpg", "uploadDate": "2026-12-02", "duration": "PT48S", "embedUrl": "https://www.youtube-nocookie.com/embed/2mPu1dSAIVM"}</script>
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://dayglass.io/demo" />
 <meta property="og:title" content="Watch Dayglass work: one day in 5 short chapters" />
@@ -16,6 +17,10 @@
 <meta property="og:image" content="https://dayglass.io/dayglass-notes-sample.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <style>
+.yt{position:relative;display:block;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;border:1px solid var(--border)}
+.yt img,.yt iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.yt .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:54px;border-radius:14px;background:#e02424;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.yt .play::after{content:"";border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:5px}
 :root{--bg:#090a0f;--surface:#12141d;--surface2:#191c28;--border:#262a3b;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--green:#34d399;--amber:#fbbf24;--purple:#a78bfa;--red:#ef4444;
 --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;--mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -134,8 +139,8 @@ footer a{color:var(--muted)}
 
   <section class="top">
     <div>
-      <h1>Watch one workday with Dayglass, in five short chapters.</h1>
-      <p class="lead">About two minutes in all, and no sign-up to watch. In this walkthrough, Dayglass:</p>
+      <h1>See Dayglass work: the real app, then one workday in five chapters.</h1>
+      <p class="lead">About three minutes in all, and no sign-up to watch. Dayglass:</p>
       <ul class="checks">
         <li>Records your Zoom, Meet or Teams call from your Mac, with no bot in the call</li>
         <li>Lets Claude Code and Cursor read the call while it is still happening</li>
@@ -156,6 +161,12 @@ footer a{color:var(--muted)}
       <a class="btn btn-primary" id="demoDownloadTop" data-source="demo_card" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg">Download free for Mac</a>
       <a class="btn btn-secondary" id="demoPlansTop" data-source="demo_card" href="/#pricing">See plans</a>
     </aside>
+  </section>
+
+  <section id="tour" aria-label="48-second tour of the real app" style="margin:28px 0">
+    <h2>The real app, in 48 seconds</h2>
+    <p class="small" style="margin:6px 0 14px">A sample call with fictional names. The live suggested answers need macOS 26 with Apple Intelligence; recording, transcripts and notes work on macOS 14 and later. Plays from YouTube.</p>
+    <a class="yt" id="ytTour" href="https://www.youtube.com/watch?v=2mPu1dSAIVM" target="_blank" rel="noopener" aria-label="Play the 48-second Dayglass tour on YouTube"><img src="/media/dayglass-tour-poster.jpg" alt="The Dayglass panel showing a suggested answer during a sample call" width="1280" height="720" /><span class="play" aria-hidden="true"></span></a>
   </section>
 
   <section class="player" id="player" aria-label="Dayglass demo in five chapters">
@@ -202,7 +213,7 @@ footer a{color:var(--muted)}
 
   <section class="faq">
     <h2>Quick answers</h2>
-    <details><summary>Is this the real app?</summary><p>It is an illustration of the real features, with fictional names and companies. The app records on your Mac, writes the notes on your Mac, and runs a local MCP server that Claude Code and Cursor connect to.</p></details>
+    <details><summary>Is this the real app?</summary><p>The 48-second video is the real app on a sample call. The five chapters are an illustration of the real features, with fictional names and companies. The app records on your Mac, writes the notes on your Mac, and runs a local MCP server that Claude Code and Cursor connect to.</p></details>
     <details><summary>Do the other people on the call see a bot?</summary><p>No. Dayglass records from your Mac's system audio and microphone. Paste the 1-click consent note into the meeting chat so people know you are taking notes, and follow the recording laws where you and they are.</p></details>
     <details><summary>Where does the meeting data go?</summary><p>Transcripts, screen text and notes stay in ~/.dayglass on your Mac. Audio is transcribed on the Mac and not kept by default. If you pick a cloud model for Ask AI, your question and the relevant meeting text go to that model.</p></details>
     <details><summary>What is free and what is Pro?</summary><p>Your first 10 meetings include everything. After that, recording, transcripts, search and export stay free. Pro ($19 a month or $149 a year) adds Ask AI on older meetings, AI briefs and the live link for Claude and Cursor.</p></details>
@@ -210,7 +221,7 @@ footer a{color:var(--muted)}
 
   <footer>
     <a href="/">Home</a> · <a href="/pricing">Pricing</a> · <a href="/faq">FAQ</a> · <a href="/privacy">Privacy</a> · <a href="mailto:igor@dayglass.io">igor@dayglass.io</a>
-    <p style="margin-top:8px">Everything in this demo is an illustration. Names, companies and conversations are fictional.</p>
+    <p style="margin-top:8px">The video shows the real app; the five chapters are an illustration. Names, companies and conversations are fictional.</p>
   </footer>
 </div>
 
@@ -446,6 +457,12 @@ footer a{color:var(--muted)}
     paused = !paused;
     $('pauseBtn').textContent = paused ? 'Play' : 'Pause';
     if (!paused) { if (idx === CHAPTERS.length - 1) idx = 0; play(); } else { clear(); showAllLines(); }
+  });
+  $('ytTour').addEventListener('click', (e) => {
+    e.preventDefault();
+    if ($('ytTour').querySelector('iframe')) return;
+    track('youtube_tour_played', { page: 'demo' });
+    $('ytTour').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/2mPu1dSAIVM?autoplay=1&rel=0" title="Dayglass 48-second tour" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
   });
   $('shareBtn').addEventListener('click', () => {
     const url = 'https://dayglass.io/demo?chapter=' + (idx + 1) + '&role=' + role;

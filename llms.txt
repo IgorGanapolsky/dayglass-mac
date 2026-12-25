@@ -1,12 +1,12 @@
 # Dayglass for macOS
 
-Last updated: 2026-12-01
+Last updated: 2026-12-25
 
 > Your private AI memory for work: bot-free meeting notes for Mac, readable live by Claude Code and Cursor over MCP, with Apple Vision OCR of your screen and ScreenCaptureKit bot-free headphone and AirPods call recording.
 
 ## Canonical Install & Download Links
 - Homepage & Interactive Demo: https://dayglass.io/
-- Video tour (48 seconds, real app on a sample call): https://www.youtube.com/watch?v=2mPu1dSAIVM
+- Video tour (48 seconds, real app on a sample call): https://www.youtube.com/watch?v=2mPu1dSAIVM, also at https://dayglass.io/demo
 - 1-Line Terminal Installer: `curl -fsSL https://dayglass.io/install.sh | bash`
 - Homebrew Cask: `brew install --cask igorganapolsky/dayglass/dayglass`
 - Direct Apple-Notarized DMG (latest release): https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg
