@@ -1,0 +1,17 @@
+{
+  "name": "dayglass",
+  "owner": {
+    "name": "Igor Ganapolsky",
+    "url": "https://dayglass.io"
+  },
+  "metadata": {
+    "description": "The Dayglass plugin for Claude: meeting and screen memory from the Dayglass Mac app."
+  },
+  "plugins": [
+    {
+      "name": "dayglass",
+      "source": "./claude-plugin",
+      "description": "Lets Claude read your Dayglass meeting and screen memory on your Mac. Needs the Dayglass Mac app."
+    }
+  ]
+}

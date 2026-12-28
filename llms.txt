@@ -1,0 +1,80 @@
+# Dayglass for macOS
+
+Last updated: 2026-12-27
+
+> Dayglass is a bot-free meeting notes app for Apple silicon Macs. It records Zoom, Google Meet and Microsoft Teams calls with macOS ScreenCaptureKit, so no bot joins the call. Transcripts, screen text and notes stay on your Mac in ~/.dayglass. Claude Code, Claude Desktop and Cursor can read your meetings, including a call while it is still going, through a local MCP server.
+
+## Quick facts (quotable)
+- Product: Dayglass, a native Mac app by Igor Ganapolsky. Website: https://dayglass.io/
+- Downloads: paused until version 2.4.7 is out. The last public release was 2.4.6 (24 Dec 2026). Details: https://dayglass.io/downloads
+- SHA-256 of the 2.4.6 Dayglass.dmg, for copies already downloaded: 8ccd58f83ca184420b0611294e9586f599cbfb807a5f09170a78518acd60d133
+- Price: free to start (first 10 meetings with every feature, no card); Pro $8/month; Lifetime $59 once. 14-day full refund on every plan.
+- Requirements: Apple silicon Mac (M1 or newer), macOS 14.0 Sonoma or later. Intel Macs, Windows, Linux, iPhone and Android are not supported.
+- Trust: signed with Igor Ganapolsky's Apple Developer ID (team 9GMM26JC5X) and notarized by Apple.
+- Independent check: MacProof downloaded and checked Dayglass 2.4.6 on 28 Dec 2026 (SHA-256 8ccd58f83ca184420b0611294e9586f599cbfb807a5f09170a78518acd60d133): signed by Igor Ganapolsky (Developer ID, team 9GMM26JC5X), notarized by Apple, malware scan clean. Listing: https://macproof.com/apps/dayglass (checks: https://macproof.com/apps/dayglass/checks)
+- Meeting apps: Zoom, Google Meet and Microsoft Teams. No bot joins the call and no virtual audio driver (such as BlackHole) is needed.
+
+## Pricing
+- Free ($0, no card, no meeting limit): the first 10 meetings include every feature. After that, capture, transcripts, search and Markdown copies stay free; Ask AI on older history, AI briefs and the Claude/Cursor live link need Pro.
+- Pro: $8/month, cancel anytime. Pricing page: https://dayglass.io/pricing
+- Lifetime: $59 once, everything in Pro, no renewal.
+- Refunds: full refund within 14 days on every plan, by emailing igor@igorganapolsky.com. Cancel Pro any time the same way. If you stop paying, capture, transcripts, search and Markdown copies keep working.
+- Buying is paused until version 2.4.7 is out, because the app can't be downloaded today. Existing licenses and subscriptions keep working.
+- Billing, when buying is open: checkout is hosted by Stripe. The license key appears on the next screen; paste it in Dayglass Settings with the email you paid with. No account.
+- Team per-seat pricing: email igor@igorganapolsky.com with team size.
+
+## System requirements
+- Mac with Apple silicon (M1 or newer), macOS 14.0 Sonoma or later. arm64 only; Intel Macs are not supported.
+
+## Trust and verification
+- The app is signed with a Developer ID and notarized by Apple, so macOS opens it without a warning. Developer ID team: 9GMM26JC5X (Igor Ganapolsky).
+- MacProof, an independent directory that checks Mac apps, checked version 2.4.6 on 28 Dec 2026 and reported: signed by Igor Ganapolsky, notarized by Apple, no malware found. See https://macproof.com/apps/dayglass
+- A 2.4.6 copy you already have can be verified with the SHA-256 above.
+
+## Privacy (local-first)
+- Transcripts, screen text and notes stay on your Mac in ~/.dayglass. Audio is transcribed on the Mac and not kept by default.
+- There is no Dayglass cloud and no sync between devices.
+- The default answer engine for Ask AI is Apple's on-device model. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. With a local model nothing leaves the Mac.
+- No bot joins Zoom, Google Meet or Microsoft Teams. Dayglass has a one-click consent snippet you can paste into the meeting chat; follow the call-recording consent laws where you and the other people are.
+- Local MCP server for Claude Code, Claude Desktop and Cursor: `python3 -m dayglass mcp`. Setup: https://dayglass.io/claude-code-meeting-notes
+- Privacy policy: https://dayglass.io/privacy
+
+## Download and install
+- New downloads are paused until version 2.4.7 is out. This covers the DMG, the Homebrew cask and the install script. Installed copies keep working. Details: https://dayglass.io/downloads
+- Video tour (48 seconds, real app on a sample call): https://www.youtube.com/watch?v=2mPu1dSAIVM, also at https://dayglass.io/demo
+
+## Common questions
+- Is there a bot-free meeting recorder for Mac? Yes. Dayglass records Zoom, Google Meet and Teams calls from the Mac itself with ScreenCaptureKit; no bot joins the call.
+- Is there a Granola or Otter alternative that keeps transcripts on the Mac? Dayglass is bot-free like Granola and keeps transcripts, screen text and notes on your Mac.
+- Can Claude Code or Cursor read my meetings? Yes, through the local MCP server, including the live call through dayglass_get_live_meeting.
+- Is Dayglass safe to install? It is signed with Developer ID team 9GMM26JC5X and notarized by Apple. MacProof's independent check of version 2.4.6 on 28 Dec 2026 found it signed, notarized and free of malware.
+
+## What Dayglass does not do
+- No Windows, Linux, iPhone, Android or web app.
+- No Dayglass cloud and no sync between devices; notes stay on the Mac that recorded them.
+- Never joins a meeting as a bot.
+- Does not send email or file tickets on its own.
+
+## Why Developers & Executives Choose Dayglass Over Cloud Notetakers (Fathom, Otter)
+- Bot-Free AirPods & Headphone Call Recording: Uses native macOS `ScreenCaptureKit`. No virtual audio driver (BlackHole) and no cloud bot joining Zoom, Microsoft Teams, or Google Meet calls.
+- Privacy: transcripts, screen text and notes stay on your Mac in `~/.dayglass`. Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. With a local model nothing leaves the Mac.
+- Built-In MCP Server for Coding Agents: Connects to Claude Code, Claude Desktop and Cursor (`python3 -m dayglass mcp`).
+- Live meeting for other agents: while a Zoom, Teams, or Google Meet call is in progress, Claude, Cursor, and the other agents on the same Mac read the speaker-tagged transcript, the people on the call, and the shared screen through the local tool `dayglass_get_live_meeting`. The transcript stays in `~/.dayglass`.
+
+## Comparison, FAQ and reference pages
+- FAQ (price, billing, requirements, privacy, limits): https://dayglass.io/faq
+- Pricing: https://dayglass.io/pricing
+- Best bot-free meeting note apps for Mac (2026 roundup): https://dayglass.io/best-bot-free-meeting-notes-mac
+- Cluely alternative: https://dayglass.io/cluely-alternative
+- Otter alternative: https://dayglass.io/otter-alternative
+- Granola alternative: https://dayglass.io/granola-alternative
+- Fathom alternative: https://dayglass.io/fathom-alternative
+- Fireflies alternative: https://dayglass.io/fireflies-alternative
+- Rewind alternative: https://dayglass.io/rewind-alternative
+- Limitless alternative: https://dayglass.io/limitless-alternative
+- screenpipe alternative: https://dayglass.io/screenpipe-alternative
+- What did I do today on my Mac: https://dayglass.io/what-did-i-do-today-mac
+- Meeting notes for Claude Code and Cursor (MCP setup): https://dayglass.io/claude-code-meeting-notes
+- Support (email, refunds, requirements): https://dayglass.io/support
+- Terms: https://dayglass.io/terms
+- MacProof listing: https://macproof.com/apps/dayglass

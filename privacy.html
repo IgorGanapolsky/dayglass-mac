@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<script>/* The github.io mirror sends visitors to the real site. */if(/\.github\.io$/.test(location.hostname))location.replace("https://dayglass.io"+(location.pathname.replace(/^\/dayglass-mac/,"")||"/")+location.search+location.hash)</script>
+  <link rel="icon" type="image/png" href="/icon-256.png" />
+  <link rel="apple-touch-icon" href="/icon-256.png" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Privacy Policy | Dayglass</title>
+<meta name="description" content="What Dayglass for Mac keeps on your Mac, what can leave it, and what this website collects." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Dayglass privacy policy" />
+<meta property="og:url" content="https://dayglass.io/privacy" />
+<meta property="og:image" content="https://dayglass.io/media/share/home.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://dayglass.io/privacy" />
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5f5f66;--card:#fff;--line:#e4e2dc;--accent:#2f5bea;--accent-fg:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#121214;--fg:#f2f2f4;--muted:#a3a3ad;--card:#1b1b1f;--line:#2c2c33;--accent:#7c9bff;--accent-fg:#0b0b0d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 64px}nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
+nav a{color:var(--fg);text-decoration:none;font-weight:600}nav .links a{font-weight:500;color:var(--muted);margin-left:18px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.15;margin:0 0 16px}h2{font-size:24px;margin:44px 0 12px}p.lead{font-size:19px;color:var(--muted)}
+a{color:var(--accent)}code{font-size:15px}ul{padding-left:20px}footer{margin-top:56px;color:var(--muted);font-size:14px}footer a{color:var(--muted)}
+</style>
+<script src="/first-touch.js"></script>
+<script src="/clarity.js" defer></script>
+<script src="/orion.js" defer></script>
+</head>
+<body>
+<main>
+<nav><a href="/">Dayglass</a><span class="links"><a href="/pricing">Pricing</a><a href="/downloads">Downloads</a></span></nav>
+<h1>Privacy Policy</h1>
+<p class="lead">Last updated December 24, 2026. Dayglass is made by Igor Ganapolsky. This page covers the Dayglass app for Mac and this website.</p>
+
+<h2>What stays on your Mac</h2>
+<p>Dayglass records meeting audio, transcribes it, and reads the text on your screen with Apple Vision. All of that is processed on your Mac. Audio is deleted after transcription by default; transcripts and screen text are stored in a local SQLite database at <code>~/.dayglass/dayglass.sqlite</code>. We have no server that receives your recordings, transcripts, screen text or notes. Windows of password managers such as 1Password and Bitwarden are skipped during capture.</p>
+<p>The app listens only on your own Mac (127.0.0.1) for its window and for tools such as Claude or Cursor that you connect over MCP. It does not accept connections from other computers.</p>
+
+<h2>Screen recording data</h2>
+<p>With your permission, Dayglass uses macOS Screen Recording to take still screenshots of a window or your main display. It does this during meetings. It can also take one when you use its assistant, when you start a capture, or at other times if you turn on all-day capture. It reads the text in each screenshot on your Mac and may save the screenshot, its text, the app name, the window title and the time. The same permission lets Dayglass record meeting audio from your Mac. It does not save screen video.</p>
+<p>We use this data to build your searchable history, add context to your meeting notes and answer your questions. We do not use it for advertising or tracking, and we do not sell it.</p>
+<p>This data is stored on your Mac. We do not receive it. In the Mac App Store version, it is in the app's private container, at <span style="overflow-wrap:anywhere">~/Library/Containers/com.iganapolsky.dayglass/Data/.dayglass</span>. Other versions use ~/.dayglass.</p>
+<p>If you choose a cloud AI model and add your own key, text read from your screen can be sent to that provider to answer your question. AI apps you connect to Dayglass can also read text captured from your screen. Their own privacy policies apply.</p>
+<p>Dayglass keeps the image files for up to the newest 400 regular captures. By default, it deletes meeting snapshots after 30 days, or sooner if they use more than 2 GB. Text read from your screen stays until you delete it. To delete everything, quit Dayglass and delete the data folder above. You can turn off Screen Recording at any time in System Settings &gt; Privacy &amp; Security.</p>
+
+<h2>What can leave your Mac, and only if you turn it on</h2>
+<ul>
+<li><strong>Ask AI with a cloud model.</strong> The built-in answer engine is Apple's on-device model. If you add your own API key for a cloud model, your question and the relevant meeting text are sent to that provider under your account and its terms. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. Other text, such as company and project names, is sent as written.</li>
+<li><strong>Tools you connect.</strong> If you connect Claude, Cursor or another assistant to Dayglass over MCP, that assistant can read what you ask it to search, and its own privacy policy applies to what it does with it.</li>
+<li><strong>Product analytics.</strong> The app can record usage events, such as opening the pricing page, in your local database. They are not sent anywhere unless analytics forwarding is configured, and they never include audio, transcripts or screen text. Set <code>DAYGLASS_ANALYTICS_DISABLED=1</code> to keep them local in every case.</li>
+<li><strong>Usage counts, only if you turn them on.</strong> Settings has a switch, off until you turn it on, that shares two anonymous counts with us through PostHog: that you summarized a first meeting, and, at most once a week, that you used Dayglass that week with a rough meeting count such as "2-5". Each count carries a random install id made only for this, and the app version. PostHog also receives your IP address. It never includes titles, transcripts, summaries, names, email addresses or screen text. Turn the switch off to stop.</li>
+</ul>
+
+<h2>Licenses and payments</h2>
+<p>Pro licenses are checked on your Mac, without a network call. If you pay monthly or yearly, the app contacts our license server when your key is about to end or has ended, to get the next one. It sends your license key and email address, and the server sees your IP address. It never sends meeting data. A Lifetime license does not do this. Payments are handled by Stripe. We receive your email address and the purchase record from them so we can send your license and handle refunds. We never see your card number.</p>
+<p>If you use the Setapp version, the app contacts Setapp to check that you have access, and tells Setapp when you use Dayglass. Setapp handles this data under its own privacy notice. The developer of the Setapp version is Max Smith KDP LLC.</p>
+
+<h2>This website</h2>
+<p>dayglass.io is hosted on GitHub Pages behind Cloudflare, which log standard request data such as IP address and browser. On dayglass.io the site sends usage events to PostHog. The events are: that you arrived, that you scrolled to the pricing section, a click on a pricing or download button, a click to start checkout, leaving the page after starting checkout without buying (checkout_abandoned), copying the consent note (consent_snippet_copied), and copying the Homebrew install command (brew_install_copied). Each event carries a random browser identifier stored in your browser, the page path, the referrer and the campaign tags in the link you followed. PostHog also receives your IP address with each event. Nothing is sent from other hosts, and no meeting audio, transcript or screen text is ever part of it. We use this only to understand which pages work. We do not sell it or use it for advertising.</p>
+<p>dayglass.io also uses Microsoft Clarity to see how visitors use the pages: how far people scroll, where they click, and clicks that go nowhere. Clarity records page sessions, including mouse movement, clicks and scrolling, and stores a cookie to recognize a returning browser. Anything typed into a field is masked before it leaves your browser. Clarity receives your IP address and browser details, and Microsoft's <a href="https://privacy.microsoft.com/privacystatement">privacy statement</a> applies to what it collects. Clarity runs only on dayglass.io, and visitors in the EEA, UK and Switzerland are tracked without cookies. It is never part of the Dayglass app.</p>
+<p>dayglass.io also uses Orion (by Paradigm Machines) to replay page sessions, including mouse movement, clicks and scrolling, and estimate which parts of a page visitors read and where they got stuck. It sees no webcam. Orion receives your IP address and browser details. Like Clarity, it runs only on dayglass.io and is never part of the Dayglass app.</p>
+<p>The install script (<code>curl -fsSL https://www.dayglass.io/install.sh | bash</code>) downloads the app and its checksum from GitHub and sends nothing else. It sends an install count to PostHog only if you run it with <code>DAYGLASS_INSTALL_PING=1</code>. The Homebrew cask sends nothing.</p>
+
+<h2>Deleting your data</h2>
+<p>Everything Dayglass captured is in <code>~/.dayglass/</code> on your Mac. To erase it, quit Dayglass and delete that folder. For a copy or deletion of purchase records, email <a href="mailto:igor@igorganapolsky.com?subject=Dayglass%20privacy">igor@igorganapolsky.com</a>.</p>
+
+<h2>Recording consent</h2>
+<p>You are responsible for following the recording laws where you and the other participants are. Dayglass includes a one-click consent note you can paste into the meeting chat.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy: <a href="mailto:igor@igorganapolsky.com?subject=Dayglass%20privacy">igor@igorganapolsky.com</a>.</p>
+
+<footer><a href="/">Dayglass</a> · <a href="/pricing">Pricing</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/support">Support</a> · <a href="/cluely-alternative">Cluely alternative</a> · <a href="/otter-alternative">Otter alternative</a> · <a href="/granola-alternative">Granola alternative</a> · <a href="/fathom-alternative">Fathom alternative</a> · <a href="/rewind-alternative">Rewind alternative</a> · <a href="/limitless-alternative">Limitless alternative</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<script>/* The github.io mirror sends visitors to the real site. */if(/\.github\.io$/.test(location.hostname))location.replace("https://dayglass.io"+(location.pathname.replace(/^\/dayglass-mac/,"")||"/")+location.search+location.hash)</script>
+  <link rel="icon" type="image/png" href="/icon-256.png" />
+  <link rel="apple-touch-icon" href="/icon-256.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dayglass pricing: free for 10 meetings, then $8/month or $59 once</title>
+  <meta name="description" content="Dayglass prices: your first 10 meetings free with no card, then Pro at $8 a month or Lifetime at $59 once. 14-day refund on every plan. No account needed." />
+  <link rel="canonical" href="https://dayglass.io/pricing" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dayglass.io/pricing" />
+  <meta property="og:title" content="Dayglass pricing: free to start, then $8 a month or $59 once" />
+  <meta property="og:description" content="Your first 10 meetings are free with no card. Then Pro is $8 a month, or Lifetime is $59 once. 14-day refund on every plan." />
+  <meta property="og:image" content="https://dayglass.io/media/share/pricing.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dayglass pricing: free to start, then $8 a month or $59 once" />
+  <meta name="twitter:description" content="Your first 10 meetings are free with no card. Then Pro is $8 a month, or Lifetime is $59 once. 14-day refund on every plan." />
+  <meta name="twitter:image" content="https://dayglass.io/media/share/pricing.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://dayglass.io/#app",
+    "name": "Dayglass",
+    "operatingSystem": "macOS 14.0+",
+    "applicationCategory": "ProductivityApplication",
+        "screenshot": "https://dayglass.io/dayglass-notes-sample.png",
+    "downloadUrl": "https://dayglass.io/downloads",
+    "offers": [
+      { "@type": "Offer", "name": "Dayglass Free Trial (first 10 meetings, no card)", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/OutOfStock" },
+      { "@type": "Offer", "name": "Dayglass Pro (monthly)", "price": "8.00", "priceCurrency": "USD", "availability": "https://schema.org/OutOfStock" },
+      { "@type": "Offer", "name": "Dayglass Lifetime (one payment)", "price": "59.00", "priceCurrency": "USD", "availability": "https://schema.org/OutOfStock" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does Dayglass record Zoom, Teams, and Google Meet calls on AirPods without a bot joining the call?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Dayglass uses macOS native ScreenCaptureKit to capture system/headphone output and microphone audio directly on your Mac. No virtual audio drivers, and no bot joins your meeting."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where are my screen captures, audio transcripts, and meeting notes stored?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Transcripts, screen text and notes stay on your Mac in ~/.dayglass/dayglass.sqlite, and you can inspect that file directly. Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. With a local model nothing leaves the Mac."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does Dayglass compare to Granola, MacWhisper, and Screenpipe?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Like Granola, Dayglass captures calls without a meeting bot, and Granola also offers a hosted MCP server for your notes. Dayglass keeps transcripts, screen text and the database on your Mac, adds searchable screen OCR across slides and terminal windows, and runs a local MCP server so Claude, Cursor, and the other agents on your Mac can read the meeting while it is still in progress. The free trial covers your first 10 meetings with everything included, no card."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can Claude and other agents see a meeting while it is still in progress?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Dayglass keeps the call on your Mac. Claude, Cursor, and the other agents you run there call dayglass_get_live_meeting and get the speaker-tagged transcript, the people on the call, and the shared screen while the meeting continues."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does Dayglass handle call-recording consent without a visible bot?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Dayglass includes a 1-click Consent Snippet you can paste into Zoom, Meet, or Teams chat at the start of any call to let participants know you are taking notes on your Mac with no bot in the call."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #090a0f;
+      --surface: #12141d;
+      --surface2: #191c28;
+      --border: #262a3b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --amber: #fbbf24;
+      --purple: #a78bfa;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+      --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: radial-gradient(circle at 50% 0%, #15192d 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); text-decoration: none; }
+    /* Links that set no colour of their own read on the dark background (default blue did not). */
+    :where(a) { color: var(--accent); }
+    .hero-qualifier { font-size: 14px; color: var(--muted); margin: -16px auto 22px; max-width: 640px; }
+    .hero-local { font-size: 16px; font-weight: 600; color: var(--text); margin: -14px auto 22px; }
+    .boundary { max-width: 920px; margin: 0 auto 24px; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; }
+    .boundary h2 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+    .boundary dl > div { display: grid; grid-template-columns: 190px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
+    .boundary dt { font-weight: 700; color: var(--accent); }
+    .boundary dd { color: var(--muted); }
+    @media (max-width: 640px) { .boundary dl > div { grid-template-columns: 1fr; gap: 4px; } }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .nav-links { display: flex; gap: 22px; align-items: center; font-size: 14px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); }
+
+    .trust-strip {
+      display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+      margin: 22px auto 0;
+    }
+    .trust-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); color: #cbd5e1;
+    }
+
+    .hero { text-align: center; padding: 36px 0 32px; }
+    h1 {
+      font-size: 46px; font-weight: 800; letter-spacing: -1.2px; line-height: 1.12;
+      max-width: 820px; margin: 0 auto 18px;
+    }
+    .hero p { font-size: 18px; color: var(--muted); max-width: 680px; margin: 0 auto 28px; }
+    .hero p.hero-eyebrow { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin: 0 auto 10px; }
+
+    .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 26px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 26px; border-radius: 10px; font-size: 15px; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #090a0f; border-color: var(--accent); }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-secondary { background: var(--surface2); color: var(--text); }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    .install-box {
+      max-width: 760px; margin: 0 auto 32px; text-align: left;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 20px; box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    }
+    .install-box-title {
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .cmd-row {
+      display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; align-items: center; gap: 12px;
+      background: #07080d; border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 14px; margin-bottom: 8px; font-family: var(--mono); font-size: 13px; color: #e2e8f0;
+    }
+    .cmd-row:last-child { margin-bottom: 0; }
+    .cmd-label { color: var(--muted); font-size: 11.5px; font-family: var(--font); font-weight: 600; }
+    .cmd-code { white-space: nowrap; overflow-x: auto; color: var(--green); }
+    .copy-btn {
+      background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 5px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Hero Explainer Video + Real Screenshot Showcase */
+    .showcase-wrap {
+      max-width: 980px; margin: 0 auto 52px; text-align: left;
+      background: #0b0e17; border: 1px solid #283046; border-radius: 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65); overflow: hidden;
+    }
+    .showcase-topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 12px 18px; background: #111522; border-bottom: 1px solid #22293e;
+    }
+    .window-dots { display: flex; align-items: center; gap: 7px; }
+    .w-dot { width: 11px; height: 11px; border-radius: 50%; }
+    .showcase-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .showcase-tab {
+      background: transparent; color: var(--muted); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .showcase-tab.active {
+      background: var(--accent-glow); color: var(--accent); border-color: rgba(56, 189, 248, 0.45);
+    }
+    .media-stage {
+      position: relative; background: #05070c; width: 100%; overflow: hidden;
+      border-bottom: 1px solid #1e2538;
+    }
+    .media-stage video, .media-stage img {
+      display: block; width: 100%; height: auto; max-height: 580px; object-fit: contain; background: #05070c;
+    }
+    .showcase-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 12px 18px; background: #0e121e; font-size: 12.5px; color: var(--muted);
+    }
+
+    /* Feature Sections with Custom SVG Illustrations */
+    .story-section { margin: 56px 0; }
+    .section-eyebrow {
+      text-align: center; font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px;
+    }
+    .story-section h2 { text-align: center; font-size: 30px; font-weight: 800; margin-bottom: 10px; }
+    .story-section .sub { text-align: center; color: var(--muted); font-size: 15.5px; max-width: 660px; margin: 0 auto 32px; }
+    .story-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px;
+    }
+    .story-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px 22px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .story-card:hover { border-color: rgba(56, 189, 248, 0.4); transform: translateY(-2px); }
+    .card-illustration {
+      width: 100%; height: 96px; border-radius: 10px; background: #0a0d16;
+      border: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center;
+      overflow: hidden; margin-bottom: 4px;
+    }
+    .card-illustration svg { width: 100%; height: 100%; }
+    .story-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .story-card p { font-size: 14px; color: var(--muted); }
+    .card-meta-tag {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-family: var(--mono);
+      color: #cbd5e1; background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 8px; align-self: flex-start;
+    }
+
+    /* Full-Width Architecture Diagram Card */
+    .arch-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 28px; margin: 48px 0; text-align: center;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px; margin: 36px 0 56px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px; display: flex; flex-direction: column;
+      position: relative;
+    }
+    .card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 0 32px rgba(56, 189, 248, 0.12);
+    }
+    .badge {
+      position: absolute; top: 16px; right: 16px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--accent-glow); color: var(--accent);
+    }
+    .plan-name { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .price { font-size: 38px; font-weight: 800; margin: 8px 0; }
+    .price span { font-size: 14px; font-weight: 400; color: var(--muted); }
+    .tagline { font-size: 13.5px; color: var(--muted); margin-bottom: 20px; min-height: 40px; }
+    .features { list-style: none; margin-bottom: 24px; flex: 1; }
+    .features li {
+      font-size: 13.5px; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .features li::before { content: "✓"; color: var(--green); font-weight: 700; }
+    .trial-note { font-size: 12px; color: var(--muted); margin-top: 10px; text-align: center; }
+
+    /* Comparison Table */
+    .compare { margin: 32px 0 56px; overflow-x: auto; }
+    .compare h2 { text-align: center; font-size: 28px; margin-bottom: 10px; }
+    .compare .sub { text-align: center; color: var(--muted); font-size: 14.5px; margin-bottom: 24px; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+    th { background: var(--surface2); font-weight: 700; }
+
+    .consent-box {
+      background: rgba(52, 211, 153, 0.06); border: 1px solid rgba(52, 211, 153, 0.25);
+      border-radius: 12px; padding: 16px 20px; margin-bottom: 56px; font-size: 13px; color: #cbd5e1;
+    }
+    footer { border-top: 1px solid var(--border); padding: 32px 0; text-align: center; color: var(--muted); font-size: 13px; }
+
+    /* hero split-screen illustration */
+    .split-hero { max-width: 980px; margin: 0 auto 28px; text-align: left; }
+    .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 760px) { .split-grid { grid-template-columns: 1fr; } }
+    .pane { background: #0b0d14; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.45); display: flex; flex-direction: column; min-height: 300px; }
+    .pane-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #0e121e; border-bottom: 1px solid var(--border); font-size: 11.5px; color: var(--muted); }
+    .pane-bar .w-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .pane-bar .pane-title { margin-left: 8px; font-weight: 600; color: #cbd5e1; }
+    .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; }
+    .tile { position: relative; height: 92px; border-radius: 10px; background: #151a29; border: 2px solid transparent; display: flex; align-items: center; justify-content: center; transition: border-color .25s; }
+    .tile.speaking { border-color: var(--green); }
+    .tile .av { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #090a0f; }
+    .tile .nm { position: absolute; left: 8px; bottom: 6px; font-size: 11px; color: #cbd5e1; }
+    .captions { margin: 0 12px 12px; padding: 10px 12px; background: rgba(0,0,0,0.55); border-radius: 8px; font-size: 13px; line-height: 1.45; min-height: 58px; color: #f1f5f9; }
+    .captions b { color: var(--amber); font-weight: 700; }
+    .term { padding: 12px 14px; font-family: var(--mono); font-size: 12.5px; line-height: 1.6; color: #e2e8f0; flex: 1; white-space: pre-wrap; word-break: break-word; }
+    .term .dim { color: var(--muted); }
+    .term .tool { color: var(--accent); }
+    .term .ok { color: var(--green); }
+    .term .ln { display: block; opacity: 0; transform: translateY(3px); transition: opacity .3s, transform .3s; }
+    .term .ln.on { opacity: 1; transform: none; }
+    .illus-tag { margin-top: 8px; font-size: 11px; color: var(--muted); text-align: right; letter-spacing: 0.04em; }
+    .outcomes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; max-width: 980px; margin: 0 auto 22px; text-align: left; font-size: 14px; color: var(--muted); }
+    .outcomes div { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .outcomes strong { color: var(--text); display: block; }
+    .buy-trust { max-width: 920px; margin: 18px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    .buy-trust div { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+    .buy-trust strong { display: block; color: var(--text); font-size: 14px; margin-bottom: 2px; }
+    .team-note { text-align: center; font-size: 14px; color: var(--muted); margin-top: 14px; }
+    .after-call { margin-top: 22px; border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    .after-call ol { color: var(--muted); line-height: 1.6; margin: 0 0 8px 18px; }
+    .guarantee { font-size: 12.5px; color: var(--green); text-align: center; margin-top: 8px; }
+    .price #proPrice { font-size: 38px; font-weight: 800; color: var(--text); }
+    .pricing-grid.three { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  </style>
+<script src="/first-touch.js"></script>
+<script src="/clarity.js" defer></script>
+<script src="/orion.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="#install" class="brand" id="navBrandLink"><span class="brand-dot"></span> Dayglass</a>
+      <div class="nav-links">
+        <a href="/demo" onclick="trackPricingEvent('demo_link_clicked', {source: 'nav'})">Watch demo</a>
+        <a href="#features">Features</a>
+        <a href="/privacy">Privacy</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#compare">vs. Granola</a>
+        <a href="#pricing" style="color: var(--accent); font-weight: 600;">See plans</a>
+      </div>
+    </nav>
+
+    <div class="trust-strip">
+      <span class="trust-badge">🎧 No bot in your calls</span>
+      <span class="trust-badge">🔌 Claude Code and Cursor read your live call over MCP</span>
+      <span class="trust-badge">🔒 Transcripts and screen text stay on your Mac</span>
+      <span class="trust-badge">💬 1-click consent note for the other people on the call</span>
+    </div>
+
+    <section class="hero" id="install">
+      <p class="hero-eyebrow" id="heroEyebrow">Dayglass pricing</p>
+      <h1 id="heroHeadline">Free for your first 10 meetings. Then pick a plan.</h1>
+      <p id="heroSubheadline">
+        Claude Code and Cursor read your call as it happens, so you don&rsquo;t retype what was asked. Dayglass records your Zoom, Meet and Teams calls without a bot, reads what was on your screen, and keeps it on your Mac.
+      </p>
+      <p class="hero-local" id="heroLocal">Local recording and storage. No meeting bot. Try your next 10 meetings free.</p>
+      <p class="hero-qualifier" id="heroQualifier">Meeting text leaves your Mac only if you pick a cloud AI model or connect Claude or Cursor. <a href="#privacyBoundary">Where your data goes</a></p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" id="heroPrimaryCta" href="/downloads">Downloads are paused</a>
+        <a class="btn btn-secondary" href="#pricing" onclick="trackPricingEvent('hero_pro_clicked', {source: 'hero_secondary'})">See plans</a>
+      </div>
+
+      <div class="boundary" id="privacyBoundary" aria-labelledby="boundaryTitle">
+        <h2 id="boundaryTitle">Where your meeting data goes</h2>
+        <dl>
+          <div><dt>Recording and storage</dt><dd>On your Mac. Transcripts, screen text and notes stay in <code>~/.dayglass</code>, and audio is transcribed on the Mac and not kept by default. No bot joins the call.</dd></div>
+          <div><dt>Dayglass AI</dt><dd>Runs on a local model or a cloud model, whichever you pick. With a cloud model, your question and the relevant meeting text are sent to it. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose.</dd></div>
+          <div><dt>Claude and Cursor</dt><dd>Receive the context they ask for, and process it under their own policies.</dd></div>
+        </dl>
+      </div>
+
+      <div class="split-hero" id="splitHero" aria-label="Illustration: a Zoom call with live captions on the left, Claude Code answering a question from the call on the right">
+        <div class="split-grid">
+          <div class="pane">
+            <div class="pane-bar"><span class="w-dot" style="background:#ef4444"></span><span class="w-dot" style="background:#f59e0b"></span><span class="w-dot" style="background:#10b981"></span><span class="pane-title">Zoom Meeting &bull; Q4 rollout sync</span></div>
+            <div class="tiles">
+              <div class="tile" id="tileMina"><div class="av" style="background:#38bdf8">M</div><span class="nm">Mina</span></div>
+              <div class="tile" id="tileAlex"><div class="av" style="background:#a78bfa">A</div><span class="nm">Alex</span></div>
+              <div class="tile" id="tileSam"><div class="av" style="background:#fbbf24">S</div><span class="nm">Sam</span></div>
+              <div class="tile" id="tileYou"><div class="av" style="background:#34d399">You</div><span class="nm">You (muted)</span></div>
+            </div>
+            <div class="captions" id="splitCaption" aria-live="off"></div>
+          </div>
+          <div class="pane">
+            <div class="pane-bar"><span class="w-dot" style="background:#ef4444"></span><span class="w-dot" style="background:#f59e0b"></span><span class="w-dot" style="background:#10b981"></span><span class="pane-title">Terminal &mdash; claude</span></div>
+            <div class="term" id="splitTerm"></div>
+          </div>
+        </div>
+        <div class="illus-tag">Illustration</div>
+      </div>
+
+
+      <div class="outcomes" id="outcomes">
+        <div><strong>Decisions that don't get lost.</strong> Every call ends with who decided what.</div>
+        <div><strong>No follow-up email archaeology.</strong> Ask what was agreed instead of digging for it.</div>
+        <div><strong>Your agent already knows what was decided.</strong> Claude and Cursor read the call as it happens.</div>
+      </div>
+      <!-- Testimonials: none verified yet. Add real, named quotes here when we have them.
+      <div class="testimonials" hidden></div>
+      -->
+
+      <p style="margin: -8px 0 22px; font-size: 14px;"><a href="#pricing">Free for 10 meetings, then $8 a month or $59 once.</a></p>
+
+      <div class="install-box">
+        <div class="install-box-title">
+          <span>🍺 Prefer Homebrew? Install the Apple-Notarized Cask</span>
+          <span style="color: var(--green);">macOS 14+ (Apple Silicon)</span>
+        </div>
+        <div class="cmd-row" style="margin-bottom: 0;">
+          <span class="cmd-label">Homebrew:</span>
+          <span class="cmd-code" id="cmdBrew">Paused until version 2.4.7 is out. <a href="/downloads" style="color:var(--accent);">Details</a></span>
+        </div>
+      </div>
+
+      <!-- Clean Human-Readable Output Preview ("The After State") -->
+      <div id="notes-preview" style="max-width: 920px; margin: 0 auto 24px; text-align: left; background: var(--surface); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 16px; padding: 20px 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.45);">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px;">
+          <div>
+            <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green);">✓ Generated Locally 2 Seconds After Hanging Up</span>
+            <h3 style="font-size: 17px; font-weight: 800; color: var(--text); margin-top: 2px;">Q4 Architecture &amp; Customer Rollout Sync (Zoom • AirPods • No Bot Joined)</h3>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="copy-btn" id="consentCopyBtn" onclick="copyConsentSnippet()" style="border-color: rgba(52, 211, 153, 0.45); color: var(--green);">📋 Copy 1-Click Call Consent Chat Note</button>
+            <span style="font-size: 11.5px; color: var(--muted); font-family: var(--mono); padding: 5px 10px; background: #090a0f; border-radius: 6px; border: 1px solid var(--border);">~/.dayglass/dayglass.sqlite</span>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+          <div style="background: #0b0d14; border: 1px solid var(--border); border-radius: 10px; padding: 14px;">
+            <div style="font-size: 11.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; margin-bottom: 8px;">Decisions</div>
+            <ul style="list-style: none; font-size: 13px; color: var(--text); line-height: 1.65;">
+              <li>✓ Keep the notes database on the laptop.</li>
+              <li>✓ Skip a cloud vector database.</li>
+              <li>✓ Send the follow-up the same day.</li>
+            </ul>
+          </div>
+          <div style="background: #0b0d14; border: 1px solid var(--border); border-radius: 10px; padding: 14px;">
+            <div style="font-size: 11.5px; font-weight: 700; color: var(--purple); text-transform: uppercase; margin-bottom: 8px;">Action items</div>
+            <ul style="list-style: none; font-size: 13px; color: var(--text); line-height: 1.65;">
+              <li>☐ <strong>Alex:</strong> Ship the retry change before Thursday 4 PM.</li>
+              <li>☐ <strong>Mina:</strong> Send the updated diagram to the design partner.</li>
+              <li>☐ <strong>Sam:</strong> Confirm the Thursday review.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Real Explainer Video Player + Real High-DPI Product Screenshots Gallery -->
+      <div class="showcase-wrap" id="demo">
+        <div class="showcase-topbar">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div class="window-dots">
+              <span class="w-dot" style="background:#ef4444;"></span>
+              <span class="w-dot" style="background:#f59e0b;"></span>
+              <span class="w-dot" style="background:#10b981;"></span>
+            </div>
+            <span style="font-size: 12.5px; font-weight: 600; color: #e2e8f0;">The real app</span>
+          </div>
+          <div class="showcase-tabs">
+            <button class="showcase-tab active" id="mediaTab0" onclick="switchMediaShowcase(0)">Your day</button>
+            <button class="showcase-tab" id="mediaTab1" onclick="switchMediaShowcase(1)">After the call</button>
+            <button class="showcase-tab" id="mediaTab2" onclick="switchMediaShowcase(2)">Transcript</button>
+            <button class="showcase-tab" id="mediaTab3" onclick="switchMediaShowcase(3)">Screenshots</button>
+          </div>
+        </div>
+        <div class="media-stage" id="mediaStage">
+          <video id="heroExplainerVideo" poster="/media/real-app-poster.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="800"><source src="/media/real-app.webm" type="video/webm" /><source src="/media/real-app.mp4" type="video/mp4" /></video>
+          <img id="heroScreenshotImg" src="/media/real-hud.jpg" alt="A real Dayglass screen with a fictional sample meeting" style="display:none" />
+        </div>
+        <div class="showcase-footer">
+          <span id="mediaCaption">The real Dayglass app, filled with a sample workday. Names are fictional.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities with Custom Vector Illustrations -->
+    <section class="story-section" id="features">
+      <div class="section-eyebrow">Core Capabilities</div>
+      <h2>Meeting notes your coding agent can read while the call is live</h2>
+      <div class="sub">No bots in your calendar invites, transcripts and screen text stay on your Mac, and no manual note-taking.</div>
+      <div class="story-grid">
+        <!-- Card 5 -->
+        <div class="story-card">
+          <div>
+            <div class="card-illustration">
+              <svg viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="16" y="26" width="88" height="44" rx="8" fill="#111827" stroke="#38bdf8" stroke-opacity="0.5"/>
+                <text x="26" y="52" fill="#38bdf8" font-size="10.5" font-family="monospace" font-weight="700">Dayglass DB</text>
+                <path d="M110 48 H196 M190 43 L196 48 L190 53" stroke="#34d399" stroke-width="1.8" stroke-dasharray="4 3"/>
+                <text x="126" y="40" fill="#34d399" font-size="9" font-family="monospace">JSON-RPC MCP</text>
+                <rect x="204" y="20" width="100" height="25" rx="6" fill="#111827" stroke="#a78bfa" stroke-opacity="0.5"/>
+                <text x="216" y="36" fill="#e2e8f0" font-size="9.5" font-family="sans-serif" font-weight="600">Claude Code</text>
+                <rect x="204" y="51" width="100" height="25" rx="6" fill="#111827" stroke="#38bdf8" stroke-opacity="0.5"/>
+                <text x="216" y="67" fill="#e2e8f0" font-size="9.5" font-family="sans-serif" font-weight="600">Cursor IDE</text>
+              </svg>
+            </div>
+            <h3>🔌 Live meeting for Claude and your other agents</h3>
+            <p>When a meeting is in progress, Claude Desktop, Claude Code, Cursor, and the other agents on your Mac read who is talking and what was just said. They call the local MCP tool <code>dayglass_get_live_meeting</code>. The MCP server runs on your Mac.</p>
+          </div>
+          <span class="card-meta-tag">dayglass doctor --install-mcp</span>
+        </div>
+
+        <!-- Card 1 -->
+        <div class="story-card">
+          <div>
+            <div class="card-illustration">
+              <svg viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="14" y="18" width="94" height="60" rx="10" fill="#111827" stroke="#38bdf8" stroke-opacity="0.45"/>
+                <circle cx="36" cy="48" r="10" fill="#ef4444" fill-opacity="0.25"/>
+                <circle cx="36" cy="48" r="5" fill="#ef4444"/>
+                <text x="54" y="44" fill="#f8fafc" font-size="10" font-family="sans-serif" font-weight="700">AirPods</text>
+                <text x="54" y="58" fill="#34d399" font-size="9" font-family="monospace">0 Bots</text>
+                <path d="M122 48 H142 M136 43 L142 48 L136 53" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+                <!-- Audio Waveform Bars -->
+                <rect x="156" y="34" width="4" height="28" rx="2" fill="#38bdf8"/>
+                <rect x="166" y="22" width="4" height="52" rx="2" fill="#34d399"/>
+                <rect x="176" y="30" width="4" height="36" rx="2" fill="#38bdf8"/>
+                <rect x="186" y="18" width="4" height="60" rx="2" fill="#34d399"/>
+                <rect x="196" y="28" width="4" height="40" rx="2" fill="#38bdf8"/>
+                <rect x="206" y="36" width="4" height="24" rx="2" fill="#38bdf8"/>
+                <rect x="224" y="24" width="82" height="48" rx="8" fill="#111827" stroke="#34d399" stroke-opacity="0.45"/>
+                <text x="234" y="45" fill="#34d399" font-size="10" font-family="monospace" font-weight="700">LOCAL WAV</text>
+                <text x="234" y="60" fill="#94a3b8" font-size="9" font-family="monospace">16kHz PCM</text>
+              </svg>
+            </div>
+            <h3>🎧 Bot-free headphone &amp; mic recording</h3>
+            <p>Captures both sides of Zoom, Google Meet, and Teams calls directly from macOS system audio (including AirPods) and your microphone, with no recording bot joining the call.</p>
+          </div>
+          <span class="card-meta-tag">macOS ScreenCaptureKit + Local Whisper</span>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="story-card">
+          <div>
+            <div class="card-illustration">
+              <svg viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="18" y="14" width="284" height="68" rx="10" fill="#111827" stroke="#262a3b"/>
+                <rect x="30" y="24" width="76" height="14" rx="4" fill="#34d399" fill-opacity="0.18"/>
+                <text x="36" y="34" fill="#34d399" font-size="9" font-family="monospace" font-weight="700">✓ DECISIONS</text>
+                <rect x="30" y="45" width="16" height="16" rx="4" stroke="#38bdf8" stroke-width="1.6"/>
+                <path d="M34 53 L37 56 L43 49" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+                <text x="54" y="56" fill="#e2e8f0" font-size="10.5" font-family="sans-serif">Ship staging rollout by Thursday 4 PM</text>
+                <rect x="234" y="22" width="56" height="20" rx="5" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-opacity="0.4"/>
+                <text x="242" y="35" fill="#38bdf8" font-size="9" font-family="monospace">.md</text>
+              </svg>
+            </div>
+            <h3>📋 Automatic meeting notes &amp; follow-ups</h3>
+            <p>As soon as a call ends, Dayglass extracts key decisions, action items by owner, and a ready-to-send follow-up email draft.</p>
+          </div>
+          <span class="card-meta-tag">Markdown Copy &amp; Follow-Up</span>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="story-card">
+          <div>
+            <div class="card-illustration">
+              <svg viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="65" y1="48" x2="155" y2="26" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.5"/>
+                <line x1="65" y1="48" x2="155" y2="70" stroke="#a78bfa" stroke-opacity="0.5" stroke-width="1.5"/>
+                <line x1="155" y1="26" x2="250" y2="48" stroke="#34d399" stroke-opacity="0.5" stroke-width="1.5"/>
+                <line x1="155" y1="70" x2="250" y2="48" stroke="#34d399" stroke-opacity="0.5" stroke-width="1.5"/>
+                <circle cx="65" cy="48" r="20" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+                <text x="49" y="51" fill="#38bdf8" font-size="9.5" font-family="monospace" font-weight="700">OCR</text>
+                <circle cx="155" cy="26" r="16" fill="#111827" stroke="#a78bfa" stroke-width="1.8"/>
+                <text x="142" y="29" fill="#c4b5fd" font-size="8.5" font-family="monospace">Audio</text>
+                <circle cx="155" cy="70" r="16" fill="#111827" stroke="#a78bfa" stroke-width="1.8"/>
+                <text x="140" y="73" fill="#c4b5fd" font-size="8.5" font-family="monospace">Notes</text>
+                <rect x="220" y="30" width="84" height="36" rx="8" fill="#111827" stroke="#34d399" stroke-width="1.8"/>
+                <text x="230" y="51" fill="#34d399" font-size="10" font-family="monospace" font-weight="700">SQLite FTS5</text>
+              </svg>
+            </div>
+            <h3>🔍 Search every call and everything shared in it</h3>
+            <p>Find any shared slide, terminal stack trace, doc, or spoken quote across your calls. Dayglass captures the meeting screen and slides during a call, so what was shared is searchable afterward.</p>
+          </div>
+          <span class="card-meta-tag">Meeting screen and slide capture + local search</span>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="story-card">
+          <div>
+            <div class="card-illustration">
+              <svg viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="22" y="16" width="276" height="64" rx="12" fill="#111827" stroke="#a78bfa" stroke-opacity="0.55"/>
+                <circle cx="48" cy="48" r="14" fill="#a78bfa" fill-opacity="0.2" stroke="#a78bfa"/>
+                <text x="42" y="52" fill="#e2e8f0" font-size="12">✨</text>
+                <text x="72" y="41" fill="#f8fafc" font-size="10.5" font-family="sans-serif" font-weight="700">Live Call Catch-Me-Up (⌘⇧Space)</text>
+                <text x="72" y="58" fill="#94a3b8" font-size="9.5" font-family="monospace">"Ask about the Q4 latency target"</text>
+              </svg>
+            </div>
+            <h3>✨ Live call assistant &amp; catch-me-up</h3>
+            <p>Joined late or zoned out? Click "Catch Me Up" to see what was just proposed, how it connects to prior meetings, and the sharpest questions to ask next.</p>
+          </div>
+          <span class="card-meta-tag">Shortcut: ⌘⇧Space • Optional Private HUD</span>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="story-card">
+          <div>
+            <div class="card-illustration">
+              <svg viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="24" width="110" height="48" rx="8" fill="#111827" stroke="#fbbf24" stroke-opacity="0.55"/>
+                <text x="32" y="45" fill="#fbbf24" font-size="10.5" font-family="monospace" font-weight="700">★ 15:00 Focus</text>
+                <text x="32" y="60" fill="#94a3b8" font-size="9" font-family="monospace">⌘⌃B Recording</text>
+                <path d="M140 48 H178 M172 43 L178 48 L172 53" stroke="#fbbf24" stroke-width="1.8"/>
+                <rect x="188" y="20" width="112" height="56" rx="8" fill="#111827" stroke="#34d399" stroke-opacity="0.55"/>
+                <text x="202" y="42" fill="#34d399" font-size="10.5" font-family="monospace" font-weight="700">SKILL.md</text>
+                <text x="202" y="58" fill="#cbd5e1" font-size="9" font-family="monospace">Reusable SOP</text>
+              </svg>
+            </div>
+            <h3>⭐ Turn 15-minute focus into reusable playbooks</h3>
+            <p>Press ⌘⌃B while debugging or shipping a workflow. Dayglass summarizes the exact steps you took into a clean checklist or reusable agent skill.</p>
+          </div>
+          <span class="card-meta-tag">Shortcut: ⌘⌃B • Starred Work Sessions</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- On-Device Architecture Diagram Section -->
+    <section class="arch-card" id="architecture">
+      <div class="section-eyebrow">How it works on your Mac</div>
+      <h2 style="font-size: 26px; font-weight: 800; margin-bottom: 8px;">Capture, store and search on Apple Silicon</h2>
+      <p style="color: var(--muted); font-size: 14.5px; max-width: 720px; margin: 0 auto 22px;">
+        Meeting transcripts, screen text and summaries are stored in <code>~/.dayglass/dayglass.sqlite</code> on your Mac. Optional setting: continuous screen memory, which captures your screen outside meetings too, so you can search what you saw last week. Turn it on or off in settings.
+      </p>
+      <svg viewBox="0 0 960 150" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-width: 100%; height: auto;">
+        <rect x="12" y="24" width="205" height="102" rx="14" fill="#0b0e17" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5"/>
+        <text x="30" y="54" fill="#38bdf8" font-size="12" font-family="monospace" font-weight="700">1. MACOS CAPTURE</text>
+        <text x="30" y="76" fill="#e2e8f0" font-size="12" font-family="sans-serif">ScreenCaptureKit Audio</text>
+        <text x="30" y="96" fill="#94a3b8" font-size="11" font-family="sans-serif">+ Apple Vision Neural OCR</text>
+
+        <path d="M225 75 H255 M249 69 L255 75 L249 81" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+
+        <rect x="264" y="24" width="215" height="102" rx="14" fill="#0b0e17" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1.5"/>
+        <text x="282" y="54" fill="#c4b5fd" font-size="12" font-family="monospace" font-weight="700">2. LOCAL SQLITE MEMORY</text>
+        <text x="282" y="76" fill="#e2e8f0" font-size="12" font-family="sans-serif">SQLite FTS5 + Hybrid Search</text>
+        <text x="282" y="96" fill="#94a3b8" font-size="11" font-family="sans-serif">Stored in `~/.dayglass`</text>
+
+        <path d="M487 75 H517 M511 69 L517 75 L511 81" stroke="#a78bfa" stroke-width="2" stroke-linecap="round"/>
+
+        <rect x="526" y="24" width="195" height="102" rx="14" fill="#0b0e17" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="1.5"/>
+        <text x="544" y="54" fill="#fbbf24" font-size="12" font-family="monospace" font-weight="700">3. PRIVACY GUARD</text>
+        <text x="544" y="76" fill="#e2e8f0" font-size="12" font-family="sans-serif">Skips Password Managers</text>
+        <text x="544" y="96" fill="#94a3b8" font-size="11" font-family="sans-serif">&amp; Withholds Never-share terms</text>
+
+        <path d="M729 75 H759 M753 69 L759 75 L753 81" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+
+        <rect x="768" y="24" width="180" height="102" rx="14" fill="#0b0e17" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.5"/>
+        <text x="786" y="54" fill="#34d399" font-size="12" font-family="monospace" font-weight="700">4. YOUR WORKFLOW</text>
+        <text x="786" y="76" fill="#e2e8f0" font-size="12" font-family="sans-serif">Clean Markdown Notes</text>
+        <text x="786" y="96" fill="#94a3b8" font-size="11" font-family="sans-serif">+ Claude / Cursor MCP</text>
+      </svg>
+    </section>
+
+    <!-- Trust, Founder & Verifiable Privacy Section (Addressing Claude #1 & Gemini #2) -->
+    <section class="story-section" id="trust"><span id="privacy"></span>
+      <div class="section-eyebrow">Why Engineers &amp; Founders Trust Dayglass</div>
+      <h2>What stays on your Mac, and what can leave</h2>
+      <div class="sub">Transcripts, screen text and notes stay on your Mac. The one thing that can leave is text sent to a cloud model, and only if you turn one on for Ask AI.</div>
+      <div class="story-grid">
+        <div class="story-card">
+          <div>
+            <h3>👤 Built by Igor Ganapolsky &bull; Inspectable Local SQLite</h3>
+            <p>Built by AI systems engineer <a href="https://github.com/IgorGanapolsky" target="_blank" rel="noopener" style="color: var(--accent);">Igor Ganapolsky</a> after getting tired of cloud meeting bots joining sensitive engineering and customer calls. Every table lives in plain SQLite at <code>~/.dayglass/dayglass.sqlite</code>. Inspect it with <code>sqlite3</code>, and watch the network with Little Snitch or <code>lsof -i</code> if you want to check us.</p>
+          </div>
+          <span class="card-meta-tag">Apple Developer ID: 9GMM26JC5X</span>
+        </div>
+
+        <div class="story-card">
+          <div>
+            <h3>💬 Built-In 1-Click Call Consent Snippet</h3>
+            <p>Recording without a bot still requires etiquette and consent. Click <strong>Copy Call Consent Note</strong> inside Dayglass (or above) to drop a friendly one-liner into Zoom/Meet chat: <em>"I'm taking local notes on my Mac with Dayglass (no cloud bot)—happy to share the summary after!"</em></p>
+          </div>
+          <span class="card-meta-tag">Turns Privacy Into a Selling Point</span>
+        </div>
+
+        <div class="story-card">
+          <div>
+            <h3>🛡️ Ask AI: cloud model or local model, your choice</h3>
+            <p>Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. Other text, such as company names and project names, goes as written. With a local model nothing leaves the Mac. Windows of password managers such as 1Password and Bitwarden are skipped during capture.</p>
+          </div>
+          <span class="card-meta-tag">Cloud model is your choice</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+      <div class="section-eyebrow">Simple, Transparent Pricing</div>
+      <h2 style="text-align: center; font-size: 30px; font-weight: 800; margin-bottom: 8px;">Try it on your next 10 meetings. Pay when it earns its place.</h2>
+      <div class="pricing-grid three">
+        <div class="card">
+          <span class="badge">No card</span>
+          <div class="plan-name">Free</div>
+          <div class="price">$0 <span>to start</span></div>
+          <div class="tagline">Recording, transcripts, search and Markdown copies with no meeting limit.</div>
+          <ul class="features">
+            <li><span><strong>Everything included</strong> for 10 meetings, including Ask AI, AI briefs and the Claude/Cursor live link</span></li>
+            <li><span>After that, capture, transcripts, search and Markdown copies stay free</span></li>
+            <li><span>After that, Ask AI on older history, AI briefs and the Claude/Cursor live link need Pro</span></li>
+          </ul>
+          <a class="btn btn-secondary" href="/downloads">Downloads are paused</a>
+          <p class="trial-note">macOS 14+. No credit card.</p>
+        </div>
+
+        <div class="card featured">
+          <span class="badge">Full access</span>
+          <div class="plan-name">Pro</div>
+          <div class="price">$8 <span>/ month</span></div>
+          <div class="tagline">Everything in Free, plus the AI features after your first 10 meetings.</div>
+          <ul class="features">
+            <li><span><strong>Claude Code and Cursor live link</strong> over MCP, during the call</span></li>
+            <li><span><strong>Ask AI on older history</strong> and AI briefs</span></li>
+            <li><span>Capture, transcripts, search and Markdown copies, same as Free</span></li>
+          </ul>
+          <p class="trial-note" data-paused-note><strong>Buying is paused</strong> until version 2.4.7 is out, because <a href="/downloads">new downloads are paused</a>.</p>
+          <template data-buy-paused><a class="btn btn-primary" id="proBuy" href="https://buy.stripe.com/aFa9AT0Ks6By3gK5AoeUU06" rel="nofollow" data-buy="pro_monthly">Get Pro &mdash; $8/month</a></template>
+          <p class="guarantee">14-day money-back guarantee. Just email <a href="mailto:igor@igorganapolsky.com?subject=Dayglass%20refund">igor@igorganapolsky.com</a>.</p>
+          <p class="trial-note">Billed monthly. Cancel anytime.</p>
+          <p class="trial-note"><a href="#critique">What would stop you from paying?</a></p>
+        </div>
+
+        <div class="card">
+          <div class="plan-name">Lifetime</div>
+          <div class="price">$59 <span>once</span></div>
+          <div class="tagline">Pay once. Everything in Pro.</div>
+          <ul class="features">
+            <li><span><strong>Everything in Pro</strong>, with no subscription</span></li>
+            <li><span>Claude Code and Cursor live link, Ask AI on older history, AI briefs</span></li>
+          </ul>
+          <p class="trial-note" data-paused-note><strong>Buying is paused</strong> until version 2.4.7 is out, because <a href="/downloads">new downloads are paused</a>.</p>
+          <template data-buy-paused><a class="btn btn-secondary" href="https://buy.stripe.com/fZu28rcta8JG18C7IweUU05" rel="nofollow" data-buy="lifetime">Get Lifetime &mdash; $59 once</a></template>
+          <p class="guarantee">14-day money-back guarantee. Just email <a href="mailto:igor@igorganapolsky.com?subject=Dayglass%20refund">igor@igorganapolsky.com</a>.</p>
+          <p class="trial-note">One payment. No renewal.</p>
+        </div>
+      </div>
+      <div class="buy-trust" id="buyTrust" aria-label="How buying works when it is open">
+        <div><strong>Checkout on Stripe</strong>Secure checkout hosted by Stripe. Dayglass never sees your card number.</div>
+        <div><strong>Key on the next screen</strong>Your license key appears right after you pay. Paste it in Dayglass Settings. No account to create.</div>
+        <div><strong>14-day money back</strong>Email <a href="mailto:igor@igorganapolsky.com?subject=Dayglass%20refund">igor@igorganapolsky.com</a> within 14 days for a full refund. No form.</div>
+        <div><strong>Your notes stay yours</strong>Transcripts and screen text stay on your Mac whether you pay or not. So do the Markdown copies of finished meetings, on the free plan too.</div>
+      </div>
+      <p class="team-note">Buying for a team? Email <a href="mailto:igor@igorganapolsky.com?subject=Dayglass%20for%20my%20team">igor@igorganapolsky.com</a> with your team size for per-seat pricing.</p>
+      <div class="after-call" id="afterCall">
+        <div class="section-eyebrow">What you stop doing after every call</div>
+        <h3 style="margin: 4px 0 10px;">The call ends. The busywork is already done.</h3>
+        <ol>
+          <li>Dayglass writes the decisions, the action items by owner, and a follow-up email draft on your Mac.</li>
+          <li>You ask Claude Code or Cursor to plan the change that was agreed. It reads the meeting from Dayglass, so you do not retype it.</li>
+          <li>If Claude already has your Linear or Gmail connector, ask it to file the action items or save the follow-up as a draft. You review before anything is sent.</li>
+        </ol>
+        <p style="font-size: 12px; color: var(--muted); margin: 0;">Step 3 uses connectors you set up in Claude yourself. Dayglass does not send anything on its own.</p>
+      </div>
+      <div id="callToTask" style="margin-top: 22px; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 14px; padding: 22px;">
+        <div class="section-eyebrow">An example, not a customer story</div>
+        <h3 style="margin: 4px 0 10px;">From a client call to a task</h3>
+        <ol style="color: var(--muted); line-height: 1.6; margin: 0 0 10px 18px;">
+          <li>On the call, the client changes a requirement: retry the payment webhook two times, not five.</li>
+          <li>While the call is still running, you ask Claude Code or Cursor to plan that change. It reads the live transcript from Dayglass over MCP.</li>
+          <li>It works from what was said, so you do not retype what the client asked for.</li>
+        </ol>
+        <p style="font-size: 12px; color: var(--muted); margin: 0;">An illustration with made-up details. Results depend on your call, your agent and your code.</p>
+      </div>
+    </section>
+
+    <section id="compare" class="compare">
+      <div class="section-eyebrow">Honest Comparison</div>
+      <h2>How Dayglass compares to Granola, MacWhisper, Fathom &amp; Screenpipe</h2>
+      <div class="sub">Side-by-side comparison of macOS meeting and screen memory tools (as of October 2026).</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Dayglass</th>
+            <th>Granola</th>
+            <th>MacWhisper</th>
+            <th>Fathom / Otter</th>
+            <th>Screenpipe</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Bot-Free Call Capture (AirPods + Mic)</strong></td>
+            <td><strong>Yes (native ScreenCaptureKit)</strong></td>
+            <td>Yes (bot-free)</td>
+            <td>Yes (manual/system audio)</td>
+            <td>Join as a bot by default. Fathom has bot-free capture on Mac (beta, every plan including Free); Otter's desktop app records without a bot</td>
+            <td>Yes (24/7 local capture)</td>
+          </tr>
+          <tr>
+            <td><strong>Where Transcripts &amp; Notes Live</strong></td>
+            <td><strong>Audio transcribed on your Mac, not kept by default; transcripts, screen text and database stay on your Mac (`~/.dayglass`)</strong></td>
+            <td>Notes and transcripts stored on Granola's cloud (AWS, US) and cached on your Mac; audio deleted after transcription</td>
+            <td>Local on Mac</td>
+            <td>Vendor cloud servers</td>
+            <td>Local disk</td>
+          </tr>
+          <tr>
+            <td><strong>Search Slides &amp; Shared Screens</strong></td>
+            <td><strong>Yes (Apple Vision OCR + SQLite FTS5)</strong></td>
+            <td>Snapshots of screens other people share, attached to the note (Mac, macOS 14+)</td>
+            <td>No (audio files only)</td>
+            <td>Not checked</td>
+            <td>Yes (OCR + audio search)</td>
+          </tr>
+          <tr>
+            <td><strong>Claude Code &amp; Cursor access (MCP)</strong></td>
+            <td><strong>Yes. Local MCP server. Claude and Cursor can read the live transcript while the call is in progress, plus screen text</strong></td>
+            <td>Yes. Hosted MCP server (launched Feb 2026); free plan covers 30 days of notes, no transcripts</td>
+            <td>No MCP server we could find</td>
+            <td>Fathom: official hosted MCP server. Otter: hosted MCP reported by third parties</td>
+            <td>Yes. Local MCP server (search and video export)</td>
+          </tr>
+          <tr>
+            <td><strong>Free Tier Includes Bot-Free Recording</strong></td>
+            <td><strong>Yes (first 10 meetings, no card)</strong></td>
+            <td>Free plan with limits</td>
+            <td>Free basic Whisper model</td>
+            <td>Free plans available</td>
+            <td>Open-source CLI / paid desktop</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top: 28px;">Other local, bot-free options</h3>
+      <table>
+        <thead>
+          <tr><th>Tool</th><th>Price (from each tool's own site)</th><th>MCP for Claude and Cursor</th><th>Where it runs</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Dayglass</strong></td><td>Free for 10 meetings, then Pro $8/month or Lifetime $59 once</td><td>Local MCP server, live transcript during the call</td><td>Recording and storage on your Mac</td></tr>
+          <tr><td>Anarlog (formerly Hyprnote)</td><td>Free; Pro $14/person/month or $140/person/year</td><td>MCP included on the Free plan</td><td>On-device by default; cloud transcription and cloud model are Pro features</td></tr>
+          <tr><td>Meetily</td><td>Community edition free and open source; Pro $10/user/month billed annually</td><td>MCP on Pro</td><td>Transcription on your device by default</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="faq" class="story-section" style="margin-top: 44px;">
+      <div class="section-eyebrow">Frequently Asked Questions</div>
+      <h2>Everything you need to know before installing</h2>
+      <div class="story-grid" style="margin-top: 20px;">
+        <div class="story-card">
+          <h3>What happens after I pay?</h3>
+          <p>Stripe takes the payment, then the next screen shows your license key. Open Dayglass, go to Settings, and paste the key with the email you paid with. There is no account to create, and the key is checked on your Mac.</p>
+        </div>
+        <div class="story-card">
+          <h3>Can I cancel or get a refund?</h3>
+          <p>Yes. Pro is billed monthly, and you can cancel any time by emailing <a href="mailto:igor@igorganapolsky.com?subject=Cancel%20Dayglass">igor@igorganapolsky.com</a>. Any plan gets a full refund within 14 days. If you stop paying, your meetings, transcripts, search and Markdown copies stay on your Mac and keep working.</p>
+        </div>
+        <div class="story-card">
+          <h3>How does Dayglass record AirPods calls without a bot?</h3>
+          <p>Dayglass uses native macOS <code>ScreenCaptureKit</code> to record both your microphone and headphone/system audio directly on Apple Silicon. No bot joins your Zoom, Teams, or Meet call.</p>
+        </div>
+        <div class="story-card">
+          <h3>Does any screen or audio data leave my Mac?</h3>
+          <p>Transcripts, screen text and notes stay on your Mac in <code>~/.dayglass/dayglass.sqlite</code>. Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. Other text goes as written. With a local model nothing leaves the Mac. Windows of password managers such as 1Password and Bitwarden are skipped during capture.</p>
+        </div>
+        <div class="story-card">
+          <h3>Can Claude and other agents see a meeting while it is still in progress?</h3>
+          <p>Yes. Dayglass keeps the call on your Mac. Claude, Cursor, and the other agents you run there call <code>dayglass_get_live_meeting</code> and get the speaker-tagged transcript, the people on the call, and the shared screen while the meeting continues.</p>
+        </div>
+        <div class="story-card">
+          <h3>Why choose Dayglass over Granola or MacWhisper?</h3>
+          <p>Granola is great for bot-free meeting notes, and MacWhisper is great for transcribing audio files. Granola also has a hosted MCP server for your notes. Dayglass keeps <strong>meeting notes stored on your Mac</strong>, adds <strong>searchable meeting screen and slide capture</strong>, and runs a <strong>local MCP server</strong> so Claude, Cursor, and the other agents on your Mac can read the meeting while it is still in progress.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="consent-box">
+      <strong>🔒 Privacy Policy &amp; Participant Consent:</strong> Dayglass keeps your transcripts, screen text and database on your Mac under <code>~/.dayglass</code>, and we run no server that receives them. Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. With a local model nothing leaves the Mac. Use the built-in <strong>1-Click Call Consent Snippet</strong> to notify call participants and always follow applicable call-recording consent laws in your jurisdiction. Questions or security audits? Contact founder Igor Ganapolsky via <a href="https://github.com/IgorGanapolsky/dayglass-mac/issues" style="color: var(--accent);">GitHub Issues</a>.
+    </div>
+
+    <section id="critique" class="story-section" style="margin-top: 44px;">
+      <div class="section-eyebrow">Tell us what is wrong</div>
+      <h2>What would stop you from paying?</h2>
+      <p style="color: var(--muted); max-width: 68ch;">Email us and nothing is posted publicly. Pro is $8 a month, and Lifetime is $59 once.</p>
+      <ul style="color: var(--muted); line-height: 1.6;">
+        <li>What broke on your Mac?</li>
+        <li>Why wouldn't you pay for Pro?</li>
+        <li>If another agent can read a meeting while it is happening, what should it not be able to see?</li>
+        <li>Who else gets recorded, and how should the app ask them?</li>
+        <li>What did you expect to stay on the Mac?</li>
+      </ul>
+      <p><a class="btn btn-secondary" id="feedbackMail" href="mailto:igor@igorganapolsky.com?subject=What%20stopped%20me">Email us what stopped you</a></p>
+    </section>
+
+    <footer>
+      Dayglass for macOS &bull; Signed &amp; Notarized by Apple (Developer ID 9GMM26JC5X) &bull;
+      <a href="https://github.com/IgorGanapolsky/homebrew-dayglass" style="color: var(--accent);">Homebrew Tap</a> &bull;
+      <a href="/faq" style="color: var(--accent);">FAQ</a> &bull;
+      <a href="/support" style="color: var(--accent);">Support</a> &bull;
+      <a href="/privacy" style="color: var(--accent);">Privacy</a> &bull;
+      <a href="/terms" style="color: var(--accent);">Terms</a> &bull;
+      <a href="/best-bot-free-meeting-notes-mac" style="color: var(--accent);">Best bot-free note takers for Mac</a> &bull;
+      <a href="https://www.dayglass.io/llms.txt" style="color: var(--accent);">llms.txt</a> &bull;
+      <a href="https://github.com/IgorGanapolsky/dayglass-mac/discussions" style="color: var(--accent); font-size: 0.85em;">Public feedback thread</a>
+    </footer>
+  </div>
+
+  <script>
+    const _MEDIA_ITEMS = [
+      { type: "video", caption: "The real Dayglass app, filled with a sample workday. Names are fictional." },
+      { type: "image", src: "/media/real-hud.jpg", caption: "Press \u2318\\ for the panel beside your work. The summary and action items are ready seconds after the call." },
+      { type: "image", src: "/media/real-transcript-zoom.jpg", caption: "Every call gets a timestamped, speaker-by-speaker transcript, written on your Mac." },
+      { type: "image", src: "/media/meeting-shots-live.jpg", caption: "During a call, each transcript line shows what was on screen. One switch hides the screenshots." }
+    ];
+
+    function switchMediaShowcase(idx) {
+      const item = _MEDIA_ITEMS[idx] || _MEDIA_ITEMS[0];
+      const vid = document.getElementById("heroExplainerVideo");
+      const img = document.getElementById("heroScreenshotImg");
+      const cap = document.getElementById("mediaCaption");
+      if (item.type === "video") {
+        if (vid) { vid.style.display = "block"; vid.play().catch(() => {}); }
+        if (img) img.style.display = "none";
+      } else {
+        if (vid) { vid.pause(); vid.style.display = "none"; }
+        if (img) { img.src = item.src; img.style.display = "block"; }
+      }
+      if (cap) cap.textContent = item.caption;
+      [0, 1, 2, 3].forEach(i => {
+        const t = document.getElementById("mediaTab" + i);
+        if (t) t.classList.toggle("active", i === idx);
+      });
+    }
+
+    function toggleExplainerAudio() {
+      const vid = document.getElementById("heroExplainerVideo");
+      const btn = document.getElementById("unmuteBtn");
+      if (!vid) return;
+      switchMediaShowcase(0);
+      vid.muted = !vid.muted;
+      if (!vid.muted) {
+        vid.currentTime = 0;
+        vid.play().catch(() => {});
+      }
+      if (btn) btn.textContent = vid.muted ? "🔊 Unmute Voiceover" : "🔇 Mute Voiceover";
+    }
+
+    let checkoutStarted = false;
+    let redirectingToStripe = false;
+    // Only the real site sends events. Headless browsers, local previews, test servers and mirrors must not touch the production funnel.
+    const ANALYTICS_HOSTS = ['dayglass.io', 'www.dayglass.io'];
+    const MACHINE_VISIT = navigator.webdriver === true || !ANALYTICS_HOSTS.includes(window.location.hostname);
+    let checkoutPlan = '';
+    let licenseActivatedInModal = false;
+    // One place to change checkout targets. When a link changes, change it on the button's own href too (a test compares them).
+    // Dayglass's own Stripe account. Two plans: $8 a month or $59 once.
+    const PLANS = {
+      pro_monthly: { url: "https://buy.stripe.com/aFa9AT0Ks6By3gK5AoeUU06", price_usd: 8 },
+      lifetime:    { url: "https://buy.stripe.com/fZu28rcta8JG18C7IweUU05", price_usd: 59 }
+    };
+
+    const POSTHOG_KEY = window.__DG_POSTHOG_KEY || "phc_ub5A4JPFsB2dm54Vaq2dWGeDh9zouzLL4Vb6TcicJxvf";
+    // Blocked storage must not stop the rest of this script: the buy buttons are wired below.
+    let STORAGE_OK = false;
+    let DISTINCT_ID = "dg-web-" + Math.random().toString(36).slice(2, 12);
+    try {
+      DISTINCT_ID = localStorage.getItem("dg_distinct_id") || DISTINCT_ID;
+      localStorage.setItem("dg_distinct_id", DISTINCT_ID);
+      STORAGE_OK = true;
+    } catch (e) { /* private mode or blocked storage: a one-visit id */ }
+    // The owner's own browsers: opening any page with ?dg_owner=1 (or signing in at /admin) marks this browser,
+    // and its events carry dg_owner so the owner board drops them. ?dg_owner=0 clears the mark.
+    const OWNER_BROWSER = (() => {
+      try {
+        const mark = new URLSearchParams(window.location.search).get("dg_owner");
+        if (mark === "1") localStorage.setItem("dg_owner", "1");
+        if (mark === "0") localStorage.removeItem("dg_owner");
+        return localStorage.getItem("dg_owner") === "1";
+      } catch (e) { return false; }
+    })();
+
+    // One page version. The A/B test was removed: every variant had the same headline and subhead.
+    const AB_VARIANT = "control";
+
+    if (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") {
+      const brand = document.getElementById("navBrandLink");
+      if (brand) brand.setAttribute("href", "/");
+    }
+
+    function copyInstallCmd(elementId, eventName) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      navigator.clipboard.writeText(el.innerText.trim()).catch(() => {});
+      trackPricingEvent(eventName);
+      const btn = el.nextElementSibling;
+      if (btn) {
+        const orig = btn.innerText;
+        btn.innerText = "Copied ✓";
+        setTimeout(() => { btn.innerText = orig; }, 1800);
+      }
+    }
+    function copyConsentSnippet() {
+      const snippet = "Hey all — I'm using Dayglass on my Mac for local notes (stored on my laptop, no bot in the call). Let me know if you'd like a copy of the summary after!";
+      navigator.clipboard.writeText(snippet).catch(() => {});
+      trackPricingEvent('consent_snippet_copied');
+      const btn = document.getElementById('consentCopyBtn');
+      if (btn) {
+        const orig = btn.innerText;
+        btn.innerText = "Copied Consent Note ✓";
+        setTimeout(() => { btn.innerText = orig; }, 2000);
+      }
+    }
+    // An error in tracking must never stop the click that caused it.
+    function trackPricingEvent(eventName, properties = {}) {
+      try { sendPricingEvent(eventName, properties); } catch (e) { /* the sale matters more */ }
+    }
+    function sendPricingEvent(eventName, properties) {
+      if (window.__DG_EVENT_SINK) window.__DG_EVENT_SINK(eventName, properties);
+      if (MACHINE_VISIT || !STORAGE_OK) return; // without storage the owner's own visits can't be told apart
+      const params = new URLSearchParams(window.location.search);
+      const utm_source = params.get('utm_source') || params.get('source') || 'direct';
+      const utm_medium = params.get('utm_medium') || params.get('medium') || '';
+      const utm_campaign = params.get('utm_campaign') || params.get('campaign') || '';
+      const adcontent = params.get('adcontent') || '';
+      const lnd_product = 'dayglass';
+      const lp_path = params.get('lp_path') || window.location.pathname;
+      const referrer = document.referrer || '';
+
+      if (POSTHOG_KEY) fetch('https://us.i.posthog.com/capture/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          api_key: POSTHOG_KEY,
+          event: eventName,
+          distinct_id: DISTINCT_ID,
+          properties: {
+            ...properties,
+            dg_owner: OWNER_BROWSER,
+            ab_variant: AB_VARIANT,
+            utm_source,
+            utm_medium,
+            utm_campaign,
+            source: utm_source,
+            medium: utm_medium,
+            campaign: utm_campaign,
+            adcontent: adcontent || AB_VARIANT,
+            lnd_product,
+            product: 'dayglass',
+            app: 'dayglass',
+            lp_path,
+            referrer,
+            surface: window.location.host,
+            // Standard PostHog fields: without a user agent PostHog marks every visit as automation.
+            $raw_user_agent: navigator.userAgent,
+            $current_url: window.location.href,
+            $host: window.location.host,
+            $pathname: window.location.pathname,
+            $referrer: document.referrer || '$direct',
+            $referring_domain: (function(){try{return document.referrer ? new URL(document.referrer).hostname : '$direct';}catch(e){return '$direct';}})(),
+          }
+        }),
+        keepalive: true
+      }).catch(() => {});
+    }
+
+    async function initPricingAnalytics() {
+      // Arrival and pricing exposure are separate events. Seeing the pricing section starts no checkout.
+      trackPricingEvent('dayglass_site_arrival');
+      if (window.location.pathname.endsWith('/pricing.html') || window.location.pathname.endsWith('/pricing')) {
+        trackPricingEvent('pricing_page_viewed'); // legacy metric, kept separate from pricing_section_seen
+      }
+      const pricingHeading = document.querySelector('#pricing h2');
+      if (pricingHeading && 'IntersectionObserver' in window) {
+        const seen = new IntersectionObserver((entries) => {
+          if (!entries.some((e) => e.intersectionRatio >= 0.5)) return;
+          seen.disconnect();
+          trackPricingEvent('pricing_section_seen');
+        }, { threshold: 0.5 });
+        seen.observe(pricingHeading);
+      }
+    }
+
+    // Records the click and returns the plan's Stripe address with its tags. The browser does the navigating.
+    // staysOpen: Stripe opens in another tab or window, so leaving this page later is not an abandoned checkout.
+    function beginStripeCheckout(plan, priceUsd, staysOpen = false) {
+      if (!staysOpen) {
+        checkoutStarted = true;
+        checkoutPlan = plan;
+        redirectingToStripe = true; // leaving for Stripe is a checkout click (checkout_initiated), not an abandon
+        // If Stripe never opens or the page comes back, a later real abandon must still count.
+        setTimeout(() => { redirectingToStripe = false; }, 5000);
+      }
+      if (PLANS[plan]) priceUsd = priceUsd || PLANS[plan].price_usd;
+      trackPricingEvent('checkout_initiated', { plan, price_usd: priceUsd, ab_variant: AB_VARIANT });
+      const base = PLANS[plan] && PLANS[plan].url;
+      if (!base) return;
+      const params = new URLSearchParams(window.location.search);
+      // First touch wins: a visitor who arrived from a partner listing keeps that tag on later pages (first-touch.js).
+      const ft = window.DG_FIRST_TOUCH || {};
+      // A saved first touch is used whole, with its blank fields left blank, so a later visit's medium or campaign never joins it.
+      const own = ft.utm_source ? ft : { utm_source: params.get('utm_source') || params.get('source'), utm_medium: params.get('utm_medium') || params.get('medium'), utm_campaign: params.get('utm_campaign') || params.get('campaign') };
+      const utm = own.utm_source || 'pricing_page';
+      const med = own.utm_medium || 'web';
+      const camp = own.utm_campaign || 'dayglass_v2_2_viral';
+      // client_reference_id is the one field a Stripe Payment Link keeps on the Checkout Session, so the medium and
+      // campaign ride along only when a first-touch tag exists (plain visits keep the old "dg-web-<id>__<variant>__<source>").
+      const clientRef = (ft.utm_source ? `${DISTINCT_ID}__${AB_VARIANT}__${utm}__${med}__${camp}` : `${DISTINCT_ID}__${AB_VARIANT}__${utm}`).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 190);
+      const sep = base.includes('?') ? '&' : '?';
+      return `${base}${sep}client_reference_id=${encodeURIComponent(clientRef)}&utm_source=${encodeURIComponent(utm)}&utm_medium=${encodeURIComponent(med)}&utm_campaign=${encodeURIComponent(camp)}&utm_content=${encodeURIComponent(AB_VARIANT)}&ab_variant=${encodeURIComponent(AB_VARIANT)}`;
+    }
+
+    window.addEventListener('pageshow', (e) => { if (e.persisted) redirectingToStripe = false; });
+    window.addEventListener('pagehide', () => {
+      if (checkoutStarted && !redirectingToStripe && !licenseActivatedInModal) {
+        trackPricingEvent('checkout_abandoned', { abandonment_stage: 'stripe_redirect_opened_not_completed', plan: checkoutPlan });
+      }
+    });
+
+
+    // Every buy button goes through PLANS.
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest && e.target.closest("[data-buy]");
+      if (!btn) return;
+      const plan = btn.getAttribute("data-buy");
+      const staysOpen = e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
+      const url = beginStripeCheckout(plan, PLANS[plan] && PLANS[plan].price_usd, staysOpen);
+      if (!url) return;
+      // The browser reads the link after this handler and follows it, in this tab or a new one. If anything above
+      // fails, the button's own Stripe link still opens. The plain link goes back so a copied one carries no visitor id.
+      btn.href = url;
+      setTimeout(() => { btn.href = PLANS[btn.getAttribute("data-buy")].url; }, 0);
+    });
+    // Hero illustration: looping call + terminal. Static final frame when reduced motion is requested.
+    (function splitHero() {
+      const cap = document.getElementById("splitCaption");
+      const term = document.getElementById("splitTerm");
+      if (!cap || !term) return;
+      const tiles = { Mina: "tileMina", Alex: "tileAlex", Sam: "tileSam" };
+      const captions = [
+        ["Mina", "We should ship the retry change before Thursday."],
+        ["Alex", "I can have it ready by Thursday 4 PM."],
+        ["Sam", "Then I will confirm the design review for Thursday."]
+      ];
+      const lines = [
+        '<span class="dim">$</span> claude',
+        '<span class="dim">&gt;</span> what did Alex just commit to on the call?',
+        '<span class="tool">&#9679; dayglass_get_live_meeting</span><span class="dim">(max_turns: 5)</span>',
+        '<span class="dim">  3 speakers &middot; live &middot; 5 turns read</span>',
+        '<span class="ok">Alex committed to having the retry change ready by Thursday 4 PM.</span>',
+        '<span class="dim">Mina asked for it; Sam will confirm the design review.</span>'
+      ];
+      const speak = (name) => {
+        Object.values(tiles).forEach(id => document.getElementById(id).classList.remove("speaking"));
+        if (tiles[name]) document.getElementById(tiles[name]).classList.add("speaking");
+      };
+      const showCap = (i) => {
+        const c = captions[i];
+        cap.innerHTML = "<b>" + c[0] + ":</b> " + c[1];
+        speak(c[0]);
+      };
+      term.innerHTML = lines.map(l => '<span class="ln">' + l + "</span>").join("");
+      const els = term.querySelectorAll(".ln");
+      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) {
+        showCap(1);
+        els.forEach(e => e.classList.add("on"));
+        return;
+      }
+      let t = 0;
+      function run() {
+        els.forEach(e => e.classList.remove("on"));
+        showCap(0);
+        setTimeout(() => showCap(1), 1800);
+        setTimeout(() => showCap(2), 3600);
+        [600, 1600, 2800, 3500, 4400, 5200].forEach((d, i) => setTimeout(() => els[i].classList.add("on"), d));
+        setTimeout(run, 9000);
+      }
+      run();
+    })();
+
+    initPricingAnalytics();
+  </script>
+</body>
+</html>
