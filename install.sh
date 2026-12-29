@@ -3,12 +3,6 @@
 # Usage: curl -fsSL https://www.dayglass.io/install.sh | bash
 set -euo pipefail
 
-# PAUSED: remove this block when the next version is out.
-echo "New Dayglass downloads are paused until version 2.4.7 is out. Nothing was installed." >&2
-echo "Details: https://dayglass.io/downloads" >&2
-exit 1
-# END PAUSED
-
 BASE_URL="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download"
 DMG_URL="${BASE_URL}/Dayglass.dmg"
 VERSION="latest"

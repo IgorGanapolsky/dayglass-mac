@@ -6,10 +6,10 @@
   <link rel="icon" type="image/png" href="/icon-256.png" />
   <link rel="apple-touch-icon" href="/icon-256.png" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Downloads are paused | Dayglass</title>
-<meta name="description" content="New Dayglass downloads are paused until version 2.4.7 is out. Installed copies keep working." />
+<title>Download Dayglass for Mac</title>
+<meta name="description" content="Download Dayglass 2.4.7 for Apple silicon Macs with macOS 14 or later, or update the copy you have." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Dayglass downloads are paused" />
+<meta property="og:title" content="Download Dayglass for Mac" />
 <meta property="og:url" content="https://dayglass.io/downloads" />
 <meta property="og:image" content="https://dayglass.io/media/share/home.png" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -22,6 +22,7 @@ main{max-width:760px;margin:0 auto;padding:32px 16px 64px}nav{display:flex;justi
 nav a{color:var(--fg);text-decoration:none;font-weight:600}nav .links a{font-weight:500;color:var(--muted);margin-left:18px}
 h1{font-size:clamp(30px,6vw,44px);line-height:1.15;margin:0 0 16px}h2{font-size:24px;margin:44px 0 12px}p.lead{font-size:19px;color:var(--muted)}
 a{color:var(--accent)}code{font-size:15px}ul{padding-left:20px}footer{margin-top:56px;color:var(--muted);font-size:14px}footer a{color:var(--muted)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);padding:12px 20px;border-radius:10px;font-weight:600;text-decoration:none}
 h3{font-size:19px;margin:28px 0 8px}
 </style>
 <script src="/clarity.js" defer></script>
@@ -30,26 +31,27 @@ h3{font-size:19px;margin:28px 0 8px}
 <body>
 <main>
 <nav><a href="/">Dayglass</a><span class="links"><a href="/pricing">Pricing</a><a href="/downloads">Downloads</a></span></nav>
-<h1>Downloads are paused</h1>
-<p class="lead">We are preparing version 2.4.7, and new downloads of Dayglass are paused until it is out. We don't have a date to promise yet.</p>
+<h1>Download Dayglass</h1>
+<p class="lead">Version 2.4.7, for Apple silicon Macs with macOS 14 or later. Free for your first 10 meetings, no card.</p>
+<p><a class="btn" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg">Download free for Mac</a></p>
 
 <h2>If Dayglass is already on your Mac</h2>
+<p>Please update to 2.4.7: download it, quit Dayglass, and drag the new copy to Applications. Your meetings, notes and license key stay.</p>
+
+<h2>What's new in 2.4.7</h2>
 <ul>
-<li>It keeps working, and so does your license key. Your meetings and notes stay on your Mac.</li>
-<li>Keep your copy for now. If you delete it, you can't download it again until 2.4.7 is out.</li>
+<li>Export makes a new file in Downloads each time, so it no longer replaces one you edited.</li>
+<li>New prices: $8 a month, or $59 once for Lifetime. Keys you already have keep working.</li>
+<li>When Claude or Cursor asks about a live call, it gets the whole action items.</li>
+<li>Meeting prep no longer shows example notes and numbers that didn't come from your own meetings.</li>
+<li>The home screen says when chat uses a cloud AI.</li>
 </ul>
 
-<h2>If you are new to Dayglass</h2>
-<ul>
-<li>Buying is paused too, so nobody pays for an app they can't install yet.</li>
-<li>Email <a href="mailto:igor@igorganapolsky.com?subject=Tell%20me%20when%20Dayglass%202.4.7%20is%20out">igor@igorganapolsky.com</a> and we will write to you when the download is back.</li>
-<li>Until then you can <a href="/demo">watch the demo</a>.</li>
-</ul>
+<h2>Homebrew</h2>
+<p><code>brew install --cask igorganapolsky/dayglass/dayglass</code></p>
 
-<h2>If you bought a plan and can't install the app</h2>
-<p>Every plan has a full refund within 14 days. Email <a href="mailto:igor@igorganapolsky.com?subject=Dayglass%20refund">igor@igorganapolsky.com</a>; there is no form.</p>
-
-<p>The Homebrew cask and the install script are paused too.</p>
+<h2>Check the file</h2>
+<p>Dayglass is signed with Developer ID team 9GMM26JC5X and notarized by Apple. The SHA-256 is in SHA256SUMS on the <a href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest">release page</a>.</p>
 
 <footer><a href="/">Dayglass</a> · <a href="/pricing">Pricing</a> · <a href="/faq">FAQ</a> · <a href="/support">Support</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></footer>
 </main>

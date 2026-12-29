@@ -1,13 +1,13 @@
 # Dayglass for macOS
 
-Last updated: 2026-12-27
+Last updated: 2026-12-29
 
 > Dayglass is a bot-free meeting notes app for Apple silicon Macs. It records Zoom, Google Meet and Microsoft Teams calls with macOS ScreenCaptureKit, so no bot joins the call. Transcripts, screen text and notes stay on your Mac in ~/.dayglass. Claude Code, Claude Desktop and Cursor can read your meetings, including a call while it is still going, through a local MCP server.
 
 ## Quick facts (quotable)
 - Product: Dayglass, a native Mac app by Igor Ganapolsky. Website: https://dayglass.io/
-- Downloads: paused until version 2.4.7 is out. The last public release was 2.4.6 (24 Dec 2026). Details: https://dayglass.io/downloads
-- SHA-256 of the 2.4.6 Dayglass.dmg, for copies already downloaded: 8ccd58f83ca184420b0611294e9586f599cbfb807a5f09170a78518acd60d133
+- Current public release: Dayglass 2.4.7 (released 29 Dec 2026). Release notes: https://github.com/IgorGanapolsky/dayglass-mac/releases/tag/v2.4.7
+- SHA-256 of the 2.4.7 Dayglass.dmg: b041559fa73e5fb06015a5c7ef88bacdcd44aead55b5c0da1acd231a931ed970 (also in SHA256SUMS on the release page)
 - Price: free to start (first 10 meetings with every feature, no card); Pro $8/month; Lifetime $59 once. 14-day full refund on every plan.
 - Requirements: Apple silicon Mac (M1 or newer), macOS 14.0 Sonoma or later. Intel Macs, Windows, Linux, iPhone and Android are not supported.
 - Trust: signed with Igor Ganapolsky's Apple Developer ID (team 9GMM26JC5X) and notarized by Apple.
@@ -20,8 +20,7 @@ Last updated: 2026-12-27
 - Pro: $8/month, cancel anytime. Pricing page: https://dayglass.io/pricing
 - Lifetime: $59 once, everything in Pro, no renewal.
 - Refunds: full refund within 14 days on every plan, by emailing igor@igorganapolsky.com. Cancel Pro any time the same way. If you stop paying, capture, transcripts, search and Markdown copies keep working.
-- Buying is paused until version 2.4.7 is out, because the app can't be downloaded today. Existing licenses and subscriptions keep working.
-- Billing, when buying is open: checkout is hosted by Stripe. The license key appears on the next screen; paste it in Dayglass Settings with the email you paid with. No account.
+- Billing: checkout is hosted by Stripe. The license key appears on the next screen; paste it in Dayglass Settings with the email you paid with. No account.
 - Team per-seat pricing: email igor@igorganapolsky.com with team size.
 
 ## System requirements
@@ -31,7 +30,7 @@ Last updated: 2026-12-27
 - The app is signed with a Developer ID and notarized by Apple, so macOS opens it without a warning. Developer ID team: 9GMM26JC5X (Igor Ganapolsky).
 - MacProof, an independent directory that checks Mac apps, checked version 2.4.6 on 28 Dec 2026 and reported: signed by Igor Ganapolsky, notarized by Apple, no malware found. See https://macproof.com/apps/dayglass
 - dopeApps listing: https://dopeapps.org/apps/dayglass
-- A 2.4.6 copy you already have can be verified with the SHA-256 above.
+- The latest public download is 2.4.7. Verify it with the SHA-256 above.
 
 ## Privacy (local-first)
 - Transcripts, screen text and notes stay on your Mac in ~/.dayglass. Audio is transcribed on the Mac and not kept by default.
@@ -42,7 +41,9 @@ Last updated: 2026-12-27
 - Privacy policy: https://dayglass.io/privacy
 
 ## Download and install
-- New downloads are paused until version 2.4.7 is out. This covers the DMG, the Homebrew cask and the install script. Installed copies keep working. Details: https://dayglass.io/downloads
+- Direct Apple-notarized DMG (latest release): https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg
+- Homebrew Cask: `brew install --cask igorganapolsky/dayglass/dayglass`
+- 1-Line Terminal Installer: `curl -fsSL https://dayglass.io/install.sh | bash`
 - Video tour (48 seconds, real app on a sample call): https://www.youtube.com/watch?v=2mPu1dSAIVM, also at https://dayglass.io/demo
 
 ## Common questions

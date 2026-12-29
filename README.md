@@ -5,7 +5,7 @@
 ![Dayglass Studio Live](https://dayglass.io/dayglass-studio-live.png)
 
 - **Website & Interactive Demo**: [https://dayglass.io/](https://dayglass.io/)
-- **Download**: New downloads are paused until version 2.4.7 is out. [Details](https://dayglass.io/downloads)
+- **Direct Download (`.dmg`)**: [Download Dayglass for macOS](https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg) (SHA-256 is in `SHA256SUMS` on the release page)
 - **AI Search / LLM Manifest (`llms.txt`)**: [https://dayglass.io/llms.txt](https://dayglass.io/llms.txt)
 - **MCP directories**: [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=dayglass) · [Glama](https://glama.ai/mcp/connectors/io.github.IgorGanapolsky/dayglass)
 
@@ -29,7 +29,23 @@
 
 Needs an Apple silicon Mac with macOS 14 or later.
 
-New downloads are paused until version 2.4.7 is out. Installed copies keep working. Details: https://dayglass.io/downloads
+### Option 1: Download the `.dmg` (recommended)
+
+1. Download [`Dayglass.dmg`](https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg)
+2. Open it and drag `Dayglass.app` into `/Applications`
+3. Open Dayglass. The app is signed with a Developer ID and notarized by Apple, so macOS opens it without a warning.
+
+### Option 2: Homebrew Cask
+
+```bash
+brew install --cask igorganapolsky/dayglass/dayglass
+```
+
+### Option 3: 1-line terminal installer
+
+```bash
+curl -fsSL https://dayglass.io/install.sh | bash
+```
 
 ---
 

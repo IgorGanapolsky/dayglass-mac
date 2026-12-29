@@ -27,11 +27,11 @@
     "operatingSystem": "macOS 14.0+",
     "applicationCategory": "ProductivityApplication",
         "screenshot": "https://dayglass.io/dayglass-notes-sample.png",
-    "downloadUrl": "https://dayglass.io/downloads",
+    "downloadUrl": "https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg",
     "offers": [
-      { "@type": "Offer", "name": "Dayglass Free Trial (first 10 meetings, no card)", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/OutOfStock" },
-      { "@type": "Offer", "name": "Dayglass Pro (monthly)", "price": "8.00", "priceCurrency": "USD", "availability": "https://schema.org/OutOfStock" },
-      { "@type": "Offer", "name": "Dayglass Lifetime (one payment)", "price": "59.00", "priceCurrency": "USD", "availability": "https://schema.org/OutOfStock" }
+      { "@type": "Offer", "name": "Dayglass Free Trial (first 10 meetings, no card)", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Dayglass Pro (monthly)", "price": "8.00", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Dayglass Lifetime (one payment)", "price": "59.00", "priceCurrency": "USD" }
     ]
   }
   </script>
@@ -367,7 +367,7 @@
       <p class="hero-qualifier" id="heroQualifier">Meeting text leaves your Mac only if you pick a cloud AI model or connect Claude or Cursor. <a href="#privacyBoundary">Where your data goes</a></p>
 
       <div class="cta-row">
-        <a class="btn btn-primary" id="heroPrimaryCta" href="/downloads">Downloads are paused</a>
+        <a class="btn btn-primary" id="heroPrimaryCta" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg" onclick="trackPricingEvent('dmg_download_clicked', {source: 'hero_primary'})">Download free for Mac</a>
         <a class="btn btn-secondary" href="#pricing" onclick="trackPricingEvent('hero_pro_clicked', {source: 'hero_secondary'})">See plans</a>
       </div>
 
@@ -419,7 +419,8 @@
         </div>
         <div class="cmd-row" style="margin-bottom: 0;">
           <span class="cmd-label">Homebrew:</span>
-          <span class="cmd-code" id="cmdBrew">Paused until version 2.4.7 is out. <a href="/downloads" style="color:var(--accent);">Details</a></span>
+          <code class="cmd-code" id="cmdBrew">brew install --cask igorganapolsky/dayglass/dayglass</code>
+          <button class="copy-btn" onclick="copyInstallCmd('cmdBrew', 'brew_install_copied')">Copy</button>
         </div>
       </div>
 
@@ -707,7 +708,7 @@
             <li><span>After that, capture, transcripts, search and Markdown copies stay free</span></li>
             <li><span>After that, Ask AI on older history, AI briefs and the Claude/Cursor live link need Pro</span></li>
           </ul>
-          <a class="btn btn-secondary" href="/downloads">Downloads are paused</a>
+          <a class="btn btn-secondary" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg" onclick="trackPricingEvent('dmg_download_clicked', {plan: 'free'})">Download Free (.DMG)</a>
           <p class="trial-note">macOS 14+. No credit card.</p>
         </div>
 
@@ -721,8 +722,7 @@
             <li><span><strong>Ask AI on older history</strong> and AI briefs</span></li>
             <li><span>Capture, transcripts, search and Markdown copies, same as Free</span></li>
           </ul>
-          <p class="trial-note" data-paused-note><strong>Buying is paused</strong> until version 2.4.7 is out, because <a href="/downloads">new downloads are paused</a>.</p>
-          <template data-buy-paused><a class="btn btn-primary" id="proBuy" href="https://buy.stripe.com/aFa9AT0Ks6By3gK5AoeUU06" rel="nofollow" data-buy="pro_monthly">Get Pro &mdash; $8/month</a></template>
+          <a class="btn btn-primary" id="proBuy" href="https://buy.stripe.com/aFa9AT0Ks6By3gK5AoeUU06" rel="nofollow" data-buy="pro_monthly">Get Pro &mdash; $8/month</a>
           <p class="guarantee">14-day money-back guarantee. Just email <a href="mailto:igor@igorganapolsky.com?subject=Dayglass%20refund">igor@igorganapolsky.com</a>.</p>
           <p class="trial-note">Billed monthly. Cancel anytime.</p>
           <p class="trial-note"><a href="#critique">What would stop you from paying?</a></p>
@@ -736,13 +736,12 @@
             <li><span><strong>Everything in Pro</strong>, with no subscription</span></li>
             <li><span>Claude Code and Cursor live link, Ask AI on older history, AI briefs</span></li>
           </ul>
-          <p class="trial-note" data-paused-note><strong>Buying is paused</strong> until version 2.4.7 is out, because <a href="/downloads">new downloads are paused</a>.</p>
-          <template data-buy-paused><a class="btn btn-secondary" href="https://buy.stripe.com/fZu28rcta8JG18C7IweUU05" rel="nofollow" data-buy="lifetime">Get Lifetime &mdash; $59 once</a></template>
+          <a class="btn btn-secondary" href="https://buy.stripe.com/fZu28rcta8JG18C7IweUU05" rel="nofollow" data-buy="lifetime">Get Lifetime &mdash; $59 once</a>
           <p class="guarantee">14-day money-back guarantee. Just email <a href="mailto:igor@igorganapolsky.com?subject=Dayglass%20refund">igor@igorganapolsky.com</a>.</p>
           <p class="trial-note">One payment. No renewal.</p>
         </div>
       </div>
-      <div class="buy-trust" id="buyTrust" aria-label="How buying works when it is open">
+      <div class="buy-trust" id="buyTrust" aria-label="What happens when you buy">
         <div><strong>Checkout on Stripe</strong>Secure checkout hosted by Stripe. Dayglass never sees your card number.</div>
         <div><strong>Key on the next screen</strong>Your license key appears right after you pay. Paste it in Dayglass Settings. No account to create.</div>
         <div><strong>14-day money back</strong>Email <a href="mailto:igor@igorganapolsky.com?subject=Dayglass%20refund">igor@igorganapolsky.com</a> within 14 days for a full refund. No form.</div>
@@ -894,6 +893,7 @@
 
     <footer>
       Dayglass for macOS &bull; Signed &amp; Notarized by Apple (Developer ID 9GMM26JC5X) &bull;
+      <a href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest" style="color: var(--accent);">Release Notes</a> &bull;
       <a href="https://github.com/IgorGanapolsky/homebrew-dayglass" style="color: var(--accent);">Homebrew Tap</a> &bull;
       <a href="/faq" style="color: var(--accent);">FAQ</a> &bull;
       <a href="/support" style="color: var(--accent);">Support</a> &bull;

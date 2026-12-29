@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="Bot-free meeting notes that stay on your Mac. Install with Homebrew or the free DMG." />
   <meta name="twitter:image" content="https://dayglass.io/media/share/home.png" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://dayglass.io/#org", "name": "Dayglass", "url": "https://dayglass.io/", "logo": "https://dayglass.io/icon-256.png", "email": "igor@igorganapolsky.com", "founder": {"@id": "https://dayglass.io/#igor"}, "sameAs": ["https://github.com/IgorGanapolsky/dayglass-mac", "https://www.producthunt.com/products/dayglass", "https://gettried.com/products/dayglass", "https://macproof.com/apps/dayglass", "https://dopeapps.org/apps/dayglass", "https://macbase.app/apps/dayglass"]}, {"@type": "Person", "@id": "https://dayglass.io/#igor", "name": "Igor Ganapolsky", "jobTitle": "Maker of Dayglass", "url": "https://dayglass.io/", "sameAs": ["https://github.com/IgorGanapolsky", "https://macproof.com/@igorganapolsky"]}, {"@type": "WebSite", "@id": "https://dayglass.io/#site", "name": "Dayglass", "url": "https://dayglass.io/", "publisher": {"@id": "https://dayglass.io/#org"}}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": "https://dayglass.io/#app", "name": "Dayglass", "operatingSystem": "macOS 14.0+", "applicationCategory": "ProductivityApplication", "url": "https://dayglass.io/", "publisher": {"@id": "https://dayglass.io/#org"}, "screenshot": "https://dayglass.io/dayglass-notes-sample.png", "downloadUrl": "https://dayglass.io/downloads", "offers": [{"@type": "Offer", "name": "Dayglass Free Trial (first 10 meetings, no card)", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/OutOfStock"}, {"@type": "Offer", "name": "Dayglass Pro (monthly)", "price": "8.00", "priceCurrency": "USD", "availability": "https://schema.org/OutOfStock"}, {"@type": "Offer", "name": "Dayglass Lifetime (one payment)", "price": "59.00", "priceCurrency": "USD", "availability": "https://schema.org/OutOfStock"}], "softwareVersion": "2.4.6", "description": "Bot-free meeting notes for Mac. Dayglass records Zoom, Google Meet and Teams calls with macOS ScreenCaptureKit, keeps transcripts, screen text and notes on your Mac, and lets Claude Code and Cursor read meetings through a local MCP server. Signed with Apple Developer ID team 9GMM26JC5X and notarized by Apple. MacProof checked version 2.4.6 on 28 Dec 2026: signed, notarized, malware scan clean.", "sameAs": ["https://macproof.com/apps/dayglass", "https://dopeapps.org/apps/dayglass"]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": "https://dayglass.io/#app", "name": "Dayglass", "operatingSystem": "macOS 14.0+", "applicationCategory": "ProductivityApplication", "url": "https://dayglass.io/", "publisher": {"@id": "https://dayglass.io/#org"}, "screenshot": "https://dayglass.io/dayglass-notes-sample.png", "downloadUrl": "https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg", "offers": [{"@type": "Offer", "name": "Dayglass Free Trial (first 10 meetings, no card)", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Dayglass Pro (monthly)", "price": "8.00", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Dayglass Lifetime (one payment)", "price": "59.00", "priceCurrency": "USD"}], "softwareVersion": "2.4.7", "description": "Bot-free meeting notes for Mac. Dayglass records Zoom, Google Meet and Teams calls with macOS ScreenCaptureKit, keeps transcripts, screen text and notes on your Mac, and lets Claude Code and Cursor read meetings through a local MCP server. Signed with Apple Developer ID team 9GMM26JC5X and notarized by Apple. MacProof checked version 2.4.6 on 28 Dec 2026: signed, notarized, malware scan clean.", "sameAs": ["https://macproof.com/apps/dayglass", "https://dopeapps.org/apps/dayglass"]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does Dayglass record Zoom, Teams, and Google Meet calls on AirPods without a bot joining the call?", "acceptedAnswer": {"@type": "Answer", "text": "Dayglass uses macOS native ScreenCaptureKit to capture system/headphone output and microphone audio directly on your Mac. No virtual audio drivers, and no bot joins your meeting."}}, {"@type": "Question", "name": "Where are my screen captures, audio transcripts, and meeting notes stored?", "acceptedAnswer": {"@type": "Answer", "text": "Transcripts, screen text and notes stay on your Mac in ~/.dayglass/dayglass.sqlite, and you can inspect that file directly. Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. With a local model nothing leaves the Mac."}}, {"@type": "Question", "name": "How does Dayglass compare to Granola, MacWhisper, and Screenpipe?", "acceptedAnswer": {"@type": "Answer", "text": "Like Granola, Dayglass captures calls without a meeting bot, and Granola also offers a hosted MCP server for your notes. Dayglass keeps transcripts, screen text and the database on your Mac, adds searchable screen OCR across slides and terminal windows, and runs a local MCP server so Claude, Cursor, and the other agents on your Mac can read the meeting while it is still in progress. The free trial covers your first 10 meetings with everything included, no card."}}, {"@type": "Question", "name": "Can Claude and other agents see a meeting while it is still in progress?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Dayglass keeps the call on your Mac. Claude, Cursor, and the other agents you run there call dayglass_get_live_meeting and get the speaker-tagged transcript, the people on the call, and the shared screen while the meeting continues."}}, {"@type": "Question", "name": "How does Dayglass handle call-recording consent without a visible bot?", "acceptedAnswer": {"@type": "Answer", "text": "Dayglass includes a 1-click Consent Snippet you can paste into Zoom, Meet, or Teams chat at the start of any call to let participants know you are taking notes on your Mac with no bot in the call."}}, {"@type": "Question", "name": "Is Dayglass signed, notarized and checked by MacProof?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Dayglass is signed with Igor Ganapolsky's Apple Developer ID (team 9GMM26JC5X) and notarized by Apple. MacProof, an independent Mac app directory, checked Dayglass 2.4.6 on 28 Dec 2026 and reported it signed by Igor Ganapolsky (Apple Developer ID, team 9GMM26JC5X), notarized by Apple, with a clean malware scan. See https://macproof.com/apps/dayglass."}}]}</script>
   <style>
     :root {
@@ -344,7 +344,7 @@
       <p class="hero-local" id="heroLocal">Local recording and storage. No meeting bot. Try your next 10 meetings free.</p>
 
       <div class="cta-row">
-        <a class="btn btn-primary" id="heroPrimaryCta" href="/downloads">Downloads are paused</a>
+        <a class="btn btn-primary" id="heroPrimaryCta" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg" onclick="trackPricingEvent('dmg_download_clicked', {source: 'hero_primary'})">Download free for Mac</a>
         <a class="btn btn-secondary" href="/demo#tour" id="heroDemoLink" onclick="trackPricingEvent('demo_link_clicked', {source: 'hero'})">Watch the app in 48 seconds</a>
         <a class="text-link" href="#pricing" onclick="trackPricingEvent('hero_pro_clicked', {source: 'hero_secondary'})">See plans &rarr;</a>
       </div>
@@ -404,13 +404,13 @@
         </div>
       </div>
       <div class="cta-row" id="showcaseCta">
-        <a class="btn btn-primary" href="/downloads">Downloads are paused</a>
+        <a class="btn btn-primary" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg" onclick="trackPricingEvent('dmg_download_clicked', {source: 'after_showcase'})">Download free for Mac</a>
         <a class="text-link" href="#pricing" onclick="trackPricingEvent('hero_pro_clicked', {source: 'after_showcase'})">See plans &rarr;</a>
       </div>
 
       <ul class="proof-strip" id="proofStrip" aria-label="Facts about Dayglass">
         <li><strong>Signed and notarized</strong> by Apple <span>Developer ID 9GMM26JC5X</span></li>
-        <li><strong>Version 2.4.6</strong></li>
+        <li><strong>Version 2.4.7</strong> <span><a href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest">release notes</a></span></li>
         <li><strong>Checked by MacProof</strong> <span><a href="https://macproof.com/apps/dayglass" target="_blank" rel="noopener">version 2.4.6, 28 Dec 2026</a></span></li>
         <li><strong>Listed on GetTried</strong> <span><a href="https://gettried.com/products/dayglass" target="_blank" rel="noopener">see the listing</a></span></li>
         <li><strong>Made by Igor Ganapolsky</strong> <span><a href="https://github.com/IgorGanapolsky" target="_blank" rel="noopener">on GitHub</a></span></li>
@@ -444,7 +444,8 @@
         </div>
         <div class="cmd-row">
           <span class="cmd-label">Homebrew:</span>
-          <span class="cmd-code" id="cmdBrew">Paused until version 2.4.7 is out. <a href="/downloads" style="color:var(--accent);">Details</a></span>
+          <code class="cmd-code" id="cmdBrew">brew install --cask igorganapolsky/dayglass/dayglass</code>
+          <button class="copy-btn" onclick="copyInstallCmd('cmdBrew', 'brew_install_copied')">Copy</button>
         </div>
         <div class="cmd-row" style="margin-bottom: 0;">
           <span class="cmd-label">Local MCP (<a href="/claude-code-meeting-notes" style="color:var(--accent);text-decoration:none;">guide</a>):</span>
@@ -547,7 +548,7 @@
             <li><span>AI features included for your first 10 meetings</span></li>
             <li><span>After 10 meetings, Ask AI on older history, AI briefs and the Claude/Cursor live link need Pro</span></li>
           </ul>
-          <a class="text-link" href="/downloads">Downloads are paused</a>
+          <a class="text-link" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg" onclick="trackPricingEvent('dmg_download_clicked', {plan: 'free', source: 'pricing_card'})">Download the free .dmg &rarr;</a>
         </div>
 
         <div class="card featured">
@@ -560,8 +561,7 @@
             <li><span><strong>Ask AI on older history</strong> and AI briefs</span></li>
             <li><span>Capture, transcripts, search and Markdown copies, same as Free</span></li>
           </ul>
-          <p class="trial-note" data-paused-note><strong>Buying is paused</strong> until version 2.4.7 is out, because <a href="/downloads">new downloads are paused</a>.</p>
-          <template data-buy-paused><a class="btn btn-secondary" id="proBuy" href="https://buy.stripe.com/aFa9AT0Ks6By3gK5AoeUU06" rel="nofollow" data-buy="pro_monthly">Get Pro &mdash; $8/month</a></template>
+          <a class="btn btn-secondary" id="proBuy" href="https://buy.stripe.com/aFa9AT0Ks6By3gK5AoeUU06" rel="nofollow" data-buy="pro_monthly">Get Pro &mdash; $8/month</a>
           <p class="trial-note">Billed monthly. Cancel anytime.</p>
         </div>
 
@@ -569,12 +569,11 @@
           <div class="plan-name">Lifetime</div>
           <div class="price">$59 <span>once</span></div>
           <div class="tagline">Pay once. Everything in Pro.</div>
-          <p class="trial-note" data-paused-note><strong>Buying is paused</strong> until version 2.4.7 is out, because <a href="/downloads">new downloads are paused</a>.</p>
-          <template data-buy-paused><a class="btn btn-secondary" href="https://buy.stripe.com/fZu28rcta8JG18C7IweUU05" rel="nofollow" data-buy="lifetime">Get Lifetime &mdash; $59 once</a></template>
+          <a class="btn btn-secondary" href="https://buy.stripe.com/fZu28rcta8JG18C7IweUU05" rel="nofollow" data-buy="lifetime">Get Lifetime &mdash; $59 once</a>
           <p class="trial-note">One payment. No renewal.</p>
         </div>
       </div>
-      <div class="buy-trust" id="buyTrust" aria-label="How buying works when it is open">
+      <div class="buy-trust" id="buyTrust" aria-label="What happens when you buy">
         <div><strong>Checkout on Stripe</strong>Dayglass never sees your card number.</div>
         <div><strong>Key on the next screen</strong>Paste it in Dayglass Settings. No account.</div>
         <div><strong>14-day money back</strong>Email <a href="mailto:igor@igorganapolsky.com?subject=Dayglass%20refund">igor@igorganapolsky.com</a>. No form.</div>
@@ -619,9 +618,9 @@
     </section>
 
     <section class="story-section" id="download" style="text-align: center;">
-      <h2>Dayglass 2.4.7 is on its way</h2>
-      <p>New downloads are paused until it is out. Installed copies keep working.</p>
-      <p><a class="btn btn-primary" href="/downloads">Downloads are paused</a></p>
+      <h2>Download Dayglass</h2>
+      <p>Free for your next 10 meetings. No card. macOS 14+, Apple Silicon.</p>
+      <p><a class="btn btn-primary" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg" onclick="trackPricingEvent('dmg_download_clicked', {source: 'bottom_download'})">Download free for Mac</a></p>
       <div class="share-box" id="shareTeammate">
         <strong style="font-size: 15px; color: var(--text);">Know a Mac dev tired of meeting bots?</strong>
         <p>Send them Dayglass — first 10 meetings include every feature, no card.</p>
@@ -635,6 +634,7 @@
     </section>
     <footer>
       Dayglass for macOS &bull; Signed &amp; Notarized by Apple (Developer ID 9GMM26JC5X) &bull;
+      <a href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest" style="color: var(--accent);">Release Notes</a> &bull;
       <a href="https://github.com/IgorGanapolsky/homebrew-dayglass" style="color: var(--accent);">Homebrew Tap</a> &bull;
       <a href="/faq" style="color: var(--accent);">FAQ</a> &bull;
       <a href="/support" style="color: var(--accent);">Support</a> &bull;
