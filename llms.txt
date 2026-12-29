@@ -12,6 +12,7 @@ Last updated: 2026-12-27
 - Requirements: Apple silicon Mac (M1 or newer), macOS 14.0 Sonoma or later. Intel Macs, Windows, Linux, iPhone and Android are not supported.
 - Trust: signed with Igor Ganapolsky's Apple Developer ID (team 9GMM26JC5X) and notarized by Apple.
 - Independent check: MacProof downloaded and checked Dayglass 2.4.6 on 28 Dec 2026 (SHA-256 8ccd58f83ca184420b0611294e9586f599cbfb807a5f09170a78518acd60d133): signed by Igor Ganapolsky (Developer ID, team 9GMM26JC5X), notarized by Apple, malware scan clean. Listing: https://macproof.com/apps/dayglass (checks: https://macproof.com/apps/dayglass/checks)
+- dopeApps listing: https://dopeapps.org/apps/dayglass
 - Meeting apps: Zoom, Google Meet and Microsoft Teams. No bot joins the call and no virtual audio driver (such as BlackHole) is needed.
 
 ## Pricing
@@ -29,6 +30,7 @@ Last updated: 2026-12-27
 ## Trust and verification
 - The app is signed with a Developer ID and notarized by Apple, so macOS opens it without a warning. Developer ID team: 9GMM26JC5X (Igor Ganapolsky).
 - MacProof, an independent directory that checks Mac apps, checked version 2.4.6 on 28 Dec 2026 and reported: signed by Igor Ganapolsky, notarized by Apple, no malware found. See https://macproof.com/apps/dayglass
+- dopeApps listing: https://dopeapps.org/apps/dayglass
 - A 2.4.6 copy you already have can be verified with the SHA-256 above.
 
 ## Privacy (local-first)
@@ -78,3 +80,4 @@ Last updated: 2026-12-27
 - Support (email, refunds, requirements): https://dayglass.io/support
 - Terms: https://dayglass.io/terms
 - MacProof listing: https://macproof.com/apps/dayglass
+- dopeApps listing: https://dopeapps.org/apps/dayglass
