@@ -53,7 +53,7 @@
         "name": "Where are my screen captures, audio transcripts, and meeting notes stored?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Transcripts, screen text and notes stay on your Mac in ~/.dayglass/dayglass.sqlite, and you can inspect that file directly. Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. With a local model nothing leaves the Mac."
+          "text": "Transcripts, screen text and notes stay on your Mac in ~/.dayglass/dayglass.sqlite, and you can inspect that file directly. Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. With a local model, Ask AI answers on your Mac."
         }
       },
       {
@@ -69,7 +69,7 @@
         "name": "Can Claude and other agents see a meeting while it is still in progress?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Dayglass keeps the call on your Mac. Claude, Cursor, and the other agents you run there call dayglass_get_live_meeting and get the speaker-tagged transcript, the people on the call, and the shared screen while the meeting continues."
+          "text": "Yes. Dayglass keeps the call on your Mac. Claude, Cursor, and the other agents you run there call dayglass_get_live_meeting and get the speaker-tagged transcript, the people on the call, and the shared screen (no screen on Google Meet) while the meeting continues."
         }
       },
       {
@@ -361,10 +361,10 @@
       <p class="hero-eyebrow" id="heroEyebrow">Dayglass pricing</p>
       <h1 id="heroHeadline">Free for your first 10 meetings. Then pick a plan.</h1>
       <p id="heroSubheadline">
-        Claude Code and Cursor read your call as it happens, so you don&rsquo;t retype what was asked. Dayglass records your Zoom, Meet and Teams calls without a bot, reads what was on your screen, and keeps it on your Mac.
+        Claude Code and Cursor read your call as it happens, so you don&rsquo;t retype what was asked. Dayglass records your Zoom, Meet and Teams calls without a bot, reads what was on your screen in Zoom and Teams, and keeps it on your Mac.
       </p>
       <p class="hero-local" id="heroLocal">Local recording and storage. No meeting bot. Try your next 10 meetings free.</p>
-      <p class="hero-qualifier" id="heroQualifier">Meeting text leaves your Mac only if you pick a cloud AI model or connect Claude or Cursor. <a href="#privacyBoundary">Where your data goes</a></p>
+      <p class="hero-qualifier" id="heroQualifier">Meeting text leaves your Mac only if you pick a cloud AI model, connect Claude or Cursor, or hand a task to Claude Code. <a href="#privacyBoundary">Where your data goes</a></p>
 
       <div class="cta-row">
         <a class="btn btn-primary" id="heroPrimaryCta" href="https://github.com/IgorGanapolsky/dayglass-mac/releases/latest/download/Dayglass.dmg" onclick="trackPricingEvent('dmg_download_clicked', {source: 'hero_primary'})">Download free for Mac</a>
@@ -428,7 +428,7 @@
       <div id="notes-preview" style="max-width: 920px; margin: 0 auto 24px; text-align: left; background: var(--surface); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 16px; padding: 20px 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.45);">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px;">
           <div>
-            <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green);">✓ Generated Locally 2 Seconds After Hanging Up</span>
+            <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green);">✓ Sample notes, written on your Mac after the call</span>
             <h3 style="font-size: 17px; font-weight: 800; color: var(--text); margin-top: 2px;">Q4 Architecture &amp; Customer Rollout Sync (Zoom • AirPods • No Bot Joined)</h3>
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -593,14 +593,14 @@
                 <rect x="22" y="16" width="276" height="64" rx="12" fill="#111827" stroke="#a78bfa" stroke-opacity="0.55"/>
                 <circle cx="48" cy="48" r="14" fill="#a78bfa" fill-opacity="0.2" stroke="#a78bfa"/>
                 <text x="42" y="52" fill="#e2e8f0" font-size="12">✨</text>
-                <text x="72" y="41" fill="#f8fafc" font-size="10.5" font-family="sans-serif" font-weight="700">Live Call Catch-Me-Up (⌘⇧Space)</text>
+                <text x="72" y="41" fill="#f8fafc" font-size="10.5" font-family="sans-serif" font-weight="700">Live Call Catch-Me-Up</text>
                 <text x="72" y="58" fill="#94a3b8" font-size="9.5" font-family="monospace">"Ask about the Q4 latency target"</text>
               </svg>
             </div>
             <h3>✨ Live call assistant &amp; catch-me-up</h3>
             <p>Joined late or zoned out? Click "Catch Me Up" to see what was just proposed, how it connects to prior meetings, and the sharpest questions to ask next.</p>
           </div>
-          <span class="card-meta-tag">Shortcut: ⌘⇧Space • Optional Private HUD</span>
+          <span class="card-meta-tag">Open the panel: ⌘\ • Works during the call</span>
         </div>
 
         <!-- Card 6 -->
@@ -610,7 +610,7 @@
               <svg viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect x="20" y="24" width="110" height="48" rx="8" fill="#111827" stroke="#fbbf24" stroke-opacity="0.55"/>
                 <text x="32" y="45" fill="#fbbf24" font-size="10.5" font-family="monospace" font-weight="700">★ 15:00 Focus</text>
-                <text x="32" y="60" fill="#94a3b8" font-size="9" font-family="monospace">⌘⌃B Recording</text>
+                <text x="32" y="60" fill="#94a3b8" font-size="9" font-family="monospace">Recording</text>
                 <path d="M140 48 H178 M172 43 L178 48 L172 53" stroke="#fbbf24" stroke-width="1.8"/>
                 <rect x="188" y="20" width="112" height="56" rx="8" fill="#111827" stroke="#34d399" stroke-opacity="0.55"/>
                 <text x="202" y="42" fill="#34d399" font-size="10.5" font-family="monospace" font-weight="700">SKILL.md</text>
@@ -618,9 +618,9 @@
               </svg>
             </div>
             <h3>⭐ Turn 15-minute focus into reusable playbooks</h3>
-            <p>Press ⌘⌃B while debugging or shipping a workflow. Dayglass summarizes the exact steps you took into a clean checklist or reusable agent skill.</p>
+            <p>Star a work session while debugging or shipping a workflow. Dayglass summarizes the exact steps you took into a clean checklist or reusable agent skill.</p>
           </div>
-          <span class="card-meta-tag">Shortcut: ⌘⌃B • Starred Work Sessions</span>
+          <span class="card-meta-tag">Starred Work Sessions</span>
         </div>
       </div>
     </section>
@@ -630,7 +630,7 @@
       <div class="section-eyebrow">How it works on your Mac</div>
       <h2 style="font-size: 26px; font-weight: 800; margin-bottom: 8px;">Capture, store and search on Apple Silicon</h2>
       <p style="color: var(--muted); font-size: 14.5px; max-width: 720px; margin: 0 auto 22px;">
-        Meeting transcripts, screen text and summaries are stored in <code>~/.dayglass/dayglass.sqlite</code> on your Mac. Optional setting: continuous screen memory, which captures your screen outside meetings too, so you can search what you saw last week. Turn it on or off in settings.
+        Meeting transcripts, screen text and summaries are stored in <code>~/.dayglass/dayglass.sqlite</code> on your Mac. Pictures of your screen are taken during meetings, not all day, and not on Google Meet calls.
       </p>
       <svg viewBox="0 0 960 150" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-width: 100%; height: auto;">
         <rect x="12" y="24" width="205" height="102" rx="14" fill="#0b0e17" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5"/>
@@ -665,7 +665,7 @@
     <section class="story-section" id="trust"><span id="privacy"></span>
       <div class="section-eyebrow">Why Engineers &amp; Founders Trust Dayglass</div>
       <h2>What stays on your Mac, and what can leave</h2>
-      <div class="sub">Transcripts, screen text and notes stay on your Mac. The one thing that can leave is text sent to a cloud model, and only if you turn one on for Ask AI.</div>
+      <div class="sub">Transcripts, screen text and notes stay on your Mac. Meeting text can leave only if you turn on a cloud model for Ask AI, connect Claude or Cursor, or hand a task to Claude Code.</div>
       <div class="story-grid">
         <div class="story-card">
           <div>
@@ -686,7 +686,7 @@
         <div class="story-card">
           <div>
             <h3>🛡️ Ask AI: cloud model or local model, your choice</h3>
-            <p>Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. Other text, such as company names and project names, goes as written. With a local model nothing leaves the Mac. During a meeting, Dayglass takes pictures of the meeting window, or of your main display if that window can't be found. Keep password managers closed during calls.</p>
+            <p>Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. Other text, such as company names and project names, goes as written. With a local model, Ask AI answers on your Mac. During a meeting, Dayglass takes pictures of the meeting window, or of your main display if that window can't be found. Keep password managers closed during calls.</p>
           </div>
           <span class="card-meta-tag">Cloud model is your choice</span>
         </div>
@@ -860,11 +860,11 @@
         </div>
         <div class="story-card">
           <h3>Does any screen or audio data leave my Mac?</h3>
-          <p>Transcripts, screen text and notes stay on your Mac in <code>~/.dayglass/dayglass.sqlite</code>. Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. Other text goes as written. With a local model nothing leaves the Mac. During a meeting, Dayglass takes pictures of the meeting window, or of your main display if that window can't be found. Keep password managers closed during calls.</p>
+          <p>Transcripts, screen text and notes stay on your Mac in <code>~/.dayglass/dayglass.sqlite</code>. Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. Other text goes as written. With a local model, Ask AI answers on your Mac. During a meeting, Dayglass takes pictures of the meeting window, or of your main display if that window can't be found. Keep password managers closed during calls.</p>
         </div>
         <div class="story-card">
           <h3>Can Claude and other agents see a meeting while it is still in progress?</h3>
-          <p>Yes. Dayglass keeps the call on your Mac. Claude, Cursor, and the other agents you run there call <code>dayglass_get_live_meeting</code> and get the speaker-tagged transcript, the people on the call, and the shared screen while the meeting continues.</p>
+          <p>Yes. Dayglass keeps the call on your Mac. Claude, Cursor, and the other agents you run there call <code>dayglass_get_live_meeting</code> and get the speaker-tagged transcript, the people on the call, and the shared screen (no screen on Google Meet) while the meeting continues.</p>
         </div>
         <div class="story-card">
           <h3>Why choose Dayglass over Granola or MacWhisper?</h3>
@@ -874,7 +874,7 @@
     </section>
 
     <div class="consent-box">
-      <strong>🔒 Privacy Policy &amp; Participant Consent:</strong> Dayglass keeps your transcripts, screen text and database on your Mac under <code>~/.dayglass</code>, and we run no server that receives them. Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. With a local model nothing leaves the Mac. Use the built-in <strong>1-Click Call Consent Snippet</strong> to notify call participants and always follow applicable call-recording consent laws in your jurisdiction. Questions or security audits? Contact founder Igor Ganapolsky via <a href="https://github.com/IgorGanapolsky/dayglass-mac/issues" style="color: var(--accent);">GitHub Issues</a>.
+      <strong>🔒 Privacy Policy &amp; Participant Consent:</strong> Dayglass keeps your transcripts, screen text and database on your Mac under <code>~/.dayglass</code>, and we run no server that receives them. Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. With a local model, Ask AI answers on your Mac. Use the built-in <strong>1-Click Call Consent Snippet</strong> to notify call participants and always follow applicable call-recording consent laws in your jurisdiction. Questions or security audits? Contact founder Igor Ganapolsky via <a href="https://github.com/IgorGanapolsky/dayglass-mac/issues" style="color: var(--accent);">GitHub Issues</a>.
     </div>
 
     <section id="critique" class="story-section" style="margin-top: 44px;">

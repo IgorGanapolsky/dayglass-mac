@@ -323,13 +323,13 @@ footer a{color:var(--muted)}
     { key: 'record', short: 'Record', time: '9:28 AM', title: 'Start the call. No bot joins.',
       blurb: 'Dayglass records from your Mac. Only people are in the meeting, and a 1-click note tells them you are taking notes.' },
     { key: 'catchup', short: 'Catch up', time: '9:41 AM', title: 'Drifted for a minute? Catch up.',
-      blurb: 'Press ⌘⇧Space during the call to see what was just proposed and what is still open.' },
+      blurb: 'Open the panel and ask to be caught up. You see what was just proposed and what is still open.' },
     { key: 'agent', short: 'Agent', time: '9:47 AM', title: 'Claude Code reads the live call.',
       blurb: 'Claude Code, Cursor and Claude Desktop call a local MCP tool and get who said what, while the call is still going.' },
     { key: 'notes', short: 'Notes', time: '10:02 AM', title: 'The notes write themselves.',
       blurb: 'When the call ends, you get the decisions, action items by owner, and a follow-up email ready to edit.' },
     { key: 'today', short: 'Today', time: '5:45 PM', title: 'Ask what happened today.',
-      blurb: 'Every call and everything shared on screen is searchable on your Mac, so the end of the day takes one question.' }
+      blurb: 'Every call and the screens shared on Zoom and Teams are searchable on your Mac, so the end of the day takes one question.' }
   ];
 
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -351,10 +351,10 @@ footer a{color:var(--muted)}
     if (ch === 'catchup') {
       return bar(s.app + ' • ' + s.call, '<span class="rec">● Recording</span>') +
         L('<div class="bubble"><span class="who">' + esc(s.said[2][0]) + '</span>' + esc(s.said[2][1]) + '</div>') +
-        L('<p class="small">You press <span class="kbd">⌘⇧Space</span></p>') +
+        L('<p class="small">You open the Dayglass panel and ask</p>') +
         L('<div class="hud"><strong>✨ Catch me up</strong><div class="notes" style="margin-top:6px"><ul>' +
           s.catchup.map((c) => '<li>• ' + esc(c) + '</li>').join('') + '</ul></div></div>') +
-        L('<p class="small">Only you see this panel. Nothing is posted in the call.</p>');
+        L('<p class="small">The panel is on your Mac. Nothing is posted in the call.</p>');
     }
     if (ch === 'agent') {
       return bar('Terminal — claude') +

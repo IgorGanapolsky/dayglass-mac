@@ -13,7 +13,7 @@ Last updated: 2026-12-29
 - Trust: signed with Igor Ganapolsky's Apple Developer ID (team 9GMM26JC5X) and notarized by Apple.
 - Independent check: MacProof downloaded and checked Dayglass 2.4.6 on 28 Dec 2026 (SHA-256 8ccd58f83ca184420b0611294e9586f599cbfb807a5f09170a78518acd60d133): signed by Igor Ganapolsky (Developer ID, team 9GMM26JC5X), notarized by Apple, malware scan clean. Listing: https://macproof.com/apps/dayglass (checks: https://macproof.com/apps/dayglass/checks)
 - dopeApps listing: https://dopeapps.org/apps/dayglass
-- Meeting apps: Zoom, Google Meet and Microsoft Teams. No bot joins the call and no virtual audio driver (such as BlackHole) is needed.
+- Meeting apps: Zoom, Google Meet and Microsoft Teams. No bot joins the call and no virtual audio driver (such as BlackHole) is needed. Google Meet calls get the transcript without screen pictures or screen text.
 
 ## Pricing
 - Free ($0, no card, no meeting limit): the first 10 meetings include every feature. After that, capture, transcripts, search and Markdown copies stay free; Ask AI on older history, AI briefs and the Claude/Cursor live link need Pro.
@@ -35,7 +35,7 @@ Last updated: 2026-12-29
 ## Privacy (local-first)
 - Transcripts, screen text and notes stay on your Mac in ~/.dayglass. Audio is transcribed on the Mac and not kept by default.
 - There is no Dayglass cloud and no sync between devices.
-- The default answer engine for Ask AI is Apple's on-device model. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. With a local model nothing leaves the Mac.
+- The default answer engine for Ask AI is Apple's on-device model. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. With a local model, Ask AI answers on your Mac.
 - No bot joins Zoom, Google Meet or Microsoft Teams. Dayglass has a one-click consent snippet you can paste into the meeting chat; follow the call-recording consent laws where you and the other people are.
 - Local MCP server for Claude Code, Claude Desktop and Cursor: `python3 -m dayglass mcp`. Setup: https://dayglass.io/claude-code-meeting-notes
 - Privacy policy: https://dayglass.io/privacy
@@ -60,9 +60,9 @@ Last updated: 2026-12-29
 
 ## Why Developers & Executives Choose Dayglass Over Cloud Notetakers (Fathom, Otter)
 - Bot-Free AirPods & Headphone Call Recording: Uses native macOS `ScreenCaptureKit`. No virtual audio driver (BlackHole) and no cloud bot joining Zoom, Microsoft Teams, or Google Meet calls.
-- Privacy: transcripts, screen text and notes stay on your Mac in `~/.dayglass`. Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. With a local model nothing leaves the Mac.
+- Privacy: transcripts, screen text and notes stay on your Mac in `~/.dayglass`. Audio is transcribed on the Mac and not kept by default. If you turn on a cloud model for Ask AI, the question and the relevant meeting text are sent to that model. By default, only terms on your Never-share list are withheld before text goes to a cloud model you choose. With a local model, Ask AI answers on your Mac.
 - Built-In MCP Server for Coding Agents: Connects to Claude Code, Claude Desktop and Cursor (`python3 -m dayglass mcp`).
-- Live meeting for other agents: while a Zoom, Teams, or Google Meet call is in progress, Claude, Cursor, and the other agents on the same Mac read the speaker-tagged transcript, the people on the call, and the shared screen through the local tool `dayglass_get_live_meeting`. The transcript stays in `~/.dayglass`.
+- Live meeting for other agents: while a Zoom, Teams, or Google Meet call is in progress, Claude, Cursor, and the other agents on the same Mac read the speaker-tagged transcript, the people on the call, and the shared screen (no screen on Google Meet) through the local tool `dayglass_get_live_meeting`. The transcript stays in `~/.dayglass`.
 
 ## Comparison, FAQ and reference pages
 - FAQ (price, billing, requirements, privacy, limits): https://dayglass.io/faq
