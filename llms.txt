@@ -68,6 +68,7 @@ Last updated: 2026-12-29
 - FAQ (price, billing, requirements, privacy, limits): https://dayglass.io/faq
 - Pricing: https://dayglass.io/pricing
 - Best bot-free meeting note apps for Mac (2026 roundup): https://dayglass.io/best-bot-free-meeting-notes-mac
+- Meeting note apps for Mac with a one-time price: https://dayglass.io/meeting-notes-mac-one-time-purchase
 - Cluely alternative: https://dayglass.io/cluely-alternative
 - Otter alternative: https://dayglass.io/otter-alternative
 - Granola alternative: https://dayglass.io/granola-alternative
