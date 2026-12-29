@@ -470,14 +470,14 @@
     <section class="story-section" id="how-it-works" aria-labelledby="howTitle">
       <h2 id="howTitle">How Dayglass works</h2>
       <ol class="how-steps">
-        <li><strong>01 Your Mac listens and looks.</strong> macOS ScreenCaptureKit hands Dayglass your call audio and the text on your screen. No bot joins the call and no virtual audio driver is installed.</li>
+        <li><strong>01 Your Mac listens and looks.</strong> During a meeting, macOS ScreenCaptureKit hands Dayglass the call audio and pictures of the meeting window, or of your main display if that window can't be found. No bot joins the call and no virtual audio driver is installed.</li>
         <li><strong>02 Your day is written down.</strong> Speech is transcribed on the Mac and screen text is read with on-device OCR, all saved in <code>~/.dayglass</code> on your disk.</li>
         <li><strong>03 You ask, it answers.</strong> Ask "what happened today?" and the model you picked, local or cloud, answers from that record. Claude and Cursor can read it too, over a local MCP server.</li>
       </ol>
       <h3 id="neverTitle">What Dayglass never does</h3>
       <ul class="never-list" aria-labelledby="neverTitle">
         <li>Never joins your meeting as a bot.</li>
-        <li>Never captures your screen while the app in front is a password manager, bank or private chat app, such as 1Password, Bitwarden, Chase, WhatsApp or Signal.</li>
+        <li>Never takes background pictures of your screen outside a meeting, unless you switch on all-day capture yourself.</li>
         <li>Never starts recording on its own when you mark a calendar meeting "Pause auto-record" before it begins. You can still record it by hand.</li>
         <li>Never captures your screen without the macOS Screen Recording permission you granted, and never pops that request up behind your back.</li>
       </ul>
@@ -616,7 +616,7 @@
         </div>
         <div class="story-card">
           <h3>Does any screen or audio data leave my Mac?</h3>
-          <p>Transcripts, screen text and notes stay in <code>~/.dayglass/dayglass.sqlite</code>. Audio is not kept by default. Only if you pick a cloud model for Ask AI are your question and the relevant meeting text sent to it. Password manager windows are skipped.</p>
+          <p>Transcripts, screen text and notes stay in <code>~/.dayglass/dayglass.sqlite</code>. Audio is not kept by default. Only if you pick a cloud model for Ask AI are your question and the relevant meeting text sent to it. During a meeting, Dayglass takes pictures of the meeting window, or of your main display if that window can't be found. Keep password managers closed during calls.</p>
         </div>
         <div class="story-card">
           <h3>Can Claude and other agents see a meeting while it is still in progress?</h3>
