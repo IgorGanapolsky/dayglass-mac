@@ -56,6 +56,10 @@
     .hero-qualifier { font-size: 14px; color: var(--muted); margin: -16px auto 22px; max-width: 640px; }
     .hero p.hero-local { font-size: 16px; font-weight: 600; color: var(--text); margin: 0 auto 18px; }
     .boundary { max-width: 920px; margin: 0 auto 24px; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; }
+    .how-steps { list-style: none; padding: 0; display: grid; gap: 12px; max-width: 760px; margin: 0 auto 20px; }
+    .how-steps li, .never-list li { line-height: 1.55; }
+    #neverTitle { font-size: 18px; margin: 8px auto 8px; max-width: 760px; }
+    .never-list { max-width: 760px; margin: 0 auto; padding-left: 20px; }
     .boundary h2 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
     .boundary dl > div { display: grid; grid-template-columns: 190px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
     .boundary dt { font-weight: 700; color: var(--accent); }
@@ -463,6 +467,22 @@
       </div>
     </section>
 
+    <section class="story-section" id="how-it-works" aria-labelledby="howTitle">
+      <h2 id="howTitle">How Dayglass works</h2>
+      <ol class="how-steps">
+        <li><strong>01 Your Mac listens and looks.</strong> macOS ScreenCaptureKit hands Dayglass your call audio and the text on your screen. No bot joins the call and no virtual audio driver is installed.</li>
+        <li><strong>02 Your day is written down.</strong> Speech is transcribed on the Mac and screen text is read with on-device OCR, all saved in <code>~/.dayglass</code> on your disk.</li>
+        <li><strong>03 You ask, it answers.</strong> Ask "what happened today?" and the model you picked, local or cloud, answers from that record. Claude and Cursor can read it too, over a local MCP server.</li>
+      </ol>
+      <h3 id="neverTitle">What Dayglass never does</h3>
+      <ul class="never-list" aria-labelledby="neverTitle">
+        <li>Never joins your meeting as a bot.</li>
+        <li>Never captures your screen while the app in front is a password manager, bank or private chat app, such as 1Password, Bitwarden, Chase, WhatsApp or Signal.</li>
+        <li>Never starts recording on its own when you mark a calendar meeting "Pause auto-record" before it begins. You can still record it by hand.</li>
+        <li>Never captures your screen without the macOS Screen Recording permission you granted, and never pops that request up behind your back.</li>
+      </ul>
+    </section>
+
     <section class="story-section" id="features">
       <h2>Meeting notes your coding agent can read while the call is live</h2>
       <div class="story-grid">
@@ -835,6 +855,7 @@
 
     async function initPricingAnalytics() {
       // Arrival and pricing exposure are separate events. Seeing the pricing section starts no checkout.
+      trackPricingEvent('$pageview');
       trackPricingEvent('dayglass_site_arrival');
       if (window.location.pathname.endsWith('/pricing.html') || window.location.pathname.endsWith('/pricing')) {
         trackPricingEvent('pricing_page_viewed'); // legacy metric, kept separate from pricing_section_seen

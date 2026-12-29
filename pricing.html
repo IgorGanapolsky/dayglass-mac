@@ -1066,6 +1066,7 @@
 
     async function initPricingAnalytics() {
       // Arrival and pricing exposure are separate events. Seeing the pricing section starts no checkout.
+      trackPricingEvent('$pageview');
       trackPricingEvent('dayglass_site_arrival');
       if (window.location.pathname.endsWith('/pricing.html') || window.location.pathname.endsWith('/pricing')) {
         trackPricingEvent('pricing_page_viewed'); // legacy metric, kept separate from pricing_section_seen
