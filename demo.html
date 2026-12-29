@@ -122,6 +122,7 @@ footer a{color:var(--muted)}
 }
 @media (prefers-reduced-motion:reduce){.line{transition:none}}
 </style>
+<script src="/first-touch.js"></script>
 <script src="/clarity.js" defer></script>
 <script src="/orion.js" defer></script>
 </head>
@@ -478,6 +479,7 @@ footer a{color:var(--muted)}
   $('demoMail').addEventListener('click', () => track('demo_question_clicked', { chapter: idx + 1, role: role }));
 
   if (REDUCED) $('pauseBtn').textContent = 'Play';
+  track('$pageview');
   track('demo_viewed', { chapter: idx + 1, role: role, deep_link: q.has('chapter') });
   go(idx, 'load');
 })();
