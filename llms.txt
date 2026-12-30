@@ -1,6 +1,6 @@
 # Dayglass for macOS
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
 > Dayglass is a bot-free meeting notes app for Apple silicon Macs. It records Zoom, Google Meet and Microsoft Teams calls with macOS ScreenCaptureKit, so no bot joins the call. Transcripts, screen text and notes stay on your Mac in ~/.dayglass. Claude Code, Claude Desktop and Cursor can read your meetings, including a call while it is still going, through a local MCP server.
 
@@ -11,7 +11,7 @@ Last updated: 2026-12-29
 - Price: free to start (first 10 meetings with every feature, no card); Pro $8/month; Lifetime $59 once. 14-day full refund on every plan.
 - Requirements: Apple silicon Mac (M1 or newer), macOS 14.0 Sonoma or later. Intel Macs, Windows, Linux, iPhone and Android are not supported.
 - Trust: signed with Igor Ganapolsky's Apple Developer ID (team 9GMM26JC5X) and notarized by Apple.
-- Independent check: MacProof downloaded and checked Dayglass 2.4.6 on 28 Dec 2026 (SHA-256 8ccd58f83ca184420b0611294e9586f599cbfb807a5f09170a78518acd60d133): signed by Igor Ganapolsky (Developer ID, team 9GMM26JC5X), notarized by Apple, malware scan clean. Listing: https://macproof.com/apps/dayglass (checks: https://macproof.com/apps/dayglass/checks)
+- Independent check: MacProof downloaded and checked Dayglass 2.4.7 on 30 Dec 2026 (SHA-256 b041559fa73e5fb06015a5c7ef88bacdcd44aead55b5c0da1acd231a931ed970): signed by Igor Ganapolsky (Developer ID, team 9GMM26JC5X), notarized by Apple, malware scan clean. Listing: https://macproof.com/apps/dayglass (checks: https://macproof.com/apps/dayglass/checks)
 - dopeApps listing: https://dopeapps.org/apps/dayglass
 - Meeting apps: Zoom, Google Meet and Microsoft Teams. No bot joins the call and no virtual audio driver (such as BlackHole) is needed. Google Meet calls get the transcript without screen pictures or screen text.
 
@@ -28,7 +28,7 @@ Last updated: 2026-12-29
 
 ## Trust and verification
 - The app is signed with a Developer ID and notarized by Apple, so macOS opens it without a warning. Developer ID team: 9GMM26JC5X (Igor Ganapolsky).
-- MacProof, an independent directory that checks Mac apps, checked version 2.4.6 on 28 Dec 2026 and reported: signed by Igor Ganapolsky, notarized by Apple, no malware found. See https://macproof.com/apps/dayglass
+- MacProof, an independent directory that checks Mac apps, checked version 2.4.7 on 30 Dec 2026 and reported: signed by Igor Ganapolsky, notarized by Apple, no malware found. See https://macproof.com/apps/dayglass
 - dopeApps listing: https://dopeapps.org/apps/dayglass
 - The latest public download is 2.4.7. Verify it with the SHA-256 above.
 
@@ -50,7 +50,7 @@ Last updated: 2026-12-29
 - Is there a bot-free meeting recorder for Mac? Yes. Dayglass records Zoom, Google Meet and Teams calls from the Mac itself with ScreenCaptureKit; no bot joins the call.
 - Is there a Granola or Otter alternative that keeps transcripts on the Mac? Dayglass is bot-free like Granola and keeps transcripts, screen text and notes on your Mac.
 - Can Claude Code or Cursor read my meetings? Yes, through the local MCP server, including the live call through dayglass_get_live_meeting.
-- Is Dayglass safe to install? It is signed with Developer ID team 9GMM26JC5X and notarized by Apple. MacProof's independent check of version 2.4.6 on 28 Dec 2026 found it signed, notarized and free of malware.
+- Is Dayglass safe to install? It is signed with Developer ID team 9GMM26JC5X and notarized by Apple. MacProof's independent check of version 2.4.7 on 30 Dec 2026 found it signed, notarized and free of malware.
 
 ## What Dayglass does not do
 - No Windows, Linux, iPhone, Android or web app.
